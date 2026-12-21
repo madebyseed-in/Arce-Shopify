@@ -1,0 +1,197 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "scrim_opacity": 100,
+        "min_height": 760,
+        "heading": "There's a world on the other side.",
+        "tagline": "Fragrance, Given Form. The Forms Collection — Eau de Parfum crafted with quiet precision.",
+        "primary_cta_label": "Explore Our Scents",
+        "primary_cta_link": "/collections/perfumes",
+        "secondary_cta_label": "About Us",
+        "secondary_cta_link": "/pages/about-us"
+      }
+    },
+    "signature_scents": {
+      "type": "featured-products",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "heading": "Meet the Award-Winning Scents",
+        "collection": "perfumes",
+        "products_limit": 6,
+        "layout_mode": "auto",
+        "cards_per_view_desktop": "3",
+        "show_carousel_arrows": true,
+        "show_quick_add": true
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {
+        "text": "MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳",
+        "tilt_angle": -3.5,
+        "speed_seconds": 26
+      }
+    },
+    "gift_pack": {
+      "type": "gift-pack",
+      "settings": {
+        "vertical_label": "GIFT SET",
+        "cta_label": "Shop Gift Pack"
+      }
+    },
+    "discovery_kit": {
+      "type": "discovery-kit",
+      "settings": {
+        "format_label": "Tester Pack",
+        "show_quiz_trigger": true,
+        "quiz_link_label": "Or take the Scent Finder Quiz →"
+      }
+    },
+    "brand_story": {
+      "type": "brand-story",
+      "settings": {
+        "scrim_opacity": 50,
+        "heading": "Behind the bottle",
+        "subtitle": "A world we build for all of us",
+        "cta_label": "About Us",
+        "cta_link": "/pages/about-us"
+      }
+    },
+    "brand_values": {
+      "type": "brand-values",
+      "blocks": {
+        "pillar_1": {
+          "type": "value",
+          "settings": {
+            "icon": "usa-flag",
+            "title": "Made in the USA",
+            "caption": "Crafted in New York City."
+          }
+        },
+        "pillar_2": {
+          "type": "value",
+          "settings": {
+            "icon": "cruelty-free",
+            "title": "Cruelty-Free",
+            "caption": "Never tested on animals."
+          }
+        },
+        "pillar_3": {
+          "type": "value",
+          "settings": {
+            "icon": "vegan",
+            "title": "Vegan-Friendly",
+            "caption": "No animal ingredients."
+          }
+        },
+        "pillar_4": {
+          "type": "value",
+          "settings": {
+            "icon": "small-batch",
+            "title": "Small Batch",
+            "caption": "Hand-poured in limited runs."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4"
+      ]
+    },
+    "outside_perfumes": {
+      "type": "outside-perfumes",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "eyebrow": "Beyond Perfume",
+        "heading": "Other Than Perfumes",
+        "collection": "accessories",
+        "products_limit": 12,
+        "layout_mode": "auto",
+        "show_carousel_arrows": true
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "rating_text": "",
+        "review_count_text": ""
+      }
+    },
+    "community_gallery": {
+      "type": "community-gallery",
+      "blocks": {
+        "tile_1": {
+          "type": "cta_tile",
+          "settings": {
+            "title": "Follow Along — @arce.nyc"
+          }
+        },
+        "tile_2": {
+          "type": "press_tile",
+          "settings": {
+            "kicker": "Allure",
+            "quote": "“Bronx-based, Black-owned fragrance brand whose scents caught our attention.”"
+          }
+        },
+        "tile_3": {
+          "type": "media_tile",
+          "settings": {
+            "media_type": "video",
+            "caption": "a cozy gift idea (scent edition)"
+          }
+        },
+        "tile_4": {
+          "type": "media_tile",
+          "settings": {
+            "media_type": "collections"
+          }
+        },
+        "tile_5": {
+          "type": "media_tile",
+          "settings": {
+            "media_type": "video",
+            "kicker": "Cozy Gift Idea",
+            "title": "Homebody & Scent Lover"
+          }
+        },
+        "tile_6": {
+          "type": "media_tile",
+          "settings": {
+            "media_type": "collections"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5",
+        "tile_6"
+      ],
+      "settings": {
+        "show_scroll_button": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "signature_scents",
+    "marquee",
+    "gift_pack",
+    "discovery_kit",
+    "brand_story",
+    "brand_values",
+    "outside_perfumes",
+    "testimonials",
+    "community_gallery"
+  ]
+}

@@ -1,0 +1,127 @@
+<section
+  id="outside-perfumes-strip"
+  class="values-strip"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-variant)' }};"
+>
+  <div class="arce-container values-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+    {%- for block in section.blocks -%}
+      <div class="flex flex-col items-center" style="gap: 8px;" {{ block.shopify_attributes }}>
+        {%- if block.settings.custom_icon != blank -%}
+          {%- assign icon_alt = block.settings.custom_icon.alt | default: block.settings.title -%}
+          {{
+            block.settings.custom_icon
+            | image_url: width: 64
+            | image_tag: alt: icon_alt, class: 'w-8 h-8 object-contain', loading: 'lazy'
+          }}
+        {%- else -%}
+          {%- render 'icon', name: block.settings.icon, class: 'w-8 h-8' -%}
+        {%- endif -%}
+
+        {%- if block.settings.title != blank -%}
+          <h3 class="font-title text-title-md uppercase tracking-wider" style="margin: 0; color: var(--color-light-on-surface);">
+            {{ block.settings.title | escape }}
+          </h3>
+        {%- endif -%}
+
+        {%- if block.settings.caption != blank -%}
+          <p class="font-mono text-mono-sm uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface-variant);">
+            {{ block.settings.caption | escape }}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brand_values.name",
+  "tag": "section",
+  "class": "section-brand-values",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.brand_values.settings.bg_color.label",
+      "default": "#EDE0D9"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Brand Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Line icon",
+          "options": [
+            { "value": "usa-flag", "label": "Made in USA Flag" },
+            { "value": "cruelty-free", "label": "Cruelty-Free Bunny" },
+            { "value": "vegan", "label": "Vegan Leaf" },
+            { "value": "small-batch", "label": "Small Batch Craft" }
+          ],
+          "default": "usa-flag"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Optional custom icon image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Made in the USA"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Crafted in New York City."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brand_values.name",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "icon": "usa-flag",
+            "title": "Made in the USA",
+            "caption": "Crafted in New York City."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "cruelty-free",
+            "title": "Cruelty-Free",
+            "caption": "Never tested on animals."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "vegan",
+            "title": "Vegan-Friendly",
+            "caption": "No animal ingredients."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "icon": "small-batch",
+            "title": "Small Batch",
+            "caption": "Hand-poured in limited runs."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

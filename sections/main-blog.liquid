@@ -1,0 +1,97 @@
+<section class="section-pad section-bordered" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+  <div class="arce-container" style="display: flex; flex-direction: column; gap: 32px;">
+    <div style="border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 20px;">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); display: block; margin-bottom: 6px;">
+          {{ section.settings.eyebrow | escape }}
+        </span>
+      {%- endif -%}
+      <h1 class="font-headline text-headline-lg uppercase" style="margin: 0;">
+        {{ blog.title | escape }}
+      </h1>
+    </div>
+
+    {%- paginate blog.articles by section.settings.articles_per_page -%}
+      {%- if blog.articles_count == 0 -%}
+        <p class="font-body text-body-md" style="color: var(--color-light-on-surface-variant);">
+          {{ section.settings.empty_text | default: 'No journal entries published yet.' | escape }}
+        </p>
+      {%- else -%}
+        <div class="scents-grid">
+          {%- for article in blog.articles -%}
+            <article style="border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-low); display: flex; flex-direction: column;">
+              {%- if article.image != blank -%}
+                <a href="{{ article.url }}" style="aspect-ratio: 4 / 3; overflow: hidden; display: block;">
+                  {%- assign blog_img_alt = article.image.alt | default: article.title -%}
+                  {%- render 'responsive-image',
+                    image: article.image,
+                    alt: blog_img_alt,
+                    class: 'w-full h-full object-cover',
+                    sizes: '(min-width: 768px) 33vw, 100vw',
+                    widths: '360, 540, 720'
+                  -%}
+                </a>
+              {%- endif -%}
+              <div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between;">
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  {%- if section.settings.show_date -%}
+                    <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                      {{ article.published_at | time_tag: format: 'abbreviated_date' }}
+                    </span>
+                  {%- endif -%}
+                  <h2 class="font-headline text-headline-sm uppercase" style="margin: 0;">
+                    <a href="{{ article.url }}">{{ article.title | escape }}</a>
+                  </h2>
+                  <p class="font-body text-body-sm" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                    {{ article.excerpt_or_content | strip_html | truncate: 150 }}
+                  </p>
+                </div>
+                <a href="{{ article.url }}" class="font-mono text-mono-sm uppercase" style="text-decoration: underline; text-underline-offset: 4px;">
+                  {{ section.settings.read_more_label | default: 'Read Essay' | escape }} →
+                </a>
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav aria-label="Blog pagination" style="display: flex; justify-content: center; gap: 12px; padding-top: 24px;">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="btn-editorial-outline-dark">{{ 'general.accessibility.previous' | t }}</a>
+            {%- endif -%}
+            <span class="font-mono text-mono-sm tabular-nums" style="display: inline-flex; align-items: center; padding: 0 12px;">
+              {{ paginate.current_page }} / {{ paginate.pages }}
+            </span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="btn-editorial-outline-dark">{{ 'general.accessibility.next' | t }}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Posts",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFFFFF" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Our Words" },
+    { "type": "text", "id": "read_more_label", "label": "Read more link label", "default": "Read Essay" },
+    { "type": "text", "id": "empty_text", "label": "Empty blog message", "default": "No journal entries published yet." },
+    { "type": "checkbox", "id": "show_date", "label": "Show publish date", "default": true },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 6
+    }
+  ]
+}
+{% endschema %}

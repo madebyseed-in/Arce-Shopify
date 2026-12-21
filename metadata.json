@@ -1,0 +1,6 @@
+{
+  "name": "OURSIDE — Minimal Editorial Flagship",
+  "description": "OURSIDE luxury fragrance flagship storefront — Bronx-based, Black-owned fine fragrance house crafted in New York City.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

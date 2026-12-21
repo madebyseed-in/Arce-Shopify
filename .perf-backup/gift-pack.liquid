@@ -1,0 +1,346 @@
+{%- assign target_class = 'gift_pack' -%}
+{%- assign selected_collection = collections[section.settings.collection] -%}
+{%- assign source_collection = selected_collection -%}
+{%- if source_collection == blank or source_collection.products_count == 0 -%}
+  {%- assign source_collection = collections['all'] -%}
+{%- endif -%}
+{%- assign sold_out_text = 'sections.product.sold_out' | t -%}
+{%- if sold_out_text == blank -%}
+  {%- assign sold_out_text = 'Sold Out' -%}
+{%- endif -%}
+{%- assign view_label = section.settings.cta_label | default: 'View Gift Pack' -%}
+
+{%- assign pinned_product = blank -%}
+{%- if section.settings.product != blank -%}
+  {%- capture pinned_class -%}{%- render 'classify-product', product: section.settings.product -%}{%- endcapture -%}
+  {%- assign pinned_class = pinned_class | strip -%}
+  {%- if pinned_class == target_class -%}
+    {%- assign pinned_product = section.settings.product -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign matched_count = 0 -%}
+{%- assign counted_ids = '|' -%}
+{%- if pinned_product != blank -%}
+  {%- assign counted_ids = counted_ids | append: pinned_product.id | append: '|' -%}
+  {%- assign matched_count = matched_count | plus: 1 -%}
+{%- endif -%}
+{%- if source_collection != blank and source_collection.products_count > 0 -%}
+  {%- for item in source_collection.products -%}
+    {%- capture item_class -%}{%- render 'classify-product', product: item -%}{%- endcapture -%}
+    {%- assign item_class = item_class | strip -%}
+    {%- assign item_id_token = '|' | append: item.id | append: '|' -%}
+    {%- if item_class == target_class -%}
+      {%- unless counted_ids contains item_id_token -%}
+        {%- assign counted_ids = counted_ids | append: item.id | append: '|' -%}
+        {%- assign matched_count = matched_count | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<section
+  id="gift-pack"
+  class="section-bordered"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-low)' }};"
+>
+  {%- if matched_count > 0 -%}
+    {%- assign seen_ids = '|' -%}
+    {%- assign rendered_index = 0 -%}
+
+    {%- if pinned_product != blank -%}
+      {%- assign gift_product = pinned_product -%}
+      {%- assign seen_ids = seen_ids | append: gift_product.id | append: '|' -%}
+      {%- assign rendered_index = rendered_index | plus: 1 -%}
+      {%- assign display_image = gift_product.featured_image -%}
+      {%- if matched_count == 1 and section.settings.image != blank -%}
+        {%- assign display_image = section.settings.image -%}
+      {%- endif -%}
+      {%- assign display_alt = display_image.alt | default: gift_product.title -%}
+      {%- if matched_count == 1 and section.settings.image_alt != blank -%}
+        {%- assign display_alt = section.settings.image_alt -%}
+      {%- endif -%}
+      {%- assign gift_eyebrow = gift_product.metafields.custom.olfactory_family.value | default: gift_product.type -%}
+      {%- if matched_count == 1 and section.settings.eyebrow != blank -%}
+        {%- assign gift_eyebrow = section.settings.eyebrow -%}
+      {%- endif -%}
+      {%- assign gift_desc = gift_product.description | strip_html | truncate: 220 -%}
+      {%- if matched_count == 1 and section.settings.description != blank -%}
+        {%- assign gift_desc = section.settings.description -%}
+      {%- endif -%}
+      {%- assign gift_price_str = gift_product.price | money -%}
+      {%- assign gift_set_label = gift_price_str -%}
+      {%- if matched_count == 1 and section.settings.set_label != blank -%}
+        {%- assign gift_set_label = section.settings.set_label -%}
+      {%- endif -%}
+      <div class="arce-container--flush split-grid-12">
+        <a
+          href="{{ gift_product.url }}"
+          class="gift-pack-media"
+          aria-label="{{ gift_product.title | escape }}"
+          style="display: block;"
+        >
+          {%- render 'responsive-image',
+            image: display_image,
+            alt: display_alt,
+            class: 'w-full h-full object-cover',
+            sizes: '(min-width: 1024px) 66vw, 100vw',
+            widths: '540, 720, 1080, 1440',
+            placeholder: 'lifestyle-2'
+          -%}
+        </a>
+
+        <div class="gift-pack-content" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-low)' }};">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            {%- if gift_eyebrow != blank -%}
+              <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                {{ gift_eyebrow | escape }}
+              </span>
+            {%- endif -%}
+
+            <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+              <a href="{{ gift_product.url }}" style="color: inherit; text-decoration: none;">
+                {{ gift_product.title | escape }}
+              </a>
+            </h2>
+
+            {%- if gift_desc != blank -%}
+              <p class="font-body text-body-md leading-relaxed text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                {{ gift_desc | escape }}
+              </p>
+            {%- endif -%}
+          </div>
+
+          <div class="gift-pack-footer">
+            <div style="display: flex; align-items: flex-end; gap: 8px;">
+              {%- if section.settings.vertical_label != blank -%}
+                <span class="writing-vertical font-display text-display-lg uppercase tracking-widest leading-none" style="color: var(--color-light-on-surface);">
+                  {{ section.settings.vertical_label | escape }}
+                </span>
+              {%- endif -%}
+              <span class="font-mono text-mono-sm uppercase tabular-nums" style="color: var(--color-light-on-surface-variant); padding-bottom: 4px;">
+                {{ gift_set_label | escape }}
+              </span>
+            </div>
+
+            {%- if gift_product.available == false -%}
+              <button type="button" class="btn-editorial-dark" style="padding: 16px 24px;" disabled>
+                <span class="font-mono text-mono-sm">{{ sold_out_text | escape }}</span>
+              </button>
+            {%- elsif gift_product.variants.size == 1 -%}
+              {%- form 'product', gift_product, data-ajax-cart: '' -%}
+                <input type="hidden" name="id" value="{{ gift_product.selected_or_first_available_variant.id }}">
+                <button type="submit" class="btn-editorial-dark" style="padding: 16px 24px;">
+                  <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+                  {%- render 'icon', name: 'arrow-forward' -%}
+                </button>
+              {%- endform -%}
+            {%- else -%}
+              <a href="{{ gift_product.url }}" class="btn-editorial-dark" style="padding: 16px 24px;">
+                <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+                {%- render 'icon', name: 'arrow-forward' -%}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if source_collection != blank and source_collection.products_count > 0 -%}
+      {%- for gift_product in source_collection.products -%}
+        {%- capture item_class -%}{%- render 'classify-product', product: gift_product -%}{%- endcapture -%}
+        {%- assign item_class = item_class | strip -%}
+        {%- assign item_id_token = '|' | append: gift_product.id | append: '|' -%}
+        {%- if item_class == target_class -%}
+          {%- unless seen_ids contains item_id_token -%}
+            {%- assign seen_ids = seen_ids | append: gift_product.id | append: '|' -%}
+            {%- assign rendered_index = rendered_index | plus: 1 -%}
+            {%- assign display_image = gift_product.featured_image -%}
+            {%- if matched_count == 1 and section.settings.image != blank -%}
+              {%- assign display_image = section.settings.image -%}
+            {%- endif -%}
+            {%- assign display_alt = display_image.alt | default: gift_product.title -%}
+            {%- if matched_count == 1 and section.settings.image_alt != blank -%}
+              {%- assign display_alt = section.settings.image_alt -%}
+            {%- endif -%}
+            {%- assign gift_eyebrow = gift_product.metafields.custom.olfactory_family.value | default: gift_product.type -%}
+            {%- if matched_count == 1 and section.settings.eyebrow != blank -%}
+              {%- assign gift_eyebrow = section.settings.eyebrow -%}
+            {%- endif -%}
+            {%- assign gift_desc = gift_product.description | strip_html | truncate: 220 -%}
+            {%- if matched_count == 1 and section.settings.description != blank -%}
+              {%- assign gift_desc = section.settings.description -%}
+            {%- endif -%}
+            {%- assign gift_price_str = gift_product.price | money -%}
+            {%- assign gift_set_label = gift_price_str -%}
+            {%- if matched_count == 1 and section.settings.set_label != blank -%}
+              {%- assign gift_set_label = section.settings.set_label -%}
+            {%- endif -%}
+            <div class="arce-container--flush split-grid-12"{% if rendered_index > 1 %} style="border-top: 1px solid var(--color-light-outline-variant);"{% endif %}>
+              <a
+                href="{{ gift_product.url }}"
+                class="gift-pack-media"
+                aria-label="{{ gift_product.title | escape }}"
+                style="display: block;"
+              >
+                {%- render 'responsive-image',
+                  image: display_image,
+                  alt: display_alt,
+                  class: 'w-full h-full object-cover',
+                  sizes: '(min-width: 1024px) 66vw, 100vw',
+                  widths: '540, 720, 1080, 1440',
+                  placeholder: 'lifestyle-2'
+                -%}
+              </a>
+
+              <div class="gift-pack-content" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-low)' }};">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  {%- if gift_eyebrow != blank -%}
+                    <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                      {{ gift_eyebrow | escape }}
+                    </span>
+                  {%- endif -%}
+
+                  <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+                    <a href="{{ gift_product.url }}" style="color: inherit; text-decoration: none;">
+                      {{ gift_product.title | escape }}
+                    </a>
+                  </h2>
+
+                  {%- if gift_desc != blank -%}
+                    <p class="font-body text-body-md leading-relaxed text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                      {{ gift_desc | escape }}
+                    </p>
+                  {%- endif -%}
+                </div>
+
+                <div class="gift-pack-footer">
+                  <div style="display: flex; align-items: flex-end; gap: 8px;">
+                    {%- if section.settings.vertical_label != blank -%}
+                      <span class="writing-vertical font-display text-display-lg uppercase tracking-widest leading-none" style="color: var(--color-light-on-surface);">
+                        {{ section.settings.vertical_label | escape }}
+                      </span>
+                    {%- endif -%}
+                    <span class="font-mono text-mono-sm uppercase tabular-nums" style="color: var(--color-light-on-surface-variant); padding-bottom: 4px;">
+                      {{ gift_set_label | escape }}
+                    </span>
+                  </div>
+
+                  {%- if gift_product.available == false -%}
+                    <button type="button" class="btn-editorial-dark" style="padding: 16px 24px;" disabled>
+                      <span class="font-mono text-mono-sm">{{ sold_out_text | escape }}</span>
+                    </button>
+                  {%- elsif gift_product.variants.size == 1 -%}
+                    {%- form 'product', gift_product, data-ajax-cart: '' -%}
+                      <input type="hidden" name="id" value="{{ gift_product.selected_or_first_available_variant.id }}">
+                      <button type="submit" class="btn-editorial-dark" style="padding: 16px 24px;">
+                        <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+                        {%- render 'icon', name: 'arrow-forward' -%}
+                      </button>
+                    {%- endform -%}
+                  {%- else -%}
+                    <a href="{{ gift_product.url }}" class="btn-editorial-dark" style="padding: 16px 24px;">
+                      <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+                      {%- render 'icon', name: 'arrow-forward' -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- else -%}
+    <div class="arce-container" style="padding: 48px 24px; text-align: center;">
+      <p class="font-title text-title-md uppercase" style="margin: 0 0 8px; color: var(--color-light-on-surface);">
+        No gift packs found
+      </p>
+      <p class="font-body text-body-sm" style="margin: 0; color: var(--color-light-on-surface-variant);">
+        Add products in Shopify Admin with Category "Perfume Oils" and Product Type "Gift Pack".
+      </p>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.gift_pack.name",
+  "tag": "section",
+  "class": "section-gift-pack",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.gift_pack.settings.bg_color.label",
+      "default": "#F7F3ED"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source collection (optional)"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.gift_pack.settings.product.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.gift_pack.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.gift_pack.settings.image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.gift_pack.settings.eyebrow.label",
+      "default": "005 · Gift Set · 3 × 100 ml"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.gift_pack.settings.heading.label",
+      "default": "ARCE — The Signature Gift Set"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:sections.gift_pack.settings.description.label",
+      "default": "The complete ARCE fragrance experience, beautifully brought together in one signature collection. Includes full-size FORM 01, FORM 02 and FORM 03 (100 ml each) in premium gift packaging."
+    },
+    {
+      "type": "text",
+      "id": "vertical_label",
+      "label": "t:sections.gift_pack.settings.vertical_label.label",
+      "default": "GIFT SET"
+    },
+    {
+      "type": "text",
+      "id": "set_label",
+      "label": "t:sections.gift_pack.settings.set_label.label",
+      "default": "$249.00 · 3 × 100 ml"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.gift_pack.settings.cta_label.label",
+      "default": "Shop Gift Set"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.gift_pack.settings.cta_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.gift_pack.name"
+    }
+  ]
+}
+{% endschema %}

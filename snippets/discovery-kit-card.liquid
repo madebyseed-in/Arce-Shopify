@@ -1,0 +1,105 @@
+{%- liquid
+  assign kit_image = kit_product.featured_image
+  if use_overrides and section.settings.image != blank
+    assign kit_image = section.settings.image
+  endif
+  assign kit_variant = kit_product.selected_or_first_available_variant
+  assign kit_alt = kit_image.alt | default: kit_product.title
+  if use_overrides and section.settings.image_alt != blank
+    assign kit_alt = section.settings.image_alt
+  endif
+  assign kit_eyebrow = kit_product.metafields.custom.olfactory_family.value | default: kit_product.type
+  if use_overrides and section.settings.eyebrow != blank
+    assign kit_eyebrow = section.settings.eyebrow
+  endif
+  assign kit_desc = kit_product.description | strip_html | truncate: 220
+  if use_overrides and section.settings.description != blank
+    assign kit_desc = section.settings.description
+  endif
+  assign kit_cta = section.settings.cta_label
+  if kit_cta == blank
+    assign kit_price_str = kit_product.price | money
+    assign kit_cta = 'Add to Bag — ' | append: kit_price_str
+  endif
+-%}
+<div class="arce-container--flush split-grid-12"{% if has_top_border %} style="border-top: 1px solid var(--color-light-outline-variant);"{% endif %}>
+  <div class="discovery-left">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      {%- if kit_eyebrow != blank -%}
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+          {{ kit_eyebrow | escape }}
+        </span>
+      {%- endif -%}
+
+      <h2 class="font-headline text-headline-lg uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+        <a href="{{ kit_product.url }}" style="color: inherit; text-decoration: none;">
+          {{ kit_product.title | escape }}
+        </a>
+      </h2>
+
+      {%- if kit_desc != blank -%}
+        <p class="font-body text-body-md text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+          {{ kit_desc | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--color-light-outline-variant);">
+      <div style="display: flex; align-items: baseline; justify-content: space-between;">
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+          {{ section.settings.format_label | default: kit_product.type | escape }}
+        </span>
+        {%- if use_overrides and section.settings.price_override != blank -%}
+          <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+            {{ section.settings.price_override | escape }}
+          </span>
+        {%- else -%}
+          <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+            {{ kit_product.price | money }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      {%- if kit_product.available == false -%}
+        <button type="button" class="btn-editorial-dark w-full" disabled>
+          {{ sold_out_text | escape }}
+        </button>
+      {%- elsif kit_product.variants.size == 1 -%}
+        {%- form 'product', kit_product, data-ajax-cart: '' -%}
+          <input type="hidden" name="id" value="{{ kit_variant.id }}">
+          <button type="submit" class="btn-editorial-dark w-full">
+            {{ kit_cta | escape }}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a href="{{ kit_product.url }}" class="btn-editorial-dark w-full">
+          {{ view_label | escape }}
+        </a>
+      {%- endif -%}
+
+      {%- if show_quiz and section.settings.show_quiz_trigger and settings.enable_scent_quiz -%}
+        <button
+          type="button"
+          data-open-overlay="ScentQuizModal"
+          class="font-mono text-mono-sm uppercase tracking-widest text-left"
+          style="align-self: flex-start; color: var(--color-light-on-surface-variant); text-decoration: underline; text-underline-offset: 4px;"
+        >
+          {{ section.settings.quiz_link_label | escape }}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="discovery-right" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+    <a href="{{ kit_product.url }}" class="discovery-media-frame" aria-label="{{ kit_product.title | escape }}">
+      {%- render 'responsive-image',
+        image: kit_image,
+        alt: kit_alt,
+        class: 'w-full object-contain',
+        sizes: '(min-width: 1024px) 55vw, 100vw',
+        widths: '480, 720, 960',
+        placeholder: 'product-2'
+      -%}
+    </a>
+  </div>
+</div>

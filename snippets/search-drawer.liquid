@@ -1,0 +1,55 @@
+{% comment %}
+  Renders the predictive search modal with progressive enhancement fallback to routes.search_url.
+{% endcomment %}
+
+<div
+  id="SearchDrawer"
+  class="overlay-backdrop overlay-backdrop--top"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.search.title' | t }}"
+  aria-hidden="true"
+  data-overlay
+  hidden
+>
+  <div class="modal-panel">
+    <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 16px;">
+      <span class="font-label text-label-lg uppercase" style="color: var(--color-light-on-surface);">
+        {{ 'general.search.title' | t }}
+      </span>
+      <button
+        type="button"
+        data-close-overlay
+        aria-label="{{ 'general.accessibility.close' | t }}"
+        style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;"
+      >
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" style="display: flex; gap: 12px;">
+      <input type="hidden" name="options[prefix]" value="last">
+      <div style="position: relative; flex: 1; display: flex; align-items: center;">
+        <span style="position: absolute; left: 14px; color: var(--color-light-on-surface-variant); pointer-events: none;">
+          {%- render 'icon', name: 'search' -%}
+        </span>
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          aria-label="{{ 'general.search.title' | t }}"
+          class="editorial-input"
+          style="padding-left: 42px;"
+          data-predictive-search-input
+          data-autofocus
+        >
+      </div>
+      <button type="submit" class="btn-editorial-dark">
+        {{ 'general.search.submit' | t }}
+      </button>
+    </form>
+
+    <div data-predictive-search-results style="display: flex; flex-direction: column; overflow-y: auto; max-height: 55vh;"></div>
+  </div>
+</div>

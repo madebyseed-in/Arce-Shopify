@@ -1,0 +1,315 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "header_surfaces": { "content": "Brand Surfaces & Ink" },
+        "header_accents": { "content": "Fragrance Accents" },
+        "color_background": { "label": "Warm Paper Background" },
+        "color_surface_lowest": { "label": "Pure Surface" },
+        "color_surface_low": { "label": "Soft Surface" },
+        "color_surface_variant": { "label": "Editorial Warm Tint" },
+        "color_primary": { "label": "Primary Espresso Ink" },
+        "color_on_primary": { "label": "Text on Primary" },
+        "color_on_surface": { "label": "Body Ink" },
+        "color_on_surface_variant": { "label": "Muted Ink" },
+        "color_outline_variant": { "label": "Hairline Border" },
+        "color_dark_surface": { "label": "Dark Charcoal Surface" },
+        "color_dark_on_surface": { "label": "Text on Dark Surface" },
+        "color_moon_dust": { "label": "Accent 1 — Slate Blue" },
+        "color_of_our_own": { "label": "Accent 2 — Forest Green" },
+        "color_nostalgia": { "label": "Accent 3 — Terracotta" }
+      }
+    },
+    "cart": {
+      "name": "Shopping Bag",
+      "settings": {
+        "cart_type": {
+          "label": "Cart behavior",
+          "options__1": { "label": "Slide-over bag drawer" },
+          "options__2": { "label": "Dedicated cart page" }
+        },
+        "free_shipping_threshold": {
+          "label": "Free shipping threshold",
+          "info": "In store currency units (e.g. 75 for $75.00)."
+        },
+        "enable_cart_notes": {
+          "label": "Enable order / gift notes in bag"
+        }
+      }
+    },
+    "newsletter": {
+      "name": "Newsletter Popup",
+      "settings": {
+        "newsletter_heading": { "label": "Popup heading" },
+        "newsletter_body": { "label": "Popup message" },
+        "newsletter_placeholder": { "label": "Email input placeholder" },
+        "newsletter_button_label": { "label": "Submit button label" },
+        "newsletter_success": { "label": "Success message" }
+      }
+    },
+    "social_media": {
+      "name": "Social & Community",
+      "settings": {
+        "social_instagram_link": { "label": "Instagram URL" },
+        "social_facebook_link": { "label": "Facebook URL" },
+        "instagram_handle": { "label": "Instagram handle" }
+      }
+    },
+    "scent_quiz": {
+      "name": "Scent Finder Quiz",
+      "settings": {
+        "enable_scent_quiz": { "label": "Enable Scent Finder Quiz modal" },
+        "quiz_product_moon_dust": { "label": "Fresh / Citrusy / Earthy recommendation" },
+        "quiz_product_of_our_own": { "label": "Woody / Smoky / Berry recommendation" },
+        "quiz_product_nostalgia": { "label": "Floral / Creamy / Woody recommendation" }
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Header & Announcement",
+      "settings": {
+        "show_announcement": { "label": "Show announcement bar" },
+        "announcement_text": { "label": "Announcement text" },
+        "announcement_link": { "label": "Announcement link (optional)" },
+        "overlay_on_hero": { "label": "Overlay header on homepage hero" },
+        "logo_text": { "label": "Brand wordmark (if no logo image)" },
+        "logo_image": { "label": "Custom logo image" },
+        "logo_alt": { "label": "Logo image alt text" },
+        "logo_link": { "label": "Logo link URL (defaults to homepage)" },
+        "menu": { "label": "Primary navigation menu" },
+        "nav_separator": { "label": "Navigation separator character" },
+        "show_search": { "label": "Show search icon button" },
+        "scent_quiz_label": { "label": "Mobile menu Scent Quiz link label" },
+        "primary_nav_aria": { "label": "Primary nav accessibility label" },
+        "mobile_nav_aria": { "label": "Mobile nav accessibility label" },
+        "menu_aria_label": { "label": "Menu toggle button accessibility label" },
+        "search_aria_label": { "label": "Search icon accessibility label" },
+        "cart_aria_label": { "label": "Cart icon accessibility label" }
+      }
+    },
+    "hero": {
+      "name": "Editorial Hero Campaign",
+      "settings": {
+        "image": { "label": "Hero background image" },
+        "image_alt": { "label": "Hero image alt text" },
+        "bg_color": { "label": "Fallback background color" },
+        "scrim_opacity": { "label": "Overlay scrim opacity (%)" },
+        "heading": { "label": "Display headline" },
+        "tagline": { "label": "Right-column editorial tagline" },
+        "primary_cta_label": { "label": "Primary button label" },
+        "primary_cta_link": { "label": "Primary button link" },
+        "secondary_cta_label": { "label": "Secondary button label" },
+        "secondary_cta_link": { "label": "Secondary button link" },
+        "min_height": { "label": "Minimum desktop height (px)" }
+      }
+    },
+    "featured_products": {
+      "name": "Signature Scents Grid",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "heading": { "label": "Section heading" },
+        "eyebrow": { "label": "Optional eyebrow label" },
+        "collection": { "label": "Perfumes collection (used unless product blocks are linked)" },
+        "products_limit": { "label": "Max products from collection" },
+        "layout_mode": {
+          "label": "Layout style",
+          "options__1": { "label": "Auto (Grid for 1–3, Carousel for 4+)" },
+          "options__2": { "label": "Always horizontal scroll carousel" },
+          "options__3": { "label": "Always multi-row grid" }
+        },
+        "cards_per_view_desktop": { "label": "Visible cards on desktop (carousel)" },
+        "show_carousel_arrows": { "label": "Show left / right scroll arrows" },
+        "placeholder_count": { "label": "Placeholder cards (when empty)" },
+        "show_quick_add": { "label": "Enable Quick Add button" },
+        "quick_add_label": { "label": "Quick Add button label" },
+        "select_options_label": { "label": "Select Options label (multi-variant)" },
+        "sold_out_label": { "label": "Sold Out label" },
+        "empty_card_title": { "label": "Empty slot title" },
+        "empty_card_subtitle": { "label": "Empty slot subtitle" },
+        "prev_aria_label": { "label": "Left arrow accessibility label" },
+        "next_aria_label": { "label": "Right arrow accessibility label" },
+        "view_all_label": { "label": "Optional View All link label" },
+        "view_all_link": { "label": "Optional View All link URL" }
+      }
+    },
+    "marquee": {
+      "name": "Tilted Editorial Marquee",
+      "settings": {
+        "text": { "label": "Marquee statement" },
+        "aria_label": { "label": "Accessibility label" },
+        "section_bg": { "label": "Outer section background color" },
+        "ribbon_bg": { "label": "Ribbon background color" },
+        "text_color": { "label": "Ribbon text color" },
+        "tilt_angle": { "label": "Ribbon tilt (degrees)" },
+        "speed_seconds": { "label": "Scroll duration (seconds)" }
+      }
+    },
+    "gift_pack": {
+      "name": "Gift Pack Split Feature",
+      "settings": {
+        "bg_color": { "label": "Panel background color" },
+        "product": { "label": "Gift pack product" },
+        "image": { "label": "Feature image (overrides product image)" },
+        "image_alt": { "label": "Feature image alt text" },
+        "eyebrow": { "label": "Kicker label" },
+        "heading": { "label": "Headline" },
+        "description": { "label": "Editorial copy" },
+        "vertical_label": { "label": "Vertical display wordmark" },
+        "set_label": { "label": "Set caption" },
+        "cta_label": { "label": "Button label" },
+        "cta_link": { "label": "Fallback link (if no product selected)" }
+      }
+    },
+    "discovery_kit": {
+      "name": "Discovery Kit Split",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "product": { "label": "Discovery kit product" },
+        "image": { "label": "Product image override" },
+        "image_alt": { "label": "Product image alt text" },
+        "eyebrow": { "label": "Kicker label" },
+        "heading": { "label": "Headline" },
+        "description": { "label": "Description" },
+        "format_label": { "label": "Format specification label" },
+        "price_fallback": { "label": "Fallback price (if no product selected)" },
+        "price_override": { "label": "Price text override (optional)" },
+        "cta_label": { "label": "Add to bag button label" },
+        "cta_link": { "label": "Fallback link (if no product selected)" },
+        "sold_out_label": { "label": "Sold Out label" },
+        "show_quiz_trigger": { "label": "Show Scent Finder Quiz link" },
+        "quiz_link_label": { "label": "Quiz link label" }
+      }
+    },
+    "brand_story": {
+      "name": "About Us Banner",
+      "settings": {
+        "image": { "label": "Background photograph" },
+        "image_alt": { "label": "Background image alt text" },
+        "overlay_color": { "label": "Overlay scrim color" },
+        "scrim_opacity": { "label": "Overlay scrim opacity (%)" },
+        "heading": { "label": "Display heading" },
+        "subtitle": { "label": "Monospace subtitle" },
+        "cta_label": { "label": "Button label" },
+        "cta_link": { "label": "Story page link" }
+      }
+    },
+    "brand_values": {
+      "name": "Brand Values Strip",
+      "settings": {
+        "bg_color": { "label": "Section background color" }
+      }
+    },
+    "outside_perfumes": {
+      "name": "Outside Perfumes",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "eyebrow": { "label": "Kicker label" },
+        "heading": { "label": "Section heading" },
+        "collection": { "label": "Accessories collection (used unless product blocks are linked)" },
+        "products_limit": { "label": "Max products from collection" },
+        "layout_mode": {
+          "label": "Layout style",
+          "options__1": { "label": "Auto (Grid for 1–3, Carousel for 4+)" },
+          "options__2": { "label": "Always horizontal scroll carousel" },
+          "options__3": { "label": "Always multi-row grid" }
+        },
+        "show_carousel_arrows": { "label": "Show left / right scroll arrows" },
+        "show_quick_add": { "label": "Enable Quick Add button" },
+        "quick_add_label": { "label": "Quick Add button label" },
+        "select_options_label": { "label": "Select Options label" },
+        "sold_out_label": { "label": "Sold Out label" },
+        "empty_card_title": { "label": "Empty slot title" },
+        "empty_card_subtitle": { "label": "Empty slot subtitle" },
+        "prev_aria_label": { "label": "Left arrow accessibility label" },
+        "next_aria_label": { "label": "Right arrow accessibility label" }
+      }
+    },
+    "testimonials": {
+      "name": "Customer Reviews Split",
+      "settings": {
+        "left_bg_color": { "label": "Left dark panel color" },
+        "right_bg_color": { "label": "Right light panel color" },
+        "quote_mark": { "label": "Large decorative quote mark" },
+        "star_rating": { "label": "Displayed star rating" },
+        "rating_text": { "label": "Aggregate rating display" },
+        "review_count_text": { "label": "Total reviews label" },
+        "prev_aria_label": { "label": "Previous button accessibility label" },
+        "next_label": { "label": "Next button label" },
+        "tabs_aria_label": { "label": "Review tabs accessibility label" }
+      }
+    },
+    "community_gallery": {
+      "name": "Social & Press Strip",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "show_scroll_button": { "label": "Show horizontal scroll arrow" },
+        "scroll_aria_label": { "label": "Scroll arrow accessibility label" }
+      }
+    },
+    "footer": {
+      "name": "Editorial Footer",
+      "settings": {
+        "bg_color": { "label": "Footer background color" },
+        "show_promo_bar": { "label": "Show FB / Promo / IG top row" },
+        "social_fb_label": { "label": "Left social link label" },
+        "social_ig_label": { "label": "Right social link label" },
+        "promo_label": { "label": "Center offer button label" },
+        "promo_link": { "label": "Optional offer link (leaves popup if empty)" },
+        "copyright_text": { "label": "Copyright text override" },
+        "credit_label": { "label": "Secondary credit label" },
+        "credit_link": { "label": "Secondary credit URL" },
+        "show_wordmark": { "label": "Show monumental wordmark" },
+        "wordmark_text": { "label": "Wordmark text (defaults to shop name)" },
+        "wordmark_image": { "label": "Custom wordmark image (overrides SVG text)" }
+      }
+    },
+    "craft_showcase": {
+      "name": "Handmade Craft Split",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "heading_line_1": { "label": "Headline line 1" },
+        "heading_line_2": { "label": "Headline line 2" },
+        "heading_line_3": { "label": "Headline line 3" },
+        "caption": { "label": "Editorial note" },
+        "thumb_1": { "label": "Fallback card image 1" },
+        "thumb_1_alt": { "label": "Fallback card 1 alt text" },
+        "thumb_2": { "label": "Fallback card image 2" },
+        "thumb_2_alt": { "label": "Fallback card 2 alt text" },
+        "thumb_3": { "label": "Fallback card image 3" },
+        "thumb_3_alt": { "label": "Fallback card 3 alt text" },
+        "feature_image": { "label": "Right feature photograph" },
+        "feature_image_alt": { "label": "Feature photograph alt text" }
+      },
+      "blocks": {
+        "craft_card": { "name": "Image Card" }
+      }
+    },
+    "related_products": {
+      "name": "You May Like Carousel",
+      "settings": {
+        "bg_color": { "label": "Section background color" },
+        "heading": { "label": "Section heading" },
+        "collection": { "label": "Collection" },
+        "products_limit": { "label": "Maximum products" },
+        "fallback_title_prefix": { "label": "Placeholder card title prefix" },
+        "fallback_price": { "label": "Placeholder card price" },
+        "shop_all_label": { "label": "Footer link label" },
+        "shop_all_link": { "label": "Footer link URL" }
+      }
+    },
+    "about_page": {
+      "name": "About Us Editorial Page"
+    },
+    "order_process": {
+      "name": "Order Process"
+    },
+    "main_login": {
+      "name": "Customer Sign In"
+    },
+    "main_account": {
+      "name": "Customer Account"
+    }
+  }
+}

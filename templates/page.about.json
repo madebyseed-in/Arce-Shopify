@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "about-page",
+      "settings": {
+        "dark_bg": "#141310",
+        "dark_text": "#FDF9F3",
+        "light_bg": "#FDF9F3",
+        "light_text": "#1C1C18",
+        "hero_title": "ABOUT US",
+        "hero_subtitle": "Meet the House Behind the Scents",
+        "manifesto_kicker": "Fragrance Shouldn't Feel Like a Guessing Game",
+        "manifesto_heading": "We want curious wearers to spend less time trying to <em>“stand out”</em> and more time wearing what they <em>truly</em> love",
+        "story_col_left": "<p>ARCE began the way most lasting houses do: a late-night notebook, a quiet desk in the Bronx, and a feeling that fine fragrance could be more intimate than a department-store counter.</p><p>The more we spoke with friends, artists, and collectors, the clearer it became that people wanted scents grounded in memory rather than fleeting trends. We set out to compose small-batch Eau de Parfums that feel clear, calm, and unmistakably personal from the very first spray.</p>",
+        "story_col_right": "<p>Every accord is formulated with cruelty-free, vegan-friendly botanicals and macerated slowly in New York City—giving crisp citrus, dark forest woods, and warm resins space to settle naturally on skin.</p><p>What started as a three-scent study has grown into a dedicated studio of formulators, designers, and storytellers. We believe great fragrance starts with intention—and when a bottle feels like you, everything else follows.</p>",
+        "team_heading": "Meet Your New Team",
+        "team_description": "A close-knit studio of noses, tactile designers, and scent archivists crafting every ARCE release in small runs from our Bronx workshop.",
+        "team_cta_label": "Work With Us",
+        "team_cta_link": "/pages/contact",
+        "team_secondary_cta_label": "Explore Scents",
+        "team_secondary_cta_link": "/collections/perfumes"
+      },
+      "blocks": {
+        "member_1": {
+          "type": "team_member",
+          "settings": {
+            "name": "Elodie March",
+            "role": "Lead Fragrance Formulator"
+          }
+        },
+        "member_2": {
+          "type": "team_member",
+          "settings": {
+            "name": "Sloane Mercer",
+            "role": "Creative & Spatial Director"
+          }
+        },
+        "member_3": {
+          "type": "team_member",
+          "settings": {
+            "name": "Keta Burke-Williams",
+            "role": "Founder & Chief Nose"
+          }
+        }
+      },
+      "block_order": ["member_1", "member_2", "member_3"]
+    }
+  },
+  "order": ["main"]
+}

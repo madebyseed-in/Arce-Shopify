@@ -1,0 +1,372 @@
+{%- assign target_class = 'perfume' -%}
+{%- assign selected_collection = collections[section.settings.collection] -%}
+{%- assign source_collection = selected_collection -%}
+{%- if source_collection == blank or source_collection.products_count == 0 -%}
+  {%- assign source_collection = collections['all'] -%}
+{%- endif -%}
+{%- assign max_items = section.settings.products_limit | default: 6 -%}
+
+{%- assign use_blocks = false -%}
+{%- assign total_items = 0 -%}
+{%- assign seen_ids = '|' -%}
+{%- capture cards_markup -%}
+  {%- for block in section.blocks -%}
+    {%- assign card_product = block.settings.product -%}
+    {%- assign render_block = false -%}
+    {%- if card_product != blank -%}
+      {%- capture block_class -%}{%- render 'classify-product', product: card_product -%}{%- endcapture -%}
+      {%- assign block_class = block_class | strip -%}
+      {%- assign block_id_token = '|' | append: card_product.id | append: '|' -%}
+      {%- if block_class == target_class -%}
+        {%- unless seen_ids contains block_id_token -%}
+          {%- assign seen_ids = seen_ids | append: card_product.id | append: '|' -%}
+          {%- assign render_block = true -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- elsif block.settings.image_override != blank and block.settings.link_override != blank -%}
+      {%- assign render_block = true -%}
+    {%- endif -%}
+    {%- if render_block -%}
+      {%- assign use_blocks = true -%}
+      {%- assign total_items = total_items | plus: 1 -%}
+      <div class="__ARCE_CARD_CLS__" data-block-id="{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- render 'product-card',
+          product: card_product,
+          image_override: block.settings.image_override,
+          title_override: block.settings.title_override,
+          subtitle_override: block.settings.subtitle_override,
+          price_override: block.settings.price_override,
+          link_override: block.settings.link_override,
+          accent_color: block.settings.accent_color,
+          show_quick_add: section.settings.show_quick_add,
+          quick_add_label: section.settings.quick_add_label,
+          select_options_label: section.settings.select_options_label,
+          sold_out_label: section.settings.sold_out_label
+        -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- unless use_blocks -%}
+    {%- if source_collection != blank and source_collection.products_count > 0 -%}
+      {%- assign seen_ids = '|' -%}
+      {%- for product in source_collection.products -%}
+        {%- if total_items >= max_items -%}
+          {%- break -%}
+        {%- endif -%}
+        {%- capture item_class -%}{%- render 'classify-product', product: product -%}{%- endcapture -%}
+        {%- assign item_class = item_class | strip -%}
+        {%- assign item_id_token = '|' | append: product.id | append: '|' -%}
+        {%- if item_class == target_class -%}
+          {%- unless seen_ids contains item_id_token -%}
+            {%- assign seen_ids = seen_ids | append: product.id | append: '|' -%}
+            {%- assign total_items = total_items | plus: 1 -%}
+            <div class="__ARCE_CARD_CLS__">
+              {%- render 'product-card',
+                product: product,
+                show_quick_add: section.settings.show_quick_add,
+                quick_add_label: section.settings.quick_add_label,
+                select_options_label: section.settings.select_options_label,
+                sold_out_label: section.settings.sold_out_label
+              -%}
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign is_carousel = false
+  if section.settings.layout_mode == 'carousel'
+    assign is_carousel = true
+  elsif section.settings.layout_mode == 'auto' and total_items > 3
+    assign is_carousel = true
+  endif
+  assign card_wrapper_cls = ''
+  if is_carousel
+    assign card_wrapper_cls = 'scents-carousel__item'
+  endif
+  assign empty_title = section.settings.empty_card_title | default: 'No perfumes found'
+  assign empty_subtitle = section.settings.empty_card_subtitle | default: 'Add products in Shopify Admin with Product Type "Perfume".'
+  assign prev_label = section.settings.prev_aria_label
+  if prev_label == blank
+    assign prev_label = 'general.accessibility.previous' | t
+  endif
+  assign next_label = section.settings.next_aria_label
+  if next_label == blank
+    assign next_label = 'general.accessibility.next' | t
+  endif
+-%}
+
+<section
+  id="worlds-{{ section.id }}"
+  class="section-pad section-bordered"
+  data-featured-scents
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};"
+>
+  <div class="arce-container" style="display: flex; flex-direction: column; gap: 32px;">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank or is_carousel -%}
+      <div class="scents-header{% if is_carousel and section.settings.show_carousel_arrows %} scents-header--with-nav{% else %} scents-header--mobile-nav{% endif %}">
+        <div class="{% unless is_carousel and section.settings.show_carousel_arrows %}scents-header__title-wrap{% endunless %}">
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); display: block; margin-bottom: 6px;">
+              {{ section.settings.eyebrow | escape }}
+            </span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="font-headline text-headline-lg uppercase tracking-tight text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+              {{ section.settings.heading | escape }}
+            </h2>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_carousel_arrows -%}
+          <div class="scents-nav-controls{% unless is_carousel %} scents-nav-controls--mobile-only{% endunless %}">
+            <button
+              type="button"
+              data-featured-prev
+              aria-label="{{ prev_label | escape }}"
+              class="circle-nav-btn"
+              disabled
+            >
+              {%- render 'icon', name: 'arrow-back' -%}
+            </button>
+            <button
+              type="button"
+              data-featured-next
+              aria-label="{{ next_label | escape }}"
+              class="circle-nav-btn"
+            >
+              {%- render 'icon', name: 'arrow-forward' -%}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div
+      class="{% if is_carousel %}scents-carousel{% else %}scents-grid scents-grid--mobile-carousel{% endif %}"
+      data-featured-track
+      {% if is_carousel %}data-cards-desktop="{{ section.settings.cards_per_view_desktop | default: 3 }}"{% endif %}
+    >
+      {%- if total_items > 0 -%}
+        {{ cards_markup | replace: '__ARCE_CARD_CLS__', card_wrapper_cls }}
+      {%- else -%}
+        <div style="grid-column: 1 / -1; width: 100%; padding: 48px 24px; border: 1px dashed var(--color-light-outline-variant); text-align: center; background-color: var(--color-light-surface-container-low);">
+          <p class="font-title text-title-md uppercase" style="margin: 0 0 8px; color: var(--color-light-on-surface);">
+            {{ empty_title | escape }}
+          </p>
+          <p class="font-body text-body-sm" style="margin: 0; color: var(--color-light-on-surface-variant);">
+            {{ empty_subtitle | escape }}
+          </p>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- assign view_all_href = section.settings.view_all_link | default: selected_collection.url | default: routes.all_products_collection_url -%}
+    {%- if section.settings.view_all_label != blank -%}
+      <div class="text-center" style="padding-top: 8px;">
+        <a
+          href="{{ view_all_href }}"
+          class="font-mono text-mono-sm uppercase tracking-widest"
+          style="text-decoration: underline; text-underline-offset: 4px; color: var(--color-light-on-surface);"
+        >
+          {{ section.settings.view_all_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_products.name",
+  "tag": "section",
+  "class": "section-featured-products",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.featured_products.settings.bg_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.featured_products.settings.eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.featured_products.settings.heading.label",
+      "default": "Meet the Award-Winning Scents"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured_products.settings.collection.label"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "t:sections.featured_products.settings.products_limit.label",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "t:sections.featured_products.settings.layout_mode.label",
+      "options": [
+        { "value": "auto", "label": "t:sections.featured_products.settings.layout_mode.options__1.label" },
+        { "value": "carousel", "label": "t:sections.featured_products.settings.layout_mode.options__2.label" },
+        { "value": "grid", "label": "t:sections.featured_products.settings.layout_mode.options__3.label" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "cards_per_view_desktop",
+      "label": "t:sections.featured_products.settings.cards_per_view_desktop.label",
+      "options": [
+        { "value": "3", "label": "3 cards" },
+        { "value": "4", "label": "4 cards" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_carousel_arrows",
+      "label": "t:sections.featured_products.settings.show_carousel_arrows.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "placeholder_count",
+      "label": "t:sections.featured_products.settings.placeholder_count.label",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "t:sections.featured_products.settings.show_quick_add.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "t:sections.featured_products.settings.quick_add_label.label",
+      "default": "Quick Add"
+    },
+    {
+      "type": "text",
+      "id": "select_options_label",
+      "label": "t:sections.featured_products.settings.select_options_label.label",
+      "default": "Select Options"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "t:sections.featured_products.settings.sold_out_label.label",
+      "default": "Sold Out"
+    },
+    {
+      "type": "text",
+      "id": "empty_card_title",
+      "label": "t:sections.featured_products.settings.empty_card_title.label",
+      "default": "No perfumes found"
+    },
+    {
+      "type": "text",
+      "id": "empty_card_subtitle",
+      "label": "t:sections.featured_products.settings.empty_card_subtitle.label",
+      "default": "Add products in Shopify Admin with Product Type Perfume."
+    },
+    {
+      "type": "text",
+      "id": "prev_aria_label",
+      "label": "t:sections.featured_products.settings.prev_aria_label.label",
+      "default": "Scroll scents left"
+    },
+    {
+      "type": "text",
+      "id": "next_aria_label",
+      "label": "t:sections.featured_products.settings.next_aria_label.label",
+      "default": "Scroll scents right"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "t:sections.featured_products.settings.view_all_label.label"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "t:sections.featured_products.settings.view_all_link.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "scent_card",
+      "name": "Featured Fragrance",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_override",
+          "label": "Image override"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title override"
+        },
+        {
+          "type": "text",
+          "id": "subtitle_override",
+          "label": "Olfactory family subtitle override"
+        },
+        {
+          "type": "text",
+          "id": "price_override",
+          "label": "Price label override (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link_override",
+          "label": "Link override (optional)"
+        },
+        {
+          "type": "select",
+          "id": "accent_color",
+          "label": "Quick-add hover accent",
+          "options": [
+            { "value": "", "label": "Default" },
+            { "value": "moon-dust", "label": "Slate Blue" },
+            { "value": "of-our-own", "label": "Forest Green" },
+            { "value": "nostalgia", "label": "Terracotta" }
+          ],
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_products.name"
+    }
+  ]
+}
+{% endschema %}

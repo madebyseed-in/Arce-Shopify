@@ -1,0 +1,151 @@
+<!doctype html>
+<html class="scroll-smooth" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags' -%}
+
+    {{ content_for_header }}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    >
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap"
+        rel="stylesheet"
+      >
+    </noscript>
+
+    {%- style -%}
+      :root {
+        --color-moon-dust: {{ settings.color_moon_dust }};
+        --color-of-our-own: {{ settings.color_of_our_own }};
+        --color-nostalgia: {{ settings.color_nostalgia }};
+
+        --color-light-primary: {{ settings.color_primary }};
+        --color-light-on-primary: {{ settings.color_on_primary }};
+        --color-light-background: {{ settings.color_background }};
+        --color-light-surface: {{ settings.color_background }};
+        --color-light-surface-container-lowest: {{ settings.color_surface_lowest }};
+        --color-light-surface-container-low: {{ settings.color_surface_low }};
+        --color-light-surface-variant: {{ settings.color_surface_variant }};
+        --color-light-on-surface: {{ settings.color_on_surface }};
+        --color-light-on-surface-variant: {{ settings.color_on_surface_variant }};
+        --color-light-outline-variant: {{ settings.color_outline_variant }};
+        --color-dark-surface: {{ settings.color_dark_surface }};
+        --color-dark-on-surface: {{ settings.color_dark_on_surface }};
+      }
+    {%- endstyle -%}
+
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      (function () {
+        var doc = document.documentElement;
+        doc.className = doc.className.replace('no-js', 'js');
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try {
+          seen = window.sessionStorage.getItem('arce_preloader_seen_v1') === '1';
+        } catch (e) {}
+        var isHome = {{ template.name | json }} === 'index';
+        var navEntries = window.performance && window.performance.getEntriesByType
+          ? window.performance.getEntriesByType('navigation')
+          : [];
+        var isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
+        if (reduced || (seen && !(isHome && isReload))) {
+          doc.classList.add('preloader-skip');
+          if (!reduced) {
+            doc.classList.add('page-is-entering');
+          }
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="template-{{ template.name | handle }} bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+    {%- if settings.enable_preloader != false -%}
+      {%- render 'preloader' -%}
+    {%- endif -%}
+
+    <a class="skip-to-content-link" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
+    <div class="min-h-screen flex flex-col overflow-x-hidden">
+      {% sections 'header-group' %}
+
+      <main id="MainContent" class="flex-1" role="main" tabindex="-1">
+        {{ content_for_layout }}
+      </main>
+
+      {% sections 'footer-group' %}
+    </div>
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {%- render 'cart-drawer' -%}
+    {%- endif -%}
+
+    {%- render 'search-drawer' -%}
+    {%- render 'newsletter-modal' -%}
+
+    {%- if settings.enable_scent_quiz -%}
+      {%- render 'scent-quiz-modal' -%}
+    {%- endif -%}
+
+    <script>
+      window.shopConfig = {
+        cartType: {{ settings.cart_type | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 75 | times: 100 }},
+        moneyFormat: {{ shop.money_format | json }},
+        routes: {
+          rootUrl: {{ routes.root_url | json }},
+          cartUrl: {{ routes.cart_url | json }},
+          cartAddUrl: {{ routes.cart_add_url | json }},
+          cartChangeUrl: {{ routes.cart_change_url | json }},
+          cartUpdateUrl: {{ routes.cart_update_url | json }},
+          searchUrl: {{ routes.search_url | json }},
+          predictiveSearchUrl: {{ routes.predictive_search_url | json }}
+        },
+        strings: {
+          freeShippingUnlocked: {{ 'sections.cart.free_shipping_unlocked' | t | json }},
+          freeShippingRemaining: {{ 'sections.cart.free_shipping_remaining' | t | json }},
+          emptyBag: {{ 'sections.cart.empty' | t | json }},
+          emptyBagSubtext: {{ 'sections.cart.empty_subtext' | t | json }},
+          soldOut: {{ 'sections.product.sold_out' | t | json }},
+          unavailable: {{ 'sections.product.unavailable' | t | json }},
+          addToCart: {{ 'sections.product.add_to_cart' | t | json }},
+          searchNoResults: {{ 'general.search.no_results' | t: terms: '[terms]' | json }}
+        }
+      };
+    </script>
+
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  </body>
+</html>

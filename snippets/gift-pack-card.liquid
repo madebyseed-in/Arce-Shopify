@@ -1,0 +1,94 @@
+{%- liquid
+  assign display_image = gift_product.featured_image
+  if use_overrides and section.settings.image != blank
+    assign display_image = section.settings.image
+  endif
+  assign display_alt = display_image.alt | default: gift_product.title
+  if use_overrides and section.settings.image_alt != blank
+    assign display_alt = section.settings.image_alt
+  endif
+  assign gift_eyebrow = gift_product.metafields.custom.olfactory_family.value | default: gift_product.type
+  if use_overrides and section.settings.eyebrow != blank
+    assign gift_eyebrow = section.settings.eyebrow
+  endif
+  assign gift_desc = gift_product.description | strip_html | truncate: 220
+  if use_overrides and section.settings.description != blank
+    assign gift_desc = section.settings.description
+  endif
+  assign gift_price_str = gift_product.price | money
+  assign gift_set_label = gift_price_str
+  if use_overrides and section.settings.set_label != blank
+    assign gift_set_label = section.settings.set_label
+  endif
+-%}
+<div class="arce-container--flush split-grid-12"{% if has_top_border %} style="border-top: 1px solid var(--color-light-outline-variant);"{% endif %}>
+  <a
+    href="{{ gift_product.url }}"
+    class="gift-pack-media"
+    aria-label="{{ gift_product.title | escape }}"
+    style="display: block;"
+  >
+    {%- render 'responsive-image',
+      image: display_image,
+      alt: display_alt,
+      class: 'w-full h-full object-cover',
+      sizes: '(min-width: 1024px) 66vw, 100vw',
+      widths: '540, 720, 1080, 1440',
+      placeholder: 'lifestyle-2'
+    -%}
+  </a>
+
+  <div class="gift-pack-content" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-low)' }};">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      {%- if gift_eyebrow != blank -%}
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+          {{ gift_eyebrow | escape }}
+        </span>
+      {%- endif -%}
+
+      <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+        <a href="{{ gift_product.url }}" style="color: inherit; text-decoration: none;">
+          {{ gift_product.title | escape }}
+        </a>
+      </h2>
+
+      {%- if gift_desc != blank -%}
+        <p class="font-body text-body-md leading-relaxed text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+          {{ gift_desc | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="gift-pack-footer">
+      <div style="display: flex; align-items: flex-end; gap: 8px;">
+        {%- if section.settings.vertical_label != blank -%}
+          <span class="writing-vertical font-display text-display-lg uppercase tracking-widest leading-none" style="color: var(--color-light-on-surface);">
+            {{ section.settings.vertical_label | escape }}
+          </span>
+        {%- endif -%}
+        <span class="font-mono text-mono-sm uppercase tabular-nums" style="color: var(--color-light-on-surface-variant); padding-bottom: 4px;">
+          {{ gift_set_label | escape }}
+        </span>
+      </div>
+
+      {%- if gift_product.available == false -%}
+        <button type="button" class="btn-editorial-dark" style="padding: 16px 24px;" disabled>
+          <span class="font-mono text-mono-sm">{{ sold_out_text | escape }}</span>
+        </button>
+      {%- elsif gift_product.variants.size == 1 -%}
+        {%- form 'product', gift_product, data-ajax-cart: '' -%}
+          <input type="hidden" name="id" value="{{ gift_product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="btn-editorial-dark" style="padding: 16px 24px;">
+            <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+            {%- render 'icon', name: 'arrow-forward' -%}
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a href="{{ gift_product.url }}" class="btn-editorial-dark" style="padding: 16px 24px;">
+          <span class="font-mono text-mono-sm">{{ view_label | escape }}</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

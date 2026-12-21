@@ -1,0 +1,150 @@
+{% comment %}
+  Renders the interactive Scent Finder Quiz modal backed by merchant-selected Shopify products.
+{% endcomment %}
+{%- liquid
+  assign p_moon = settings.quiz_product_moon_dust
+  assign p_own = settings.quiz_product_of_our_own
+  assign p_nostalgia = settings.quiz_product_nostalgia
+-%}
+
+<div
+  id="ScentQuizModal"
+  class="overlay-backdrop overlay-backdrop--center"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'quiz.kicker' | t }}"
+  aria-hidden="true"
+  data-overlay
+  data-scent-quiz
+  hidden
+>
+  <div class="modal-panel">
+    <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 16px;">
+      <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);" data-quiz-step-label>
+        {{ 'quiz.kicker' | t }} · Question 01 of 03
+      </span>
+      <button
+        type="button"
+        data-close-overlay
+        aria-label="{{ 'general.accessibility.close' | t }}"
+        style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;"
+      >
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+
+    <div data-quiz-step="0" style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0;">
+        What atmosphere feels most like your world right now?
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" data-quiz-choice="moon_dust" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Quiet mornings, sunlit interiors, familiar comfort</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="of_our_own" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Cool air after rainfall, crisp greenery, effortless calm</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="nostalgia" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Late evenings, candlelit rooms, magnetic warmth</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+      </div>
+    </div>
+
+    <div data-quiz-step="1" hidden style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0;">
+        Which ingredient pairing draws you in first?
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" data-quiz-choice="moon_dust" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Bergamot, pink pepper, iris &amp; cedarwood</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="of_our_own" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Green fig, black tea, vetiver &amp; mineral accord</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="nostalgia" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Cardamom, golden amber &amp; smoked cedarwood</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+      </div>
+    </div>
+
+    <div data-quiz-step="2" hidden style="display: flex; flex-direction: column; gap: 20px;">
+      <h2 class="font-headline text-headline-md uppercase text-balance" style="margin: 0;">
+        How do you want your fragrance to linger?
+      </h2>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" data-quiz-choice="moon_dust" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Warm, refined, calm, close to the skin</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="of_our_own" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Fresh, modern, clean and understated</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+        <button type="button" data-quiz-choice="nostalgia" style="text-align: left; border: 1px solid var(--color-light-outline-variant); background: var(--color-light-surface-container-lowest); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <span class="font-body text-body-md">Bold, smoky, mysterious with a distinctive trail</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+      </div>
+    </div>
+
+    <div data-quiz-result hidden style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center;">
+      <div style="width: 192px; height: 192px; border: 1px solid var(--color-light-outline-variant); background: #fff; padding: 16px; display: flex; align-items: center; justify-content: center;">
+        <img data-quiz-result-img src="" alt="" width="160" height="160" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div style="flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 12px;">
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);" data-quiz-result-subtitle></span>
+        <h2 class="font-headline text-headline-md uppercase" style="margin: 0;" data-quiz-result-title></h2>
+        <p class="font-body text-body-sm" style="margin: 0; color: var(--color-light-on-surface-variant);" data-quiz-result-desc></p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 8px;">
+          <form action="{{ routes.cart_add_url }}" method="post" data-ajax-cart style="display: inline-flex;">
+            <input type="hidden" name="id" value="">
+            <button type="submit" class="btn-editorial-dark" data-quiz-add-btn>
+              {{ 'quiz.add_product' | t }}
+            </button>
+          </form>
+          <a class="btn-editorial-outline-dark" data-quiz-result-link hidden>
+            {{ 'quiz.view_product' | t }}
+          </a>
+          <button type="button" data-quiz-reset class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); text-decoration: underline;">
+            {{ 'quiz.retake' | t }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="application/json" data-quiz-products>
+      {
+        "moon_dust": {
+          "title": {{ p_moon.title | default: 'FORM 01 — Cedar & Iris' | json }},
+          "subtitle": {{ p_moon.metafields.custom.olfactory_family.value | default: 'Woody Floral · 100 ml Eau de Parfum' | json }},
+          "description": {{ p_moon.description | strip_html | truncate: 180 | default: 'A warm, sophisticated fragrance blending the earthy character of cedarwood with the delicate elegance of iris.' | json }},
+          "url": {{ p_moon.url | default: '' | json }},
+          "image": {% if p_moon.featured_image %}{{ p_moon.featured_image | image_url: width: 600 | json }}{% else %}""{% endif %},
+          "variantId": {{ p_moon.selected_or_first_available_variant.id | json }}
+        },
+        "of_our_own": {
+          "title": {{ p_own.title | default: 'FORM 02 — Fig & Mineral' | json }},
+          "subtitle": {{ p_own.metafields.custom.olfactory_family.value | default: 'Fresh Green · 100 ml Eau de Parfum' | json }},
+          "description": {{ p_own.description | strip_html | truncate: 180 | default: 'A refreshing composition of green fig, crisp citrus and mineral accords, capturing the feeling of cool air after rainfall.' | json }},
+          "url": {{ p_own.url | default: '' | json }},
+          "image": {% if p_own.featured_image %}{{ p_own.featured_image | image_url: width: 600 | json }}{% else %}""{% endif %},
+          "variantId": {{ p_own.selected_or_first_available_variant.id | json }}
+        },
+        "nostalgia": {
+          "title": {{ p_nostalgia.title | default: 'FORM 03 — Amber & Smoke' | json }},
+          "subtitle": {{ p_nostalgia.metafields.custom.olfactory_family.value | default: 'Amber Woody · 100 ml Eau de Parfum' | json }},
+          "description": {{ p_nostalgia.description | strip_html | truncate: 180 | default: 'A deep, captivating fragrance combining golden amber, warm spices and smoky woods.' | json }},
+          "url": {{ p_nostalgia.url | default: '' | json }},
+          "image": {% if p_nostalgia.featured_image %}{{ p_nostalgia.featured_image | image_url: width: 600 | json }}{% else %}""{% endif %},
+          "variantId": {{ p_nostalgia.selected_or_first_available_variant.id | json }}
+        }
+      }
+    </script>
+  </div>
+</div>

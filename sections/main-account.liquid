@@ -1,0 +1,131 @@
+<section class="account-dashboard" data-section-id="{{ section.id }}">
+  <div class="account-dashboard__header" style="background-color: {{ section.settings.header_bg | default: '#141310' }}; color: {{ section.settings.header_text | default: '#FDF9F3' }};">
+    <div class="arce-container account-dashboard__header-inner">
+      <div>
+        <p class="font-mono text-mono-sm uppercase tracking-widest" style="margin: 0 0 8px; color: var(--color-dark-on-surface-variant);">
+          {{ customer.email }}
+        </p>
+        <h1 class="font-display text-display-lg" style="margin: 0;">
+          {{ section.settings.greeting_prefix | default: 'Welcome back,' | escape }} {{ customer.first_name | escape }}.
+        </h1>
+      </div>
+
+      <a href="{{ routes.account_logout_url }}" class="about-editorial__outline-btn font-mono uppercase">
+        {{ section.settings.logout_label | default: 'Sign Out' | escape }}
+      </a>
+    </div>
+
+    <div class="arce-container account-dashboard__metrics">
+      <div>
+        <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-dark-on-surface-variant);">{{ section.settings.orders_metric_label | default: 'Orders' | escape }}</span>
+        <strong class="font-display tabular-nums">{{ customer.orders_count }}</strong>
+      </div>
+      <div>
+        <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-dark-on-surface-variant);">{{ section.settings.spent_metric_label | default: 'Total Spent' | escape }}</span>
+        <strong class="font-display tabular-nums">{{ customer.total_spent | money }}</strong>
+      </div>
+      <div>
+        <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-dark-on-surface-variant);">{{ section.settings.addresses_metric_label | default: 'Saved Addresses' | escape }}</span>
+        <strong class="font-display tabular-nums">{{ customer.addresses_count }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="arce-container account-dashboard__body">
+    <div class="account-dashboard__orders">
+      <h2 class="font-headline text-headline-sm uppercase" style="margin: 0 0 24px;">
+        {{ section.settings.orders_heading | default: 'Order History' | escape }}
+      </h2>
+
+      {%- paginate customer.orders by 12 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div class="account-dashboard__table-wrap">
+            <table class="account-dashboard__table">
+              <thead>
+                <tr>
+                  <th class="font-mono text-mono-sm uppercase">{{ section.settings.order_col_order | default: 'Order' | escape }}</th>
+                  <th class="font-mono text-mono-sm uppercase">{{ section.settings.order_col_date | default: 'Date' | escape }}</th>
+                  <th class="font-mono text-mono-sm uppercase">{{ section.settings.order_col_payment | default: 'Payment' | escape }}</th>
+                  <th class="font-mono text-mono-sm uppercase">{{ section.settings.order_col_fulfillment | default: 'Fulfillment' | escape }}</th>
+                  <th class="font-mono text-mono-sm uppercase" style="text-align: right;">{{ section.settings.order_col_total | default: 'Total' | escape }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  <tr>
+                    <td class="font-mono tabular-nums">
+                      <a href="{{ order.customer_url }}" style="text-decoration: underline; text-underline-offset: 4px;">
+                        {{ order.name }}
+                      </a>
+                    </td>
+                    <td>{{ order.created_at | date: format: 'abbreviated_date' }}</td>
+                    <td>{{ order.financial_status_label }}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td class="font-mono tabular-nums" style="text-align: right;">{{ order.total_net_amount | money_with_currency }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          {%- if paginate.pages > 1 -%}
+            <div style="margin-top: 24px;">{{ paginate | default_pagination }}</div>
+          {%- endif -%}
+        {%- else -%}
+          <p class="font-body text-body-md" style="color: var(--color-light-on-surface-variant);">
+            {{ section.settings.empty_orders_text | default: 'You haven’t placed any orders yet.' | escape }}
+          </p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn-editorial-dark" style="margin-top: 16px;">
+            <span>{{ section.settings.shop_cta | default: 'Explore Scents' | escape }}</span>
+            {%- render 'icon', name: 'arrow-forward' -%}
+          </a>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+
+    <aside class="account-dashboard__sidebar">
+      <h2 class="font-headline text-headline-sm uppercase" style="margin: 0 0 16px;">
+        {{ section.settings.address_heading | default: 'Default Address' | escape }}
+      </h2>
+      {%- if customer.default_address -%}
+        <div class="font-body text-body-sm" style="color: var(--color-light-on-surface-variant); line-height: 1.7;">
+          {{ customer.default_address | format_address }}
+        </div>
+      {%- else -%}
+        <p class="font-body text-body-sm" style="color: var(--color-light-on-surface-variant);">
+          {{ section.settings.empty_address_text | default: 'No default address saved yet.' | escape }}
+        </p>
+      {%- endif -%}
+      <a href="{{ routes.account_addresses_url }}" class="font-mono text-mono-sm uppercase" style="display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px;">
+        {{ section.settings.manage_addresses_label | default: 'Manage Addresses' | escape }} ({{ customer.addresses_count }})
+      </a>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "tag": "section",
+  "class": "section-main-account",
+  "settings": [
+    { "type": "color", "id": "header_bg", "label": "Header background", "default": "#141310" },
+    { "type": "color", "id": "header_text", "label": "Header text color", "default": "#FDF9F3" },
+    { "type": "text", "id": "greeting_prefix", "label": "Greeting prefix", "default": "Welcome back," },
+    { "type": "text", "id": "logout_label", "label": "Sign out label", "default": "Sign Out" },
+    { "type": "text", "id": "orders_heading", "label": "Order history heading", "default": "Order History" },
+    { "type": "text", "id": "empty_orders_text", "label": "Empty orders message", "default": "You haven’t placed any orders yet." },
+    { "type": "text", "id": "shop_cta", "label": "Shop button label", "default": "Explore Scents" },
+    { "type": "text", "id": "address_heading", "label": "Address sidebar heading", "default": "Default Address" },
+    { "type": "text", "id": "empty_address_text", "label": "No default address message", "default": "No default address saved yet." },
+    { "type": "text", "id": "manage_addresses_label", "label": "Manage addresses label", "default": "Manage Addresses" },
+    { "type": "text", "id": "orders_metric_label", "label": "Orders metric label", "default": "Orders" },
+    { "type": "text", "id": "spent_metric_label", "label": "Total spent metric label", "default": "Total Spent" },
+    { "type": "text", "id": "addresses_metric_label", "label": "Saved addresses metric label", "default": "Saved Addresses" },
+    { "type": "text", "id": "order_col_order", "label": "Table column: Order", "default": "Order" },
+    { "type": "text", "id": "order_col_date", "label": "Table column: Date", "default": "Date" },
+    { "type": "text", "id": "order_col_payment", "label": "Table column: Payment", "default": "Payment" },
+    { "type": "text", "id": "order_col_fulfillment", "label": "Table column: Fulfillment", "default": "Fulfillment" },
+    { "type": "text", "id": "order_col_total", "label": "Table column: Total", "default": "Total" }
+  ]
+}
+{% endschema %}

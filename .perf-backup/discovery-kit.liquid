@@ -1,0 +1,394 @@
+{%- assign target_class = 'tester_pack' -%}
+{%- assign selected_collection = collections[section.settings.collection] -%}
+{%- assign source_collection = selected_collection -%}
+{%- if source_collection == blank or source_collection.products_count == 0 -%}
+  {%- assign source_collection = collections['all'] -%}
+{%- endif -%}
+{%- assign sold_out_text = section.settings.sold_out_label -%}
+{%- if sold_out_text == blank -%}
+  {%- assign sold_out_text = 'sections.product.sold_out' | t -%}
+{%- endif -%}
+{%- assign view_label = 'sections.product.select_options' | t -%}
+{%- if view_label == blank -%}
+  {%- assign view_label = 'View Product' -%}
+{%- endif -%}
+
+{%- assign pinned_product = blank -%}
+{%- if section.settings.product != blank -%}
+  {%- capture pinned_class -%}{%- render 'classify-product', product: section.settings.product -%}{%- endcapture -%}
+  {%- assign pinned_class = pinned_class | strip -%}
+  {%- if pinned_class == target_class -%}
+    {%- assign pinned_product = section.settings.product -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign matched_count = 0 -%}
+{%- assign counted_ids = '|' -%}
+{%- if pinned_product != blank -%}
+  {%- assign counted_ids = counted_ids | append: pinned_product.id | append: '|' -%}
+  {%- assign matched_count = matched_count | plus: 1 -%}
+{%- endif -%}
+{%- if source_collection != blank and source_collection.products_count > 0 -%}
+  {%- for item in source_collection.products -%}
+    {%- capture item_class -%}{%- render 'classify-product', product: item -%}{%- endcapture -%}
+    {%- assign item_class = item_class | strip -%}
+    {%- assign item_id_token = '|' | append: item.id | append: '|' -%}
+    {%- if item_class == target_class -%}
+      {%- unless counted_ids contains item_id_token -%}
+        {%- assign counted_ids = counted_ids | append: item.id | append: '|' -%}
+        {%- assign matched_count = matched_count | plus: 1 -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<section
+  id="discovery-kit"
+  class="section-bordered"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};"
+>
+  {%- if matched_count > 0 -%}
+    {%- assign seen_ids = '|' -%}
+    {%- assign rendered_index = 0 -%}
+
+    {%- if pinned_product != blank -%}
+      {%- assign kit_product = pinned_product -%}
+      {%- assign seen_ids = seen_ids | append: kit_product.id | append: '|' -%}
+      {%- assign rendered_index = rendered_index | plus: 1 -%}
+      {%- assign kit_image = kit_product.featured_image -%}
+      {%- if matched_count == 1 and section.settings.image != blank -%}
+        {%- assign kit_image = section.settings.image -%}
+      {%- endif -%}
+      {%- assign kit_variant = kit_product.selected_or_first_available_variant -%}
+      {%- assign kit_alt = kit_image.alt | default: kit_product.title -%}
+      {%- if matched_count == 1 and section.settings.image_alt != blank -%}
+        {%- assign kit_alt = section.settings.image_alt -%}
+      {%- endif -%}
+      {%- assign kit_eyebrow = kit_product.metafields.custom.olfactory_family.value | default: kit_product.type -%}
+      {%- if matched_count == 1 and section.settings.eyebrow != blank -%}
+        {%- assign kit_eyebrow = section.settings.eyebrow -%}
+      {%- endif -%}
+      {%- assign kit_desc = kit_product.description | strip_html | truncate: 220 -%}
+      {%- if matched_count == 1 and section.settings.description != blank -%}
+        {%- assign kit_desc = section.settings.description -%}
+      {%- endif -%}
+      {%- assign kit_cta = section.settings.cta_label -%}
+      {%- if kit_cta == blank -%}
+        {%- assign kit_price_str = kit_product.price | money -%}
+        {%- assign kit_cta = 'Add to Bag — ' | append: kit_price_str -%}
+      {%- endif -%}
+      <div class="arce-container--flush split-grid-12">
+        <div class="discovery-left">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            {%- if kit_eyebrow != blank -%}
+              <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                {{ kit_eyebrow | escape }}
+              </span>
+            {%- endif -%}
+
+            <h2 class="font-headline text-headline-lg uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+              <a href="{{ kit_product.url }}" style="color: inherit; text-decoration: none;">
+                {{ kit_product.title | escape }}
+              </a>
+            </h2>
+
+            {%- if kit_desc != blank -%}
+              <p class="font-body text-body-md text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                {{ kit_desc | escape }}
+              </p>
+            {%- endif -%}
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--color-light-outline-variant);">
+            <div style="display: flex; align-items: baseline; justify-content: space-between;">
+              <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                {{ section.settings.format_label | default: kit_product.type | escape }}
+              </span>
+              {%- if matched_count == 1 and section.settings.price_override != blank -%}
+                <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+                  {{ section.settings.price_override | escape }}
+                </span>
+              {%- else -%}
+                <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+                  {{ kit_product.price | money }}
+                </span>
+              {%- endif -%}
+            </div>
+
+            {%- if kit_product.available == false -%}
+              <button type="button" class="btn-editorial-dark w-full" disabled>
+                {{ sold_out_text | escape }}
+              </button>
+            {%- elsif kit_product.variants.size == 1 -%}
+              {%- form 'product', kit_product, data-ajax-cart: '' -%}
+                <input type="hidden" name="id" value="{{ kit_variant.id }}">
+                <button type="submit" class="btn-editorial-dark w-full">
+                  {{ kit_cta | escape }}
+                </button>
+              {%- endform -%}
+            {%- else -%}
+              <a href="{{ kit_product.url }}" class="btn-editorial-dark w-full">
+                {{ view_label | escape }}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.show_quiz_trigger and settings.enable_scent_quiz -%}
+              <button
+                type="button"
+                data-open-overlay="ScentQuizModal"
+                class="font-mono text-mono-sm uppercase tracking-widest text-left"
+                style="align-self: flex-start; color: var(--color-light-on-surface-variant); text-decoration: underline; text-underline-offset: 4px;"
+              >
+                {{ section.settings.quiz_link_label | escape }}
+              </button>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="discovery-right" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+          <a href="{{ kit_product.url }}" style="display: flex; align-items: center; justify-content: center; width: 100%;" aria-label="{{ kit_product.title | escape }}">
+            {%- render 'responsive-image',
+              image: kit_image,
+              alt: kit_alt,
+              class: 'w-full object-contain',
+              sizes: '(min-width: 1024px) 55vw, 100vw',
+              widths: '480, 720, 960',
+              placeholder: 'product-2'
+            -%}
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if source_collection != blank and source_collection.products_count > 0 -%}
+      {%- for kit_product in source_collection.products -%}
+        {%- capture item_class -%}{%- render 'classify-product', product: kit_product -%}{%- endcapture -%}
+        {%- assign item_class = item_class | strip -%}
+        {%- assign item_id_token = '|' | append: kit_product.id | append: '|' -%}
+        {%- if item_class == target_class -%}
+          {%- unless seen_ids contains item_id_token -%}
+            {%- assign seen_ids = seen_ids | append: kit_product.id | append: '|' -%}
+            {%- assign rendered_index = rendered_index | plus: 1 -%}
+            {%- assign kit_image = kit_product.featured_image -%}
+            {%- if matched_count == 1 and section.settings.image != blank -%}
+              {%- assign kit_image = section.settings.image -%}
+            {%- endif -%}
+            {%- assign kit_variant = kit_product.selected_or_first_available_variant -%}
+            {%- assign kit_alt = kit_image.alt | default: kit_product.title -%}
+            {%- if matched_count == 1 and section.settings.image_alt != blank -%}
+              {%- assign kit_alt = section.settings.image_alt -%}
+            {%- endif -%}
+            {%- assign kit_eyebrow = kit_product.metafields.custom.olfactory_family.value | default: kit_product.type -%}
+            {%- if matched_count == 1 and section.settings.eyebrow != blank -%}
+              {%- assign kit_eyebrow = section.settings.eyebrow -%}
+            {%- endif -%}
+            {%- assign kit_desc = kit_product.description | strip_html | truncate: 220 -%}
+            {%- if matched_count == 1 and section.settings.description != blank -%}
+              {%- assign kit_desc = section.settings.description -%}
+            {%- endif -%}
+            {%- assign kit_cta = section.settings.cta_label -%}
+            {%- if kit_cta == blank -%}
+              {%- assign kit_price_str = kit_product.price | money -%}
+              {%- assign kit_cta = 'Add to Bag — ' | append: kit_price_str -%}
+            {%- endif -%}
+            <div class="arce-container--flush split-grid-12"{% if rendered_index > 1 %} style="border-top: 1px solid var(--color-light-outline-variant);"{% endif %}>
+              <div class="discovery-left">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                  {%- if kit_eyebrow != blank -%}
+                    <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                      {{ kit_eyebrow | escape }}
+                    </span>
+                  {%- endif -%}
+
+                  <h2 class="font-headline text-headline-lg uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+                    <a href="{{ kit_product.url }}" style="color: inherit; text-decoration: none;">
+                      {{ kit_product.title | escape }}
+                    </a>
+                  </h2>
+
+                  {%- if kit_desc != blank -%}
+                    <p class="font-body text-body-md text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                      {{ kit_desc | escape }}
+                    </p>
+                  {%- endif -%}
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--color-light-outline-variant);">
+                  <div style="display: flex; align-items: baseline; justify-content: space-between;">
+                    <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                      {{ section.settings.format_label | default: kit_product.type | escape }}
+                    </span>
+                    {%- if matched_count == 1 and section.settings.price_override != blank -%}
+                      <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+                        {{ section.settings.price_override | escape }}
+                      </span>
+                    {%- else -%}
+                      <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+                        {{ kit_product.price | money }}
+                      </span>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if kit_product.available == false -%}
+                    <button type="button" class="btn-editorial-dark w-full" disabled>
+                      {{ sold_out_text | escape }}
+                    </button>
+                  {%- elsif kit_product.variants.size == 1 -%}
+                    {%- form 'product', kit_product, data-ajax-cart: '' -%}
+                      <input type="hidden" name="id" value="{{ kit_variant.id }}">
+                      <button type="submit" class="btn-editorial-dark w-full">
+                        {{ kit_cta | escape }}
+                      </button>
+                    {%- endform -%}
+                  {%- else -%}
+                    <a href="{{ kit_product.url }}" class="btn-editorial-dark w-full">
+                      {{ view_label | escape }}
+                    </a>
+                  {%- endif -%}
+
+                  {%- if section.settings.show_quiz_trigger and settings.enable_scent_quiz and rendered_index == matched_count -%}
+                    <button
+                      type="button"
+                      data-open-overlay="ScentQuizModal"
+                      class="font-mono text-mono-sm uppercase tracking-widest text-left"
+                      style="align-self: flex-start; color: var(--color-light-on-surface-variant); text-decoration: underline; text-underline-offset: 4px;"
+                    >
+                      {{ section.settings.quiz_link_label | escape }}
+                    </button>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <div class="discovery-right" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+                <a href="{{ kit_product.url }}" style="display: flex; align-items: center; justify-content: center; width: 100%;" aria-label="{{ kit_product.title | escape }}">
+                  {%- render 'responsive-image',
+                    image: kit_image,
+                    alt: kit_alt,
+                    class: 'w-full object-contain',
+                    sizes: '(min-width: 1024px) 55vw, 100vw',
+                    widths: '480, 720, 960',
+                    placeholder: 'product-2'
+                  -%}
+                </a>
+              </div>
+            </div>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- else -%}
+    <div class="arce-container" style="padding: 48px 24px; text-align: center;">
+      <p class="font-title text-title-md uppercase" style="margin: 0 0 8px; color: var(--color-light-on-surface);">
+        No tester packs found
+      </p>
+      <p class="font-body text-body-sm" style="margin: 0; color: var(--color-light-on-surface-variant);">
+        Add products in Shopify Admin with Category "Perfume Oils" and Product Type "Tester Pack".
+      </p>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.discovery_kit.name",
+  "tag": "section",
+  "class": "section-discovery-kit",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.discovery_kit.settings.bg_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source collection (optional)"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.discovery_kit.settings.product.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.discovery_kit.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.discovery_kit.settings.image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.discovery_kit.settings.eyebrow.label",
+      "default": "004 · ARCE — The Discovery Set · 3 × 2 ml"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.discovery_kit.settings.heading.label",
+      "default": "Three fragrances. Three different expressions."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:sections.discovery_kit.settings.description.label",
+      "default": "Find the one that feels like you. Experience FORM 01 (Cedar & Iris), FORM 02 (Fig & Mineral), and FORM 03 (Amber & Smoke) in 2 ml testers before choosing your full-size favourite."
+    },
+    {
+      "type": "text",
+      "id": "format_label",
+      "label": "t:sections.discovery_kit.settings.format_label.label",
+      "default": "3 × 2 ml Testers"
+    },
+    {
+      "type": "text",
+      "id": "price_fallback",
+      "label": "t:sections.discovery_kit.settings.price_fallback.label",
+      "default": "$24.00"
+    },
+    {
+      "type": "text",
+      "id": "price_override",
+      "label": "t:sections.discovery_kit.settings.price_override.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.discovery_kit.settings.cta_label.label",
+      "default": "Add Discovery Set — $24"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.discovery_kit.settings.cta_link.label"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "t:sections.discovery_kit.settings.sold_out_label.label",
+      "default": "Sold Out"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quiz_trigger",
+      "label": "t:sections.discovery_kit.settings.show_quiz_trigger.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quiz_link_label",
+      "label": "t:sections.discovery_kit.settings.quiz_link_label.label",
+      "default": "Or take the Scent Finder Quiz →"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.discovery_kit.name"
+    }
+  ]
+}
+{% endschema %}

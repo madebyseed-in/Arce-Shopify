@@ -1,0 +1,100 @@
+{%- liquid
+  assign marquee_text = section.settings.text | default: 'MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳'
+  assign tilt_deg = section.settings.tilt_angle | default: -3.5
+  assign duration_sec = section.settings.speed_seconds | default: 26
+  assign ribbon_aria = section.settings.aria_label | default: marquee_text
+-%}
+
+<section
+  aria-label="{{ ribbon_aria | escape }}"
+  class="marquee-section"
+  style="--ribbon-tilt: {{ tilt_deg }}deg; --marquee-duration: {{ duration_sec }}s; background-color: {{ section.settings.section_bg | default: 'var(--color-light-surface-container-low)' }};"
+>
+  <div
+    class="editorial-ribbon"
+    style="background-color: {{ section.settings.ribbon_bg | default: 'var(--color-dark-surface)' }}; color: {{ section.settings.text_color | default: 'var(--color-light-on-primary)' }};"
+  >
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="font-display italic text-headline-md uppercase tracking-wider whitespace-nowrap">
+          {{ marquee_text | escape }}
+        </span>
+        <span class="font-display italic text-headline-md uppercase tracking-wider whitespace-nowrap">
+          {{ marquee_text | escape }}
+        </span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="font-display italic text-headline-md uppercase tracking-wider whitespace-nowrap">
+          {{ marquee_text | escape }}
+        </span>
+        <span class="font-display italic text-headline-md uppercase tracking-wider whitespace-nowrap">
+          {{ marquee_text | escape }}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "tag": "section",
+  "class": "section-marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "t:sections.marquee.settings.text.label",
+      "default": "MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "t:sections.marquee.settings.aria_label.label"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "t:sections.marquee.settings.section_bg.label",
+      "default": "#F7F3ED"
+    },
+    {
+      "type": "color",
+      "id": "ribbon_bg",
+      "label": "t:sections.marquee.settings.ribbon_bg.label",
+      "default": "#141310"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.marquee.settings.text_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "tilt_angle",
+      "label": "t:sections.marquee.settings.tilt_angle.label",
+      "min": -6,
+      "max": 6,
+      "step": 0.5,
+      "unit": "deg",
+      "default": -3.5
+    },
+    {
+      "type": "range",
+      "id": "speed_seconds",
+      "label": "t:sections.marquee.settings.speed_seconds.label",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "s",
+      "default": 26
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.name"
+    }
+  ]
+}
+{% endschema %}

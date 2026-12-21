@@ -1,0 +1,206 @@
+<section class="section-pad section-bordered" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+  <div class="arce-container" style="display: flex; flex-direction: column; gap: 32px;">
+    <nav aria-label="Breadcrumb" class="font-mono text-mono-sm uppercase tracking-widest" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--color-light-on-surface-variant);">
+      <a href="{{ routes.root_url }}" style="color: inherit; text-decoration: none;">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" style="color: var(--color-light-on-surface);">{{ collection.title | escape }}</span>
+    </nav>
+
+    <div style="border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+      <div>
+        <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); display: block; margin-bottom: 6px;">
+          {{ 'sections.collection.product_count' | t: count: collection.products_count }}
+        </span>
+        <h1 class="font-headline text-headline-lg uppercase" style="margin: 0; color: var(--color-light-on-surface);">
+          {{ collection.title | escape }}
+        </h1>
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="font-body text-body-md" style="margin-top: 8px; color: var(--color-light-on-surface-variant); max-width: 65ch;">
+            {{ collection.description }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.enable_sorting -%}
+        <form method="get" style="display: flex; align-items: center; gap: 12px;">
+          <label for="SortBy-{{ section.id }}" class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+            {{ section.settings.sort_label | default: 'Sort by' | escape }}
+          </label>
+          <select
+            id="SortBy-{{ section.id }}"
+            name="sort_by"
+            onchange="this.form.submit()"
+            class="editorial-input"
+            style="width: auto; min-width: 200px;"
+          >
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                {{ option.name | escape }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+      <form method="get" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--color-light-outline-variant);">
+        {%- for filter in collection.filters -%}
+          <details style="position: relative;">
+            <summary class="btn-editorial-outline-dark" style="list-style: none;">
+              <span>{{ filter.label | escape }}</span>
+              {%- if filter.active_values.size > 0 -%}
+                <span>({{ filter.active_values.size }})</span>
+              {%- endif -%}
+            </summary>
+            <div style="position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; min-width: 240px; background: var(--color-light-surface); border: 1px solid var(--color-light-outline-variant); padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+              {%- if filter.type == 'list' -%}
+                {%- for value in filter.values -%}
+                  <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;" class="font-body text-body-sm">
+                    <input
+                      type="checkbox"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    >
+                    <span>{{ value.label | escape }} ({{ value.count }})</span>
+                  </label>
+                {%- endfor -%}
+              {%- endif -%}
+              <button type="submit" class="btn-editorial-dark" style="padding: 10px 16px;">
+                {{ section.settings.apply_filters_label | default: 'Apply' | escape }}
+              </button>
+            </div>
+          </details>
+        {%- endfor -%}
+
+        <a href="{{ collection.url }}" class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); text-decoration: underline;">
+          {{ section.settings.clear_filters_label | default: 'Clear all' | escape }}
+        </a>
+      </form>
+    {%- endif -%}
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size == 0 -%}
+        <div style="padding: 64px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px;">
+          <p class="font-body text-body-lg" style="margin: 0; color: var(--color-light-on-surface-variant);">
+            {{ section.settings.empty_text | default: 'No products found in this collection.' | escape }}
+          </p>
+          {%- if collection.handle == 'all' -%}
+            <a href="{{ routes.root_url }}" class="btn-editorial-outline-dark">Return Home</a>
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}" class="btn-editorial-outline-dark">Explore All Products</a>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="scents-grid">
+          {%- for product in collection.products -%}
+            {%- render 'product-card',
+              product: product,
+              show_quick_add: section.settings.show_quick_add,
+              quick_add_label: section.settings.quick_add_label
+            -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav aria-label="Pagination" style="display: flex; justify-content: center; gap: 12px; padding-top: 32px;">
+            {%- if paginate.previous -%}
+              <a href="{{ paginate.previous.url }}" class="btn-editorial-outline-dark">
+                {{ 'general.accessibility.previous' | t }}
+              </a>
+            {%- endif -%}
+            <span class="font-mono text-mono-sm tabular-nums" style="display: inline-flex; align-items: center; padding: 0 12px;">
+              {{ paginate.current_page }} / {{ paginate.pages }}
+            </span>
+            {%- if paginate.next -%}
+              <a href="{{ paginate.next.url }}" class="btn-editorial-outline-dark">
+                {{ 'general.accessibility.next' | t }}
+              </a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Enable Quick Add button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quick_add_label",
+      "label": "Quick Add label",
+      "default": "Quick Add"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable storefront filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sort_label",
+      "label": "Sort label",
+      "default": "Sort by"
+    },
+    {
+      "type": "text",
+      "id": "apply_filters_label",
+      "label": "Apply filters button label",
+      "default": "Apply"
+    },
+    {
+      "type": "text",
+      "id": "clear_filters_label",
+      "label": "Clear filters link label",
+      "default": "Clear all"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty collection message",
+      "default": "No products found in this collection."
+    }
+  ]
+}
+{% endschema %}

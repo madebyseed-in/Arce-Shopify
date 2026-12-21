@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title" },
+        "olfactory_notes": { "type": "olfactory_notes" },
+        "variant_picker": { "type": "variant_picker" },
+        "selling_plan": { "type": "selling_plan" },
+        "price": { "type": "price" },
+        "gift_note": { "type": "gift_note" },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "olfactory_notes",
+        "variant_picker",
+        "selling_plan",
+        "price",
+        "gift_note",
+        "buy_buttons"
+      ]
+    },
+    "craft_showcase": {
+      "type": "craft-showcase",
+      "blocks": {
+        "card_1": { "type": "craft_card" },
+        "card_2": { "type": "craft_card" },
+        "card_3": { "type": "craft_card" }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "heading_line_1": "Handmade With",
+        "heading_line_2": "Care ~ For",
+        "heading_line_3": "You",
+        "caption": "We carefully pack each small-batch piece so that it reaches your home safe and sound."
+      }
+    },
+    "related_products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You May Like",
+        "products_limit": 8,
+        "shop_all_label": "Shop All",
+        "shop_all_link": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "craft_showcase",
+    "related_products"
+  ]
+}

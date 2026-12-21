@@ -1,0 +1,315 @@
+{%- liquid
+  assign overlay_active = false
+  if section.settings.overlay_on_hero and template.name == 'index'
+    assign overlay_active = true
+  endif
+  assign nav_menu = linklists[section.settings.menu]
+  assign logo_alt_text = section.settings.logo_alt | default: section.settings.logo_text | default: shop.name
+  assign quiz_label = section.settings.scent_quiz_label
+  if quiz_label == blank
+    assign quiz_label = 'sections.header.scent_quiz' | t
+  endif
+  assign nav_sep = section.settings.nav_separator | default: '|'
+  assign fb_perfumes = collections['perfumes'].url | default: '/collections/perfumes'
+  assign fb_accessories = collections['accessories'].url | default: '/collections/accessories'
+  assign fb_about = pages['about-us'].url | default: pages['about'].url | default: '/pages/about-us'
+  assign fb_contact = pages['contact'].url | default: pages['contact-us'].url | default: '/pages/contact'
+  assign fb_faq = pages['faq'].url | default: pages['faqs'].url | default: '/pages/faq'
+-%}
+
+<header class="site-header{% if overlay_active %} site-header--overlay{% endif %}" data-section-id="{{ section.id }}">
+  {%- if section.settings.show_announcement and section.settings.announcement_text != blank -%}
+    <div class="site-announcement">
+      {%- if section.settings.announcement_link != blank -%}
+        <a href="{{ section.settings.announcement_link }}" class="font-mono text-mono-sm uppercase tracking-widest" style="margin: 0; display: inline-block;">
+          {{ section.settings.announcement_text | escape }}
+        </a>
+      {%- else -%}
+        <p class="font-mono text-mono-sm uppercase tracking-widest" style="margin: 0;">
+          {{ section.settings.announcement_text | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="arce-container site-header__bar">
+    <div class="site-header__brand-group">
+      <button
+        type="button"
+        class="site-header__mobile-toggle"
+        data-open-overlay="MobileMenuDrawer-{{ section.id }}"
+        aria-label="{{ section.settings.menu_aria_label | default: 'Open navigation menu' | escape }}"
+      >
+        {%- render 'icon', name: 'menu' -%}
+      </button>
+
+      <a href="{{ section.settings.logo_link | default: routes.root_url }}" class="site-header__logo">
+        {%- if section.settings.logo_image != blank -%}
+          {{
+            section.settings.logo_image
+            | image_url: width: 320
+            | image_tag: alt: logo_alt_text, loading: 'eager'
+          }}
+        {%- else -%}
+          {{ section.settings.logo_text | default: shop.name | escape }}
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav aria-label="{{ section.settings.primary_nav_aria | default: 'Primary' | escape }}" class="site-header__nav">
+      <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+      {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+        {%- for link in nav_menu.links -%}
+          <a
+            href="{{ link.url }}"
+            class="site-header__nav-link"
+            {% if link.current %}aria-current="page"{% endif %}
+          >
+            {{ link.title | escape }}
+          </a>
+          <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        {%- endfor -%}
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="site-header__nav-link"{% if template.name == 'index' %} aria-current="page"{% endif %}>Home</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        <a href="{{ fb_perfumes }}" class="site-header__nav-link">Shop</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        <a href="{{ fb_accessories }}" class="site-header__nav-link">Accessories</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        <a href="{{ fb_about }}" class="site-header__nav-link">About Us</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        <a href="{{ fb_contact }}" class="site-header__nav-link">Contact</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+        <a href="{{ fb_faq }}" class="site-header__nav-link">FAQ</a>
+        <span class="site-header__nav-sep" aria-hidden="true">{{ nav_sep | escape }}</span>
+      {%- endif -%}
+    </nav>
+
+    <div class="site-header__actions">
+      {%- if section.settings.show_search -%}
+        <button
+          type="button"
+          class="site-header__icon-btn"
+          data-open-overlay="SearchDrawer"
+          aria-label="{{ section.settings.search_aria_label | default: 'Search fragrances' | escape }}"
+        >
+          {%- render 'icon', name: 'search' -%}
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_account -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="site-header__icon-btn"
+          aria-label="{{ section.settings.account_aria_label | default: 'Customer account' | escape }}"
+        >
+          {%- render 'icon', name: 'user' -%}
+        </a>
+      {%- endif -%}
+
+      {%- if settings.cart_type == 'drawer' -%}
+        <button
+          type="button"
+          class="site-header__icon-btn"
+          data-open-overlay="CartDrawer"
+          aria-label="{{ section.settings.cart_aria_label | default: 'Open shopping bag' | escape }}"
+        >
+          {%- render 'icon', name: 'shopping-bag' -%}
+          <span class="font-mono text-mono-sm tabular-nums" data-cart-count>{{ cart.item_count }}</span>
+        </button>
+      {%- else -%}
+        <a
+          href="{{ routes.cart_url }}"
+          class="site-header__icon-btn"
+          aria-label="{{ section.settings.cart_aria_label | default: 'Open shopping bag' | escape }}"
+        >
+          {%- render 'icon', name: 'shopping-bag' -%}
+          <span class="font-mono text-mono-sm tabular-nums" data-cart-count>{{ cart.item_count }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<div
+  id="MobileMenuDrawer-{{ section.id }}"
+  class="overlay-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ section.settings.mobile_nav_aria | default: 'Mobile navigation' | escape }}"
+  aria-hidden="true"
+  data-overlay
+  hidden
+>
+  <div style="background-color: var(--color-dark-surface); color: var(--color-dark-on-surface); width: 288px; height: 100%; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;">
+    <div style="display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-dark-outline-variant); padding-bottom: 16px;">
+        <span class="font-title text-title-lg uppercase tracking-widest">
+          {{ section.settings.logo_text | default: shop.name | escape }}
+        </span>
+        <button
+          type="button"
+          data-close-overlay
+          aria-label="{{ 'general.accessibility.close_menu' | t }}"
+          style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;"
+        >
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+
+      <nav aria-label="{{ section.settings.mobile_nav_aria | default: 'Mobile navigation' | escape }}" style="display: flex; flex-direction: column; gap: 20px;">
+        {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+          {%- for link in nav_menu.links -%}
+            <a href="{{ link.url }}" class="font-mono text-mono-sm uppercase tracking-widest">
+              {{ link.title | escape }}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.root_url }}" class="font-mono text-mono-sm uppercase tracking-widest">Home</a>
+          <a href="{{ fb_perfumes }}" class="font-mono text-mono-sm uppercase tracking-widest">Shop</a>
+          <a href="{{ fb_accessories }}" class="font-mono text-mono-sm uppercase tracking-widest">Accessories</a>
+          <a href="{{ fb_about }}" class="font-mono text-mono-sm uppercase tracking-widest">About Us</a>
+          <a href="{{ fb_contact }}" class="font-mono text-mono-sm uppercase tracking-widest">Contact</a>
+          <a href="{{ fb_faq }}" class="font-mono text-mono-sm uppercase tracking-widest">FAQ</a>
+        {%- endif -%}
+      </nav>
+
+      {%- if settings.enable_scent_quiz -%}
+        <button
+          type="button"
+          data-close-overlay
+          data-open-overlay="ScentQuizModal"
+          class="font-mono text-mono-sm uppercase tracking-widest text-left"
+          style="padding-top: 16px; border-top: 1px solid var(--color-dark-outline-variant);"
+        >
+          {{ quiz_label | escape }}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.announcement_text != blank -%}
+      <p class="font-mono text-mono-sm uppercase" style="margin: 0; color: var(--color-dark-on-surface-variant);">
+        {{ section.settings.announcement_text | escape }}
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "t:sections.header.settings.show_announcement.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "announcement_text",
+      "label": "t:sections.header.settings.announcement_text.label",
+      "default": "Complimentary US Shipping Over $75 · Made in the Bronx, NY"
+    },
+    {
+      "type": "url",
+      "id": "announcement_link",
+      "label": "t:sections.header.settings.announcement_link.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "overlay_on_hero",
+      "label": "t:sections.header.settings.overlay_on_hero.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "t:sections.header.settings.logo_text.label",
+      "default": "ARCE"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "t:sections.header.settings.logo_image.label"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "t:sections.header.settings.logo_alt.label"
+    },
+    {
+      "type": "url",
+      "id": "logo_link",
+      "label": "t:sections.header.settings.logo_link.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "nav_separator",
+      "label": "t:sections.header.settings.nav_separator.label",
+      "default": "|"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:sections.header.settings.show_search.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scent_quiz_label",
+      "label": "t:sections.header.settings.scent_quiz_label.label",
+      "default": "Scent Finder Quiz"
+    },
+    {
+      "type": "text",
+      "id": "primary_nav_aria",
+      "label": "t:sections.header.settings.primary_nav_aria.label",
+      "default": "Primary"
+    },
+    {
+      "type": "text",
+      "id": "mobile_nav_aria",
+      "label": "t:sections.header.settings.mobile_nav_aria.label",
+      "default": "Mobile navigation"
+    },
+    {
+      "type": "text",
+      "id": "menu_aria_label",
+      "label": "t:sections.header.settings.menu_aria_label.label",
+      "default": "Open navigation menu"
+    },
+    {
+      "type": "text",
+      "id": "search_aria_label",
+      "label": "t:sections.header.settings.search_aria_label.label",
+      "default": "Search fragrances"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account / sign-in icon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "account_aria_label",
+      "label": "Account icon accessibility label",
+      "default": "Customer account"
+    },
+    {
+      "type": "text",
+      "id": "cart_aria_label",
+      "label": "t:sections.header.settings.cart_aria_label.label",
+      "default": "Open shopping bag"
+    }
+  ]
+}
+{% endschema %}

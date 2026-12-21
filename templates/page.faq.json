@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "main": {
+      "type": "faq-page",
+      "blocks": {
+        "faq_shipping": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How does complimentary US shipping work?",
+            "answer": "<p>Orders over $75 ship free anywhere in the continental United States. Orders under $75 ship for a flat $8 rate from our New York studio within 2 business days.</p>"
+          }
+        },
+        "faq_discovery": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I sample before buying a 100 ml bottle?",
+            "answer": "<p>Yes—ARCE The Discovery Set ($24) includes three 2 ml testers of FORM 01, FORM 02, and FORM 03 so you can wear each fragrance on your skin before choosing a full bottle.</p>"
+          }
+        },
+        "faq_returns": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unopened 100 ml bottles and sets may be returned within 30 days of delivery. Reach our studio anytime at service@arce.nyc.</p>"
+          }
+        }
+      },
+      "block_order": ["faq_shipping", "faq_discovery", "faq_returns"],
+      "settings": {
+        "heading": "FAQS",
+        "subheading": "Answers about shipping, orders, and fragrance care."
+      }
+    }
+  },
+  "order": ["main"]
+}

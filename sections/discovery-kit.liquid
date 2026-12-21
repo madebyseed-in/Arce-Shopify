@@ -1,0 +1,256 @@
+{%- assign target_class = 'tester_pack' -%}
+{%- assign selected_collection = collections[section.settings.collection] -%}
+{%- assign source_collection = selected_collection -%}
+{%- if source_collection == blank or source_collection.products_count == 0 -%}
+  {%- assign source_collection = collections['all'] -%}
+{%- endif -%}
+{%- assign sold_out_text = section.settings.sold_out_label -%}
+{%- if sold_out_text == blank -%}
+  {%- assign sold_out_text = 'sections.product.sold_out' | t -%}
+{%- endif -%}
+{%- assign view_label = 'sections.product.select_options' | t -%}
+{%- if view_label == blank -%}
+  {%- assign view_label = 'View Product' -%}
+{%- endif -%}
+
+{%- assign has_single_overrides = false -%}
+{%- if section.settings.image != blank or section.settings.image_alt != blank or section.settings.eyebrow != blank or section.settings.description != blank or section.settings.price_override != blank -%}
+  {%- assign has_single_overrides = true -%}
+{%- endif -%}
+
+{%- assign pinned_product = blank -%}
+{%- if section.settings.product != blank -%}
+  {%- capture pinned_class -%}{%- render 'classify-product', product: section.settings.product -%}{%- endcapture -%}
+  {%- assign pinned_class = pinned_class | strip -%}
+  {%- if pinned_class == target_class -%}
+    {%- assign pinned_product = section.settings.product -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign seen_ids = '|' -%}
+{%- assign matched_count = 0 -%}
+{%- assign first_product = blank -%}
+{%- assign pending_product = blank -%}
+{%- capture rest_cards -%}
+  {%- if pinned_product != blank -%}
+    {%- assign seen_ids = seen_ids | append: pinned_product.id | append: '|' -%}
+    {%- assign matched_count = 1 -%}
+    {%- assign first_product = pinned_product -%}
+  {%- endif -%}
+
+  {%- if source_collection != blank and source_collection.products_count > 0 -%}
+    {%- for kit_product in source_collection.products -%}
+      {%- capture item_class -%}{%- render 'classify-product', product: kit_product -%}{%- endcapture -%}
+      {%- assign item_class = item_class | strip -%}
+      {%- assign item_id_token = '|' | append: kit_product.id | append: '|' -%}
+      {%- if item_class == target_class -%}
+        {%- unless seen_ids contains item_id_token -%}
+          {%- assign seen_ids = seen_ids | append: kit_product.id | append: '|' -%}
+          {%- assign matched_count = matched_count | plus: 1 -%}
+          {%- if matched_count == 1 -%}
+            {%- assign first_product = kit_product -%}
+          {%- else -%}
+            {%- if pending_product != blank -%}
+              {%- render 'discovery-kit-card', kit_product: pending_product, section: section, sold_out_text: sold_out_text, view_label: view_label, use_overrides: false, has_top_border: true, show_quiz: false -%}
+            {%- endif -%}
+            {%- assign pending_product = kit_product -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<section
+  id="discovery-kit"
+  class="section-bordered"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};"
+>
+  {%- if matched_count == 1 -%}
+    {%- render 'discovery-kit-card', kit_product: first_product, section: section, sold_out_text: sold_out_text, view_label: view_label, use_overrides: has_single_overrides, has_top_border: false, show_quiz: true -%}
+  {%- elsif matched_count > 1 -%}
+    {%- render 'discovery-kit-card', kit_product: first_product, section: section, sold_out_text: sold_out_text, view_label: view_label, use_overrides: false, has_top_border: false, show_quiz: false -%}
+    {{ rest_cards }}
+    {%- render 'discovery-kit-card', kit_product: pending_product, section: section, sold_out_text: sold_out_text, view_label: view_label, use_overrides: false, has_top_border: true, show_quiz: true -%}
+  {%- else -%}
+    {%- assign empty_eyebrow = section.settings.eyebrow | default: 'Tester Pack' -%}
+    {%- assign empty_heading = section.settings.heading | default: 'Three fragrances. Three different expressions.' -%}
+    {%- assign empty_desc = section.settings.description | default: 'Experience the ARCE collection in tester sizes before choosing your full-size favourite.' -%}
+    {%- assign empty_img_alt = section.settings.image_alt | default: section.settings.image.alt | default: empty_heading -%}
+    {%- assign empty_format = section.settings.format_label | default: 'Tester Pack' -%}
+    {%- assign empty_cta_url = section.settings.cta_link | default: routes.all_products_collection_url -%}
+    {%- assign empty_cta_label = 'View Catalog' -%}
+    {%- if section.settings.cta_link != blank and section.settings.cta_label != blank -%}
+      {%- assign empty_cta_label = section.settings.cta_label -%}
+    {%- endif -%}
+    <div class="arce-container--flush split-grid-12">
+      <div class="discovery-left">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          {%- if empty_eyebrow != blank -%}
+            <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+              {{ empty_eyebrow | escape }}
+            </span>
+          {%- endif -%}
+
+          <h2 class="font-headline text-headline-lg uppercase text-balance" style="margin: 0; color: var(--color-light-on-surface);">
+            {{ empty_heading | escape }}
+          </h2>
+
+          {%- if empty_desc != blank -%}
+            <p class="font-body text-body-md text-pretty" style="margin: 0; color: var(--color-light-on-surface-variant);">
+              {{ empty_desc | escape }}
+            </p>
+          {%- endif -%}
+
+          <p class="empty-setup-note font-mono text-mono-sm">
+            No tester packs matched yet. In Shopify Admin, set a product&rsquo;s Product Type to <strong>Tester Pack</strong>, mark it <strong>Active</strong>, and publish it to <strong>Online Store</strong>.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--color-light-outline-variant);">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+            <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+              {{ empty_format | escape }}
+            </span>
+            <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+              Setup required
+            </span>
+          </div>
+
+          <a href="{{ empty_cta_url }}" class="btn-editorial-dark w-full">
+            {{ empty_cta_label | escape }}
+          </a>
+
+          {%- if section.settings.show_quiz_trigger and settings.enable_scent_quiz -%}
+            <button
+              type="button"
+              data-open-overlay="ScentQuizModal"
+              class="font-mono text-mono-sm uppercase tracking-widest text-left"
+              style="align-self: flex-start; color: var(--color-light-on-surface-variant); text-decoration: underline; text-underline-offset: 4px;"
+            >
+              {{ section.settings.quiz_link_label | escape }}
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="discovery-right" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+        <div class="discovery-media-frame">
+          {%- render 'responsive-image',
+            image: section.settings.image,
+            alt: empty_img_alt,
+            class: 'w-full object-contain',
+            sizes: '(min-width: 1024px) 55vw, 100vw',
+            widths: '480, 720, 960',
+            placeholder: 'product-2'
+          -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.discovery_kit.name",
+  "tag": "section",
+  "class": "section-discovery-kit",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.discovery_kit.settings.bg_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Source collection (optional)"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:sections.discovery_kit.settings.product.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.discovery_kit.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.discovery_kit.settings.image_alt.label"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.discovery_kit.settings.eyebrow.label",
+      "default": "004 · ARCE — The Discovery Set · 3 × 2 ml"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.discovery_kit.settings.heading.label",
+      "default": "Three fragrances. Three different expressions."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:sections.discovery_kit.settings.description.label",
+      "default": "Find the one that feels like you. Experience FORM 01 (Cedar & Iris), FORM 02 (Fig & Mineral), and FORM 03 (Amber & Smoke) in 2 ml testers before choosing your full-size favourite."
+    },
+    {
+      "type": "text",
+      "id": "format_label",
+      "label": "t:sections.discovery_kit.settings.format_label.label",
+      "default": "3 × 2 ml Testers"
+    },
+    {
+      "type": "text",
+      "id": "price_fallback",
+      "label": "t:sections.discovery_kit.settings.price_fallback.label",
+      "default": "$24.00"
+    },
+    {
+      "type": "text",
+      "id": "price_override",
+      "label": "t:sections.discovery_kit.settings.price_override.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.discovery_kit.settings.cta_label.label",
+      "default": "Add Discovery Set — $24"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.discovery_kit.settings.cta_link.label"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "t:sections.discovery_kit.settings.sold_out_label.label",
+      "default": "Sold Out"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quiz_trigger",
+      "label": "t:sections.discovery_kit.settings.show_quiz_trigger.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "quiz_link_label",
+      "label": "t:sections.discovery_kit.settings.quiz_link_label.label",
+      "default": "Or take the Scent Finder Quiz →"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.discovery_kit.name"
+    }
+  ]
+}
+{% endschema %}

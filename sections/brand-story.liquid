@@ -1,0 +1,120 @@
+{%- liquid
+  assign scrim_opacity = section.settings.scrim_opacity | default: 50 | divided_by: 100.0
+  assign story_alt = section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading
+-%}
+
+<section id="founder" class="story-banner">
+  {%- if section.settings.image != blank -%}
+    {{
+      section.settings.image
+      | image_url: width: 1440
+      | image_tag:
+        alt: story_alt,
+        class: 'hero-section__media',
+        sizes: '100vw',
+        widths: '640, 960, 1200, 1440',
+        loading: 'lazy'
+    }}
+  {%- else -%}
+    <div class="hero-section__media" style="background-color: var(--color-dark-surface);" aria-hidden="true">
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'w-full h-full opacity-20' }}
+    </div>
+  {%- endif -%}
+
+  <div
+    aria-hidden="true"
+    style="position: absolute; inset: 0; background-color: {{ section.settings.overlay_color | default: '#141310' }}; opacity: {{ scrim_opacity }};"
+  ></div>
+
+  <div
+    class="arce-container"
+    style="position: relative; z-index: 10; padding-top: 64px; padding-bottom: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px;"
+  >
+    {%- if section.settings.heading != blank -%}
+      <h2 class="font-display text-display-lg uppercase text-balance" style="margin: 0; color: var(--color-light-surface);">
+        {{ section.settings.heading | escape }}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="font-mono text-title-md uppercase tracking-widest text-balance" style="margin: 0; color: var(--color-light-surface);">
+        {{ section.settings.subtitle | escape }}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      {%- assign about_page_url = pages['about-us'].url | default: pages['about'].url | default: '/pages/about-us' -%}
+      {%- assign story_cta_url = section.settings.cta_link | default: about_page_url -%}
+      <div style="padding-top: 8px;">
+        <a href="{{ story_cta_url }}" class="btn-editorial-light">
+          <span>{{ section.settings.cta_label | escape }}</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.brand_story.name",
+  "tag": "section",
+  "class": "section-brand-story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.brand_story.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "t:sections.brand_story.settings.image_alt.label"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:sections.brand_story.settings.overlay_color.label",
+      "default": "#141310"
+    },
+    {
+      "type": "range",
+      "id": "scrim_opacity",
+      "label": "t:sections.brand_story.settings.scrim_opacity.label",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.brand_story.settings.heading.label",
+      "default": "Behind the bottle"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:sections.brand_story.settings.subtitle.label",
+      "default": "A world we build for all of us"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:sections.brand_story.settings.cta_label.label",
+      "default": "About Us"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:sections.brand_story.settings.cta_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.brand_story.name"
+    }
+  ]
+}
+{% endschema %}

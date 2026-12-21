@@ -1,0 +1,389 @@
+{%- liquid
+  assign first_block = section.blocks.first
+  assign next_btn_text = section.settings.next_label
+  if next_btn_text == blank
+    assign next_btn_text = 'general.accessibility.next' | t
+  endif
+  assign prev_btn_aria = section.settings.prev_aria_label
+  if prev_btn_aria == blank
+    assign prev_btn_aria = 'general.accessibility.previous' | t
+  endif
+  assign total_reviews = section.blocks.size
+  assign rating_sum = 0.0
+  if total_reviews > 0
+    for block in section.blocks
+      assign block_rating = block.settings.rating | default: 5
+      assign rating_sum = rating_sum | plus: block_rating
+    endfor
+    assign computed_avg = rating_sum | divided_by: total_reviews
+    assign avg_rounded = computed_avg | round: 2
+    assign full_stars = computed_avg | floor
+    assign star_diff = computed_avg | minus: full_stars
+    assign has_half = false
+    if star_diff >= 0.4
+      assign has_half = true
+    endif
+  endif
+  assign rating_display = section.settings.rating_text
+  if rating_display == blank and total_reviews > 0
+    assign rating_display = avg_rounded | append: ' / 5'
+  endif
+  assign review_count_display = section.settings.review_count_text
+  if review_count_display == blank and total_reviews > 0
+    if total_reviews == 1
+      assign review_count_display = '1 Customer Review'
+    else
+      assign review_count_display = total_reviews | append: ' Customer Reviews'
+    endif
+  endif
+  assign empty_heading = section.settings.empty_heading | default: 'No customer reviews yet.'
+  assign empty_body = section.settings.empty_body | default: 'Genuine customer reviews will appear here once published.'
+-%}
+
+<section
+  id="reviews-{{ section.id }}"
+  class="section-bordered"
+  data-testimonials
+  data-section-id="{{ section.id }}"
+>
+  <div class="arce-container--flush split-grid-12">
+    <div class="reviews-left reviews-left--text-only" style="background-color: {{ section.settings.left_bg_color | default: 'var(--color-dark-surface)' }};">
+      <div class="reviews-left__top">
+        <span
+          class="font-display text-display-xl leading-none"
+          style="color: var(--color-dark-on-surface); user-select: none;"
+          aria-hidden="true"
+        >{{ section.settings.quote_mark | default: '“' | escape }}</span>
+        {%- if total_reviews > 0 -%}
+          <span class="font-mono text-mono-sm uppercase tracking-widest tabular-nums" style="color: var(--color-dark-on-surface-variant); padding-top: 8px;" data-review-index>
+            01 / {% if total_reviews < 10 %}0{% endif %}{{ total_reviews }}
+          </span>
+        {%- endif -%}
+      </div>
+
+      {%- if total_reviews > 0 -%}
+        <div class="reviews-left__meta" data-review-meta-wrap>
+          <div class="reviews-left__stars" aria-label="{{ first_block.settings.rating | default: 5 }} out of 5 stars" data-review-stars>
+            {%- assign first_stars = first_block.settings.rating | default: 5 | floor -%}
+            {%- assign first_diff = first_block.settings.rating | default: 5 | minus: first_stars -%}
+            {%- for s in (1..first_stars) -%}
+              {%- render 'icon', name: 'star' -%}
+            {%- endfor -%}
+            {%- if first_diff >= 0.4 -%}
+              {%- render 'icon', name: 'star-half' -%}
+            {%- endif -%}
+          </div>
+          {%- if first_block.settings.author != blank -%}
+            <span class="font-title text-title-lg" style="color: var(--color-dark-on-surface);" data-review-author>
+              {{ first_block.settings.author | escape }}
+            </span>
+          {%- endif -%}
+          {%- if first_block.settings.meta != blank -%}
+            <span class="font-body text-body-sm" style="color: var(--color-dark-on-surface-variant);" data-review-meta>
+              {{ first_block.settings.meta | escape }}
+            </span>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="reviews-left__meta">
+          <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-dark-on-surface-variant);">
+            Customer Voices
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="reviews-right" style="background-color: {{ section.settings.right_bg_color | default: 'var(--color-light-surface-variant)' }};">
+      {%- if total_reviews > 0 -%}
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 16px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+              <div style="display: flex; align-items: center; gap: 4px; color: var(--color-light-on-surface);" aria-label="{{ rating_display | escape }}">
+                {%- for s in (1..full_stars) -%}
+                  {%- render 'icon', name: 'star' -%}
+                {%- endfor -%}
+                {%- if has_half -%}
+                  {%- render 'icon', name: 'star-half' -%}
+                {%- endif -%}
+              </div>
+              {%- if rating_display != blank -%}
+                <span class="font-title text-title-lg tabular-nums" style="color: var(--color-light-on-surface);">
+                  {{ rating_display | escape }}
+                </span>
+              {%- endif -%}
+              {%- if review_count_display != blank -%}
+                <span class="font-mono text-mono-sm uppercase tabular-nums" style="color: var(--color-light-on-surface-variant);">
+                  {{ review_count_display | escape }}
+                </span>
+              {%- endif -%}
+            </div>
+
+            {%- if total_reviews > 1 -%}
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button
+                  type="button"
+                  data-review-prev
+                  aria-label="{{ prev_btn_aria | escape }}"
+                  style="width: 40px; height: 40px; border: 1px solid var(--color-light-outline-variant); display: inline-flex; align-items: center; justify-content: center; color: var(--color-light-on-surface);"
+                >
+                  {%- render 'icon', name: 'arrow-back' -%}
+                </button>
+                <button
+                  type="button"
+                  data-review-next
+                  aria-label="{{ next_btn_text | escape }}"
+                  class="btn-editorial-dark"
+                  style="height: 40px; padding: 0 16px;"
+                >
+                  <span class="font-mono text-mono-sm">{{ next_btn_text | escape }}</span>
+                  {%- render 'icon', name: 'arrow-forward' -%}
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if first_block.settings.quote != blank -%}
+            <blockquote class="font-headline text-headline-lg leading-snug text-pretty" style="margin: 0; color: var(--color-light-on-surface);" data-review-quote>
+              {{ first_block.settings.quote | escape }}
+            </blockquote>
+          {%- endif -%}
+        </div>
+
+        {%- if total_reviews > 1 -%}
+          <div class="reviews-footer-controls">
+            <div class="reviews-tabs reviews-tabs--scroll" role="tablist" aria-label="{{ section.settings.tabs_aria_label | default: 'Customer reviews' | escape }}">
+              {%- for block in section.blocks -%}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                  data-review-tab="{{ forloop.index0 }}"
+                  class="reviews-tab"
+                  {{ block.shopify_attributes }}
+                >
+                  <span class="font-mono text-mono-sm uppercase tracking-wider" style="display: block; white-space: nowrap;">
+                    {{ block.settings.tab_label | default: block.settings.author | escape }}
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+
+            <div class="reviews-view-all-row">
+              <button
+                type="button"
+                class="reviews-view-all-btn font-mono text-mono-sm uppercase tracking-widest"
+                data-reviews-toggle
+                data-label-open="View All {{ total_reviews }} Reviews"
+                data-label-close="Hide All Reviews"
+                aria-expanded="false"
+                aria-controls="all-reviews-{{ section.id }}"
+              >
+                View All {{ total_reviews }} Reviews
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 220px;">
+          <h2 class="font-headline text-headline-lg leading-snug text-pretty" style="margin: 0; color: var(--color-light-on-surface);">
+            {{ empty_heading | escape }}
+          </h2>
+          <p class="font-body text-body-md" style="margin: 0; color: var(--color-light-on-surface-variant); max-width: 46ch;">
+            {{ empty_body | escape }}
+          </p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if total_reviews > 1 -%}
+    <div id="all-reviews-{{ section.id }}" class="reviews-all-panel" data-reviews-panel hidden>
+      <div class="arce-container reviews-all-panel__inner">
+        <div class="reviews-all-panel__bar">
+          <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-light-on-surface-variant);" data-reviews-filter-count>
+            Showing {{ total_reviews }} of {{ total_reviews }} Reviews
+          </span>
+          <div class="reviews-all-panel__filters" role="group" aria-label="Filter reviews by fragrance">
+            <button type="button" class="reviews-filter-btn is-active font-mono text-mono-sm uppercase tracking-wider" data-review-filter="all">All</button>
+            <button type="button" class="reviews-filter-btn font-mono text-mono-sm uppercase tracking-wider" data-review-filter="perfume">Perfumes</button>
+            <button type="button" class="reviews-filter-btn font-mono text-mono-sm uppercase tracking-wider" data-review-filter="sets">Sets</button>
+            <button type="button" class="reviews-filter-btn font-mono text-mono-sm uppercase tracking-wider" data-review-filter="accessories">Accessories</button>
+          </div>
+        </div>
+
+        <div class="reviews-all-grid">
+          {%- for block in section.blocks -%}
+            {%- assign r_stars = block.settings.rating | default: 5 | floor -%}
+            {%- assign r_diff = block.settings.rating | default: 5 | minus: r_stars -%}
+            <article class="reviews-all-card" data-review-card data-review-group="{{ block.settings.product_group | default: 'all' | escape }}">
+              <div class="reviews-all-card__body">
+                <div class="reviews-all-card__stars" aria-label="{{ block.settings.rating | default: 5 }} out of 5 stars">
+                  {%- for s in (1..r_stars) -%}
+                    {%- render 'icon', name: 'star' -%}
+                  {%- endfor -%}
+                  {%- if r_diff >= 0.4 -%}
+                    {%- render 'icon', name: 'star-half' -%}
+                  {%- endif -%}
+                </div>
+                <p class="font-body text-body-md" style="margin: 0; color: var(--color-light-on-surface); line-height: 1.6;">
+                  {{ block.settings.quote | escape }}
+                </p>
+              </div>
+              <div class="reviews-all-card__meta">
+                {%- if block.settings.author != blank -%}
+                  <span class="font-title text-title-md" style="color: var(--color-light-on-surface);">
+                    {{ block.settings.author | escape }}
+                  </span>
+                {%- endif -%}
+                {%- if block.settings.meta != blank -%}
+                  <span class="font-mono text-mono-sm uppercase tracking-wider" style="font-size: 11px; color: var(--color-light-on-surface-variant);">
+                    {{ block.settings.meta | escape }}
+                  </span>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <script type="application/json" data-reviews-json>
+    [
+      {%- for block in section.blocks -%}
+        {
+          "blockId": {{ block.id | json }},
+          "quote": {{ block.settings.quote | json }},
+          "author": {{ block.settings.author | json }},
+          "meta": {{ block.settings.meta | json }},
+          "rating": {{ block.settings.rating | default: 5 | json }},
+          "productGroup": {{ block.settings.product_group | default: 'all' | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "section",
+  "class": "section-testimonials",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "color",
+      "id": "left_bg_color",
+      "label": "t:sections.testimonials.settings.left_bg_color.label",
+      "default": "#141310"
+    },
+    {
+      "type": "color",
+      "id": "right_bg_color",
+      "label": "t:sections.testimonials.settings.right_bg_color.label",
+      "default": "#EDE0D9"
+    },
+    {
+      "type": "text",
+      "id": "quote_mark",
+      "label": "t:sections.testimonials.settings.quote_mark.label",
+      "default": "“"
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "t:sections.testimonials.settings.rating_text.label",
+      "info": "Leave blank to calculate automatically from published review blocks."
+    },
+    {
+      "type": "text",
+      "id": "review_count_text",
+      "label": "t:sections.testimonials.settings.review_count_text.label",
+      "info": "Leave blank to automatically display the exact number of published review blocks."
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Empty state heading",
+      "default": "No customer reviews yet."
+    },
+    {
+      "type": "textarea",
+      "id": "empty_body",
+      "label": "Empty state description",
+      "default": "Genuine customer reviews will appear here once published."
+    },
+    {
+      "type": "text",
+      "id": "prev_aria_label",
+      "label": "t:sections.testimonials.settings.prev_aria_label.label",
+      "default": "Previous customer review"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "t:sections.testimonials.settings.next_label.label",
+      "default": "Next"
+    },
+    {
+      "type": "text",
+      "id": "tabs_aria_label",
+      "label": "t:sections.testimonials.settings.tabs_aria_label.label",
+      "default": "Customer reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Customer Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Customer name"
+        },
+        {
+          "type": "select",
+          "id": "product_group",
+          "label": "Product filter group",
+          "options": [
+            { "value": "perfume", "label": "Perfumes" },
+            { "value": "sets", "label": "Sets" },
+            { "value": "accessories", "label": "Accessories" }
+          ],
+          "default": "perfume"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 0.5,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Review metadata"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Bottom tab label"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review quote"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.name"
+    }
+  ]
+}
+{% endschema %}

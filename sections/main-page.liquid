@@ -1,0 +1,25 @@
+<section class="section-pad section-bordered" style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};">
+  <div class="arce-container" style="max-width: {{ section.settings.max_width | default: 800 }}px; display: flex; flex-direction: column; gap: 24px;">
+    {%- if section.settings.show_title -%}
+      <h1 class="font-headline text-headline-lg uppercase" style="margin: 0; border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 20px;">
+        {{ page.title | escape }}
+      </h1>
+    {%- endif -%}
+    <div class="font-body text-body-md leading-relaxed" style="color: var(--color-light-on-surface-variant);">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page Content",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#FFFFFF" },
+    { "type": "checkbox", "id": "show_title", "label": "Show page title", "default": true },
+    { "type": "range", "id": "max_width", "label": "Content max width (px)", "min": 640, "max": 1280, "step": 40, "unit": "px", "default": 800 }
+  ]
+}
+{% endschema %}

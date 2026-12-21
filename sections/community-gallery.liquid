@@ -1,0 +1,305 @@
+<section
+  id="community-{{ section.id }}"
+  class="community-section"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-low)' }};"
+>
+  <div class="community-track" data-community-track>
+    {%- for block in section.blocks -%}
+      {%- assign tile_url = block.settings.link | default: settings.social_instagram_link -%}
+      {%- case block.type -%}
+        {%- when 'cta_tile' -%}
+          {%- if tile_url != blank -%}
+            <a
+              href="{{ tile_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="community-tile"
+              style="background-color: {{ block.settings.tile_bg | default: 'var(--color-of-our-own)' }}; color: {{ block.settings.text_color | default: '#FFFFFF' }}; padding: 24px; display: flex; align-items: center; justify-content: center; text-align: center;"
+              {{ block.shopify_attributes }}
+            >
+              <span class="font-title text-title-md uppercase tracking-wider leading-snug" style="font-weight: 600;">
+                {{ block.settings.title | escape }}
+              </span>
+            </a>
+          {%- else -%}
+            <div
+              class="community-tile"
+              style="background-color: {{ block.settings.tile_bg | default: 'var(--color-of-our-own)' }}; color: {{ block.settings.text_color | default: '#FFFFFF' }}; padding: 24px; display: flex; align-items: center; justify-content: center; text-align: center;"
+              {{ block.shopify_attributes }}
+            >
+              <span class="font-title text-title-md uppercase tracking-wider leading-snug" style="font-weight: 600;">
+                {{ block.settings.title | escape }}
+              </span>
+            </div>
+          {%- endif -%}
+
+        {%- when 'press_tile' -%}
+          {%- capture press_inner -%}
+            {%- assign press_alt = block.settings.image_alt | default: block.settings.image.alt | default: block.settings.kicker | default: 'Press highlight' -%}
+            {%- render 'responsive-image',
+              image: block.settings.image,
+              alt: press_alt,
+              class: 'w-full h-full object-cover',
+              sizes: '(min-width: 768px) 17vw, 50vw',
+              widths: '360, 540',
+              placeholder: 'lifestyle-1'
+            -%}
+            <div aria-hidden="true" style="position: absolute; inset: 0; background-color: rgba(20, 19, 16, 0.4);"></div>
+            <span style="position: absolute; top: 8px; right: 8px; color: #FFFFFF;">
+              {%- render 'icon', name: 'collections' -%}
+            </span>
+            <div style="position: absolute; inset: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+              <div style="background-color: var(--color-light-surface-container-lowest); color: var(--color-light-on-surface); padding: 8px;">
+                {%- if block.settings.kicker != blank -%}
+                  <span class="font-mono text-mono-sm uppercase" style="font-weight: 600; display: block; margin-bottom: 4px;">
+                    {{ block.settings.kicker | escape }}
+                  </span>
+                {%- endif -%}
+                {%- if block.settings.quote != blank -%}
+                  <p class="font-body text-body-sm" style="margin: 0; line-height: 1.25;">
+                    {{ block.settings.quote | escape }}
+                  </p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endcapture -%}
+          {%- if tile_url != blank -%}
+            <a
+              href="{{ tile_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="community-tile"
+              style="background-color: var(--color-dark-surface);"
+              {{ block.shopify_attributes }}
+            >
+              {{ press_inner }}
+            </a>
+          {%- else -%}
+            <div
+              class="community-tile"
+              style="background-color: var(--color-dark-surface);"
+              {{ block.shopify_attributes }}
+            >
+              {{ press_inner }}
+            </div>
+          {%- endif -%}
+
+        {%- when 'media_tile' -%}
+          {%- capture media_inner -%}
+            {%- assign media_alt = block.settings.image_alt | default: block.settings.image.alt | default: block.settings.title | default: block.settings.caption | default: shop.name -%}
+            {%- render 'responsive-image',
+              image: block.settings.image,
+              alt: media_alt,
+              class: 'w-full h-full object-cover',
+              sizes: '(min-width: 768px) 17vw, 50vw',
+              widths: '360, 540',
+              placeholder: 'lifestyle-2'
+            -%}
+            <div aria-hidden="true" style="position: absolute; inset: 0; background-color: rgba(20, 19, 16, 0.35);"></div>
+            <span style="position: absolute; top: 8px; right: 8px; color: #FFFFFF;">
+              {%- if block.settings.media_type == 'video' -%}
+                {%- render 'icon', name: 'videocam' -%}
+              {%- else -%}
+                {%- render 'icon', name: 'collections' -%}
+              {%- endif -%}
+            </span>
+            {%- if block.settings.title != blank -%}
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 8px; color: #FFFFFF;">
+                {%- if block.settings.kicker != blank -%}
+                  <span class="font-mono text-mono-sm uppercase tracking-wider">{{ block.settings.kicker | escape }}</span>
+                {%- endif -%}
+                <span class="font-title text-title-md uppercase" style="font-weight: 600;">{{ block.settings.title | escape }}</span>
+              </div>
+            {%- elsif block.settings.caption != blank -%}
+              <span class="font-body text-body-sm" style="position: absolute; bottom: 16px; left: 8px; right: 8px; text-align: center; color: #FFFFFF; font-weight: 500;">
+                {{ block.settings.caption | escape }}
+              </span>
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- if tile_url != blank -%}
+            <a
+              href="{{ tile_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="community-tile"
+              style="background-color: var(--color-dark-surface);"
+              {{ block.shopify_attributes }}
+            >
+              {{ media_inner }}
+            </a>
+          {%- else -%}
+            <div
+              class="community-tile"
+              style="background-color: var(--color-dark-surface);"
+              {{ block.shopify_attributes }}
+            >
+              {{ media_inner }}
+            </div>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if section.settings.show_scroll_button -%}
+    <button
+      type="button"
+      data-community-scroll
+      aria-label="{{ section.settings.scroll_aria_label | default: 'Scroll gallery right' | escape }}"
+      class="community-scroll-btn"
+    >
+      {%- render 'icon', name: 'chevron-right' -%}
+    </button>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.community_gallery.name",
+  "tag": "section",
+  "class": "section-community-gallery",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.community_gallery.settings.bg_color.label",
+      "default": "#F7F3ED"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_button",
+      "label": "t:sections.community_gallery.settings.show_scroll_button.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_aria_label",
+      "label": "t:sections.community_gallery.settings.scroll_aria_label.label",
+      "default": "Scroll gallery right"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cta_tile",
+      "name": "Social Follow Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tile text",
+          "default": "Follow Along — @arce.nyc"
+        },
+        {
+          "type": "color",
+          "id": "tile_bg",
+          "label": "Tile background color",
+          "default": "#2F5233"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Social URL"
+        }
+      ]
+    },
+    {
+      "type": "press_tile",
+      "name": "Press Quote Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Publication name",
+          "default": "Allure"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Press excerpt",
+          "default": "“Bronx-based, Black-owned fragrance brand whose scents caught our attention.”"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Tile link"
+        }
+      ]
+    },
+    {
+      "type": "media_tile",
+      "name": "Photo / Video Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Tile image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Icon badge",
+          "options": [
+            { "value": "collections", "label": "Carousel" },
+            { "value": "video", "label": "Video" }
+          ],
+          "default": "collections"
+        },
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Optional centered kicker"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Optional centered title"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Optional bottom caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Tile link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.community_gallery.name",
+      "blocks": [
+        { "type": "cta_tile" },
+        { "type": "press_tile" },
+        { "type": "media_tile", "settings": { "media_type": "video", "caption": "a cozy gift idea (scent edition)" } },
+        { "type": "media_tile", "settings": { "media_type": "collections" } },
+        { "type": "media_tile", "settings": { "media_type": "video", "kicker": "Cozy Gift Idea", "title": "Homebody & Scent Lover" } },
+        { "type": "media_tile", "settings": { "media_type": "collections" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

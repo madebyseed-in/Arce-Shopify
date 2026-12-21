@@ -1,0 +1,281 @@
+<section
+  class="craft-split"
+  id="CraftShowcase-{{ section.id }}"
+  style="background-color: {{ section.settings.bg_color | default: 'var(--color-light-surface-container-lowest)' }};"
+>
+  <div class="craft-split__left">
+    <div>
+      <h2
+        class="font-display text-display-lg uppercase"
+        style="margin: 0; line-height: 1.08; color: {{ section.settings.heading_color | default: 'var(--color-light-on-surface)' }};"
+      >
+        {%- if section.settings.heading_line_1 != blank -%}
+          {{ section.settings.heading_line_1 | escape }}
+        {%- endif -%}
+        {%- if section.settings.heading_line_2 != blank -%}
+          <br>
+          <span style="display: inline-block; padding-left: 48px;">{{ section.settings.heading_line_2 | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading_line_3 != blank or section.settings.caption != blank -%}
+          <br>
+          <span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+            {%- if section.settings.heading_line_3 != blank -%}
+              <span>{{ section.settings.heading_line_3 | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.caption != blank -%}
+              <span
+                class="font-mono text-body-sm"
+                style="color: {{ section.settings.caption_color | default: 'var(--color-light-on-surface-variant)' }}; max-width: 260px; font-weight: 400; letter-spacing: 0.05em;"
+              >
+                {{ section.settings.caption | escape }}
+              </span>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+      </h2>
+    </div>
+
+    <div class="craft-thumbs">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign placeholder_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
+          {%- assign placeholder_name = 'product-' | append: placeholder_idx -%}
+          {%- assign card_alt = block.settings.image_alt | default: block.settings.image.alt | default: section.settings.heading_line_1 -%}
+          <div class="craft-thumbs__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a
+                href="{{ block.settings.link }}"
+                style="display: block; width: 100%; height: 100%;"
+                aria-label="{{ card_alt | escape }}"
+              >
+                {%- render 'responsive-image',
+                  image: block.settings.image,
+                  alt: card_alt,
+                  class: 'w-full h-full object-cover',
+                  sizes: '160px',
+                  widths: '240, 360',
+                  placeholder: placeholder_name
+                -%}
+              </a>
+            {%- else -%}
+              {%- render 'responsive-image',
+                image: block.settings.image,
+                alt: card_alt,
+                class: 'w-full h-full object-cover',
+                sizes: '160px',
+                widths: '240, 360',
+                placeholder: placeholder_name
+              -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        <div class="craft-thumbs__item">
+          {%- assign thumb_1_alt_text = section.settings.thumb_1_alt | default: section.settings.thumb_1.alt | default: section.settings.heading_line_1 -%}
+          {%- render 'responsive-image',
+            image: section.settings.thumb_1,
+            alt: thumb_1_alt_text,
+            class: 'w-full h-full object-cover',
+            sizes: '160px',
+            widths: '240, 360',
+            placeholder: 'product-1'
+          -%}
+        </div>
+        <div class="craft-thumbs__item">
+          {%- assign thumb_2_alt_text = section.settings.thumb_2_alt | default: section.settings.thumb_2.alt | default: section.settings.heading_line_2 -%}
+          {%- render 'responsive-image',
+            image: section.settings.thumb_2,
+            alt: thumb_2_alt_text,
+            class: 'w-full h-full object-cover',
+            sizes: '160px',
+            widths: '240, 360',
+            placeholder: 'product-2'
+          -%}
+        </div>
+        <div class="craft-thumbs__item">
+          {%- assign thumb_3_alt_text = section.settings.thumb_3_alt | default: section.settings.thumb_3.alt | default: section.settings.heading_line_3 -%}
+          {%- render 'responsive-image',
+            image: section.settings.thumb_3,
+            alt: thumb_3_alt_text,
+            class: 'w-full h-full object-cover',
+            sizes: '160px',
+            widths: '240, 360',
+            placeholder: 'product-3'
+          -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="craft-split__right">
+    {%- assign feature_alt = section.settings.feature_image_alt | default: section.settings.feature_image.alt | default: section.settings.heading_line_1 -%}
+    {%- if section.settings.feature_image_link != blank -%}
+      <a
+        href="{{ section.settings.feature_image_link }}"
+        style="display: block; width: 100%; height: 100%;"
+        aria-label="{{ feature_alt | escape }}"
+      >
+        {%- render 'responsive-image',
+          image: section.settings.feature_image,
+          alt: feature_alt,
+          class: 'w-full h-full object-cover',
+          sizes: '(min-width: 1024px) 50vw, 100vw',
+          widths: '540, 720, 1080',
+          placeholder: 'lifestyle-1'
+        -%}
+      </a>
+    {%- else -%}
+      {%- render 'responsive-image',
+        image: section.settings.feature_image,
+        alt: feature_alt,
+        class: 'w-full h-full object-cover',
+        sizes: '(min-width: 1024px) 50vw, 100vw',
+        widths: '540, 720, 1080',
+        placeholder: 'lifestyle-1'
+      -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.craft_showcase.name",
+  "tag": "section",
+  "class": "section-craft-showcase",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.craft_showcase.settings.bg_color.label",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#1C1C18"
+    },
+    {
+      "type": "color",
+      "id": "caption_color",
+      "label": "Editorial note color",
+      "default": "#4D4541"
+    },
+    {
+      "type": "header",
+      "content": "Text & Copy"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_1",
+      "label": "t:sections.craft_showcase.settings.heading_line_1.label",
+      "default": "Handmade With"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_2",
+      "label": "t:sections.craft_showcase.settings.heading_line_2.label",
+      "default": "Care ~ For"
+    },
+    {
+      "type": "text",
+      "id": "heading_line_3",
+      "label": "t:sections.craft_showcase.settings.heading_line_3.label",
+      "default": "You"
+    },
+    {
+      "type": "textarea",
+      "id": "caption",
+      "label": "t:sections.craft_showcase.settings.caption.label",
+      "default": "We carefully pack each small-batch piece so that it reaches your home safe and sound."
+    },
+    {
+      "type": "header",
+      "content": "Right Feature Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "t:sections.craft_showcase.settings.feature_image.label"
+    },
+    {
+      "type": "text",
+      "id": "feature_image_alt",
+      "label": "t:sections.craft_showcase.settings.feature_image_alt.label"
+    },
+    {
+      "type": "url",
+      "id": "feature_image_link",
+      "label": "Feature image link (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Fallback Card Images (used when no Card blocks are added)"
+    },
+    {
+      "type": "image_picker",
+      "id": "thumb_1",
+      "label": "t:sections.craft_showcase.settings.thumb_1.label"
+    },
+    {
+      "type": "text",
+      "id": "thumb_1_alt",
+      "label": "t:sections.craft_showcase.settings.thumb_1_alt.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "thumb_2",
+      "label": "t:sections.craft_showcase.settings.thumb_2.label"
+    },
+    {
+      "type": "text",
+      "id": "thumb_2_alt",
+      "label": "t:sections.craft_showcase.settings.thumb_2_alt.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "thumb_3",
+      "label": "t:sections.craft_showcase.settings.thumb_3.label"
+    },
+    {
+      "type": "text",
+      "id": "thumb_3_alt",
+      "label": "t:sections.craft_showcase.settings.thumb_3_alt.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "craft_card",
+      "name": "t:sections.craft_showcase.blocks.craft_card.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.craft_showcase.name",
+      "blocks": [
+        { "type": "craft_card" },
+        { "type": "craft_card" },
+        { "type": "craft_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

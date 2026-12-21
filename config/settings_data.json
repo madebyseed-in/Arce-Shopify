@@ -1,0 +1,71 @@
+{
+  "current": {
+    "color_background": "#FDF9F3",
+    "color_surface_lowest": "#FFFFFF",
+    "color_surface_low": "#F7F3ED",
+    "color_surface_variant": "#EDE0D9",
+    "color_primary": "#201B17",
+    "color_on_primary": "#FFFFFF",
+    "color_on_surface": "#1C1C18",
+    "color_on_surface_variant": "#4D4541",
+    "color_outline_variant": "#D0C4BE",
+    "color_dark_surface": "#141310",
+    "color_dark_on_surface": "#E6E2DC",
+    "color_moon_dust": "#2B5B84",
+    "color_of_our_own": "#2F5233",
+    "color_nostalgia": "#C35624",
+    "cart_type": "drawer",
+    "free_shipping_threshold": 75,
+    "enable_cart_notes": true,
+    "social_instagram_link": "https://instagram.com/arce.nyc",
+    "social_facebook_link": "https://facebook.com",
+    "instagram_handle": "@arce.nyc",
+    "enable_scent_quiz": true,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "announcement_text": "Complimentary US Shipping Over $75 · Made in the Bronx, NY",
+          "show_announcement": true,
+          "overlay_on_hero": true,
+          "menu": "main-menu"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "col-1": {
+            "type": "link_column",
+            "settings": {
+              "menu": "footer-shop"
+            }
+          },
+          "col-2": {
+            "type": "link_column",
+            "settings": {
+              "menu": "footer-about"
+            }
+          },
+          "col-3": {
+            "type": "link_column",
+            "settings": {
+              "menu": "footer-community"
+            }
+          },
+          "col-4": {
+            "type": "link_column",
+            "settings": {
+              "menu": "footer-support"
+            }
+          }
+        },
+        "block_order": ["col-1", "col-2", "col-3", "col-4"],
+        "settings": {
+          "show_promo_bar": true,
+          "promo_label": "10% OFF",
+          "show_wordmark": true
+        }
+      }
+    }
+  }
+}

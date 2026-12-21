@@ -1,0 +1,130 @@
+<section class="auth-split" data-section-id="{{ section.id }}">
+  <div class="auth-split__media" style="background-color: {{ section.settings.media_bg | default: '#141310' }};">
+    {%- assign login_img_alt = section.settings.image_alt | default: section.settings.image.alt | default: 'ARCE sunlit studio curtains' -%}
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 960
+        | image_tag:
+          alt: login_img_alt,
+          class: 'auth-split__img',
+          loading: 'eager'
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'arce_team_sloane_portrait.webp' | asset_url }}"
+        alt="{{ login_img_alt | escape }}"
+        width="840"
+        height="1125"
+        class="auth-split__img"
+        loading="eager"
+        decoding="async"
+      >
+    {%- endif -%}
+    <div class="auth-split__scrim" aria-hidden="true"></div>
+    <div class="auth-split__caption">
+      {%- if section.settings.media_eyebrow != blank -%}
+        <span class="font-mono text-mono-sm uppercase tracking-widest">{{ section.settings.media_eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.media_heading != blank -%}
+        <h2 class="font-display auth-split__quote text-balance">{{ section.settings.media_heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.media_text != blank -%}
+        <p class="font-body text-body-sm" style="margin: 0; color: rgba(230, 226, 220, 0.85);">{{ section.settings.media_text | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="auth-split__panel" style="background-color: {{ section.settings.form_bg | default: '#FDF9F3' }};">
+    <div class="auth-split__form-wrap">
+      <div id="arce-login-box">
+        <h1 class="font-display auth-split__title">{{ section.settings.heading | default: 'Sign In' | escape }}</h1>
+        {%- if section.settings.subheading != blank -%}
+          <p class="font-body text-body-sm" style="margin: 8px 0 28px; color: var(--color-light-on-surface-variant);">
+            {{ section.settings.subheading | escape }}
+          </p>
+        {%- endif -%}
+
+        {%- form 'customer_login', class: 'auth-split__form' -%}
+          {%- if form.errors -%}
+            <div class="auth-split__error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <label class="auth-split__field">
+            <span class="font-mono text-mono-sm uppercase">{{ section.settings.email_label | default: 'Email Address' | escape }}</span>
+            <input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required class="editorial-input">
+          </label>
+
+          <label class="auth-split__field">
+            <span class="font-mono text-mono-sm uppercase">{{ section.settings.password_label | default: 'Password' | escape }}</span>
+            <input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required class="editorial-input">
+          </label>
+
+          <button type="submit" class="btn-editorial-dark" style="width: 100%; justify-content: center;">
+            <span>{{ section.settings.submit_label | default: 'Sign In' | escape }}</span>
+            {%- render 'icon', name: 'arrow-forward' -%}
+          </button>
+
+          <div class="auth-split__links">
+            <a href="{{ routes.account_register_url }}" class="font-mono text-mono-sm uppercase">{{ section.settings.register_link_label | default: 'Create Account' | escape }}</a>
+            <a href="#recover" class="font-mono text-mono-sm uppercase">{{ section.settings.recover_link_label | default: 'Forgot Password?' | escape }}</a>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <div id="recover" class="auth-split__recover">
+        <h2 class="font-display auth-split__title">{{ section.settings.recover_heading | default: 'Reset Password' | escape }}</h2>
+        <p class="font-body text-body-sm" style="margin: 8px 0 24px; color: var(--color-light-on-surface-variant);">
+          {{ section.settings.recover_text | default: 'Enter your email address and we will send a secure link to reset your password.' | escape }}
+        </p>
+        {%- form 'recover_customer_password', class: 'auth-split__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="auth-split__success">{{ section.settings.recover_success_text | default: 'If an account matches that email, a reset link has been sent.' | escape }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="auth-split__error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <label class="auth-split__field">
+            <span class="font-mono text-mono-sm uppercase">{{ section.settings.email_label | default: 'Email Address' | escape }}</span>
+            <input type="email" name="email" autocomplete="email" required class="editorial-input">
+          </label>
+          <button type="submit" class="btn-editorial-dark" style="width: 100%; justify-content: center;">
+            <span>{{ section.settings.recover_submit_label | default: 'Send Reset Link' | escape }}</span>
+          </button>
+          <a href="#arce-login-box" class="font-mono text-mono-sm uppercase">{{ section.settings.recover_back_label | default: 'Return to Sign In' | escape }}</a>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_login.name",
+  "tag": "section",
+  "class": "section-main-login",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Left editorial photograph" },
+    { "type": "text", "id": "image_alt", "label": "Photograph alt text" },
+    { "type": "color", "id": "media_bg", "label": "Left panel fallback color", "default": "#141310" },
+    { "type": "color", "id": "form_bg", "label": "Form panel background", "default": "#FDF9F3" },
+    { "type": "text", "id": "media_eyebrow", "label": "Left eyebrow", "default": "ARCE Member House" },
+    { "type": "textarea", "id": "media_heading", "label": "Left quote heading", "default": "Your scents, orders, and refills kept in one quiet place." },
+    { "type": "textarea", "id": "media_text", "label": "Left supporting text", "default": "Track shipments, save addresses, and revisit past fragrance purchases anytime." },
+    { "type": "text", "id": "heading", "label": "Form heading", "default": "Sign In" },
+    { "type": "text", "id": "subheading", "label": "Form subheading", "default": "Access your ARCE profile, order history, and saved scents." },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Sign In" },
+    { "type": "text", "id": "register_link_label", "label": "Create account link label", "default": "Create Account" },
+    { "type": "text", "id": "recover_link_label", "label": "Forgot password link label", "default": "Forgot Password?" },
+    { "type": "text", "id": "recover_heading", "label": "Recover heading", "default": "Reset Password" },
+    { "type": "textarea", "id": "recover_text", "label": "Recover instructions", "default": "Enter your email address and we will send a secure link to reset your password." },
+    { "type": "text", "id": "email_label", "label": "Email field label", "default": "Email Address" },
+    { "type": "text", "id": "password_label", "label": "Password field label", "default": "Password" },
+    { "type": "text", "id": "recover_submit_label", "label": "Reset submit button label", "default": "Send Reset Link" },
+    { "type": "text", "id": "recover_back_label", "label": "Return to sign in link label", "default": "Return to Sign In" },
+    { "type": "text", "id": "recover_success_text", "label": "Reset confirmation message", "default": "If an account matches that email, a reset link has been sent." }
+  ]
+}
+{% endschema %}

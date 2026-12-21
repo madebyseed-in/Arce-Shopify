@@ -1,0 +1,98 @@
+{% comment %}
+  Renders the newsletter signup modal backed by Shopify's native customer form and editable Theme Settings.
+{% endcomment %}
+{%- liquid
+  assign modal_heading = settings.newsletter_heading
+  if modal_heading == blank
+    assign modal_heading = 'general.newsletter.heading' | t
+  endif
+  assign modal_body = settings.newsletter_body
+  if modal_body == blank
+    assign modal_body = 'general.newsletter.body' | t
+  endif
+  assign modal_placeholder = settings.newsletter_placeholder
+  if modal_placeholder == blank
+    assign modal_placeholder = 'general.newsletter.email_placeholder' | t
+  endif
+  assign modal_submit = settings.newsletter_button_label
+  if modal_submit == blank
+    assign modal_submit = 'general.newsletter.submit' | t
+  endif
+  assign modal_success = settings.newsletter_success
+  if modal_success == blank
+    assign modal_success = 'general.newsletter.success' | t
+  endif
+-%}
+
+<div
+  id="NewsletterModal"
+  class="overlay-backdrop overlay-backdrop--center"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ modal_heading | escape }}"
+  aria-hidden="true"
+  data-overlay
+  hidden
+>
+  <div class="modal-panel">
+    <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-light-outline-variant); padding-bottom: 16px;">
+      <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+        {{ shop.name | escape }}
+      </span>
+      <button
+        type="button"
+        data-close-overlay
+        aria-label="{{ 'general.accessibility.close' | t }}"
+        style="width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;"
+      >
+        {%- render 'icon', name: 'close' -%}
+      </button>
+    </div>
+
+    <h2 class="font-headline text-headline-md uppercase" style="margin: 0; color: var(--color-light-on-surface);">
+      {{ modal_heading | escape }}
+    </h2>
+
+    <p class="font-body text-body-md leading-relaxed" style="margin: 0; color: var(--color-light-on-surface-variant);">
+      {{ modal_body | escape }}
+    </p>
+
+    {%- form 'customer', id: 'NewsletterModalForm' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,welcome-10">
+
+      {%- if form.posted_successfully? -%}
+        <div style="background-color: var(--color-of-our-own-tint); border: 1px solid rgba(47, 82, 51, 0.25); padding: 16px; color: var(--color-of-our-own);">
+          <p class="font-mono text-mono-sm uppercase" style="margin: 0;">
+            {{ modal_success | escape }}
+          </p>
+        </div>
+      {%- else -%}
+        {%- if form.errors -%}
+          <div style="padding: 12px; border: 1px solid var(--color-light-error); color: var(--color-light-error); margin-bottom: 12px;">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <label for="NewsletterModalEmail" class="skip-to-content-link">
+            {{ 'general.newsletter.email_label' | t }}
+          </label>
+          <input
+            id="NewsletterModalEmail"
+            type="email"
+            name="contact[email]"
+            required
+            autocomplete="email"
+            placeholder="{{ modal_placeholder | escape }}"
+            class="editorial-input"
+            style="flex: 1; min-width: 220px;"
+            data-autofocus
+          >
+          <button type="submit" class="btn-editorial-dark">
+            {{ modal_submit | escape }}
+          </button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>

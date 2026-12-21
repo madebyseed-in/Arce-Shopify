@@ -1,0 +1,30 @@
+{% comment %}
+  Single source of truth for Shopify product classification using
+  Product Type (product.type).
+
+  Outputs one mutually exclusive token (use with Liquid capture and strip):
+    - "perfume"      -> Product Type "Perfume"
+    - "tester_pack"  -> Product Type "Tester Pack"
+    - "gift_pack"    -> Product Type "Gift Pack"
+    - "accessories"  -> Product Type "Accessories"
+    - "unclassified" -> Missing or unrecognized classification (never placed silently)
+
+  @param {object} product - Shopify product object
+{% endcomment %}
+{%- liquid
+  assign classification = 'unclassified'
+  if product != blank
+    assign p_type = product.type | default: '' | strip | downcase
+
+    if p_type == 'perfume'
+      assign classification = 'perfume'
+    elsif p_type == 'tester pack'
+      assign classification = 'tester_pack'
+    elsif p_type == 'gift pack'
+      assign classification = 'gift_pack'
+    elsif p_type == 'accessories'
+      assign classification = 'accessories'
+    endif
+  endif
+  echo classification
+-%}

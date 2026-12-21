@@ -1,0 +1,41 @@
+{% comment %}
+  Renders the dark editorial preloader curtain with the liquid SVG gooey orb animation.
+  Waits for hero and page images before revealing the storefront.
+{% endcomment %}
+<div
+  id="arce-preloader"
+  class="arce-preloader"
+  role="status"
+  aria-live="polite"
+  aria-label="Loading"
+  data-preloader
+>
+  <svg class="arce-preloader__defs" aria-hidden="true">
+    <defs>
+      <filter id="arce-gooey-filter">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+        <feColorMatrix
+          in="blur"
+          mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+          result="goo"
+        />
+        <feBlend in="SourceGraphic" in2="goo" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="arce-preloader__content">
+    <div class="arce-preloader__goo-stage" aria-hidden="true">
+      <span class="arce-goo-orb arce-goo-orb--center"></span>
+      <span class="arce-goo-orb arce-goo-orb--left"></span>
+      <span class="arce-goo-orb arce-goo-orb--right"></span>
+    </div>
+
+    <span class="arce-preloader__count font-mono tabular-nums" data-preloader-count aria-hidden="true">00%</span>
+
+    <div class="arce-preloader__track" aria-hidden="true">
+      <span class="arce-preloader__bar" data-preloader-bar></span>
+    </div>
+  </div>
+</div>

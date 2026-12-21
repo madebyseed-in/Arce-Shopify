@@ -1,0 +1,37 @@
+{% comment %}
+  Renders a responsive Shopify image using image_url and image_tag, with graceful empty-state placeholder.
+
+  @param {object} image - Shopify image or media object
+  @param {string} [alt] - Accessible alt text override
+  @param {string} [class] - CSS classes applied to the img element
+  @param {string} [sizes] - Responsive sizes attribute
+  @param {string} [widths] - Comma-separated widths for srcset
+  @param {string} [loading] - 'lazy' or 'eager'
+  @param {string} [placeholder] - Shopify SVG placeholder name if image is blank
+{% endcomment %}
+{%- liquid
+  assign img_alt = alt | default: image.alt | default: ''
+  assign img_sizes = sizes | default: '(min-width: 1024px) 33vw, 100vw'
+  assign img_widths = widths | default: '360, 540, 720, 960, 1440'
+  assign img_loading = loading | default: 'lazy'
+  assign fallback_svg = placeholder | default: 'product-1'
+-%}
+
+{%- if image != blank -%}
+  {%- assign skeleton_classes = 'img-skeleton is-loading ' | append: class -%}
+  {{
+    image
+    | image_url: width: 1440
+    | image_tag:
+      alt: img_alt,
+      class: skeleton_classes,
+      sizes: img_sizes,
+      widths: img_widths,
+      loading: img_loading,
+      data-img-skeleton: ''
+  }}
+{%- else -%}
+  <div class="{{ class }}" style="display: flex; align-items: center; justify-content: center; background-color: var(--color-light-surface-container); border: 1px solid var(--color-light-outline-variant);" aria-hidden="true">
+    {{ fallback_svg | placeholder_svg_tag: 'w-full h-full opacity-40' }}
+  </div>
+{%- endif -%}

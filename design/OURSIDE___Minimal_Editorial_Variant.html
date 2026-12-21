@@ -1,0 +1,953 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OURSIDE — Minimal Editorial Flagship</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="47a14e4c715b7f03===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'moon-dust': '#2B5B84',
+        'on-moon-dust': '#FFFFFF',
+        'moon-dust-tint': '#E8F1FF',
+        'of-our-own': '#2F5233',
+        'on-of-our-own': '#FFFFFF',
+        'of-our-own-tint': '#EAF2EB',
+        'nostalgia': '#C35624',
+        'on-nostalgia': '#060606',
+        'nostalgia-tint': '#FFEDE7',
+        'light-primary': '#201B17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#352F2C',
+        'light-on-primary-container': '#F4F0EA',
+        'light-secondary': '#A23F0C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#591C00',
+        'light-tertiary': '#2B5B84',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFE5FF',
+        'light-on-tertiary-container': '#001D33',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FDF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FDF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE7',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E6E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#EDE0D9',
+        'light-on-surface-variant': '#4D4541',
+        'light-outline': '#7F7570',
+        'light-outline-variant': '#D0C4BE',
+        'light-inverse-surface': '#201B17',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#CFC4BF',
+        'dark-primary': '#ECE0DB',
+        'dark-on-primary': '#201B17',
+        'dark-primary-container': '#352F2C',
+        'dark-on-primary-container': '#FAEEE9',
+        'dark-secondary': '#FFB598',
+        'dark-on-secondary': '#591C00',
+        'dark-secondary-container': '#7E2C00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#9ECBFA',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#154A72',
+        'dark-on-tertiary-container': '#E8F1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E6E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0F0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2B2A26',
+        'dark-surface-container-highest': '#363531',
+        'dark-on-surface': '#E6E2DC',
+        'dark-surface-variant': '#4D4541',
+        'dark-on-surface-variant': '#D0C4BE',
+        'dark-outline': '#998F89',
+        'dark-outline-variant': '#4D4541',
+        'dark-inverse-surface': '#E6E2DC',
+        'dark-inverse-on-surface': '#201B17',
+        'dark-inverse-primary': '#645D59',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'editorial-reveal': '320ms',
+        'drawer-slide': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'editorial-reveal': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'editorial-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .editorial-ribbon {
+      width: 112%;
+      margin-left: -6%;
+      min-height: 72px;
+      transform: rotate(-3.5deg);
+      box-shadow: 0 18px 36px -12px rgba(32, 27, 23, 0.32);
+      border-top: 1px solid rgba(253, 249, 243, 0.25);
+      border-bottom: 1px solid rgba(253, 249, 243, 0.25);
+    }
+    @media (min-width: 768px) {
+      .editorial-ribbon {
+        min-height: 96px;
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 26s linear infinite;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- SECTION 01 & 02: OVERLAID MINIMAL HEADER + FULL-BLEED HERO CAMPAIGN -->
+    <section id="top" class="relative w-full min-h-[760px] flex flex-col justify-between bg-light-primary overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-ekWF6fUL4R8McEIJC0mJPQLPjjewcDbSft_z9zaCxrqQUbowB3DIlKdAKLZsIkBWbUqATdsEwEvfOd3ecCZR1AT4Vk88WE-z8GqnjkVamFn6Pq-DUBLGVD90lKio3r3y6pIfPDfAHqb__xF_LjPTYfm9-hNSNNyVnp3pFnVcJFA0W-NCt5_WAUw2mmqCJPBPZ1f0dngKc1_zsNTUkuq2famWiKXZpQuGU7AGvPSfsHONLdOeqzf8Pz0" alt="OURSIDE Woodland Wonder and Discovery Kit in cream gift box with burgundy ribbon" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="ad5fd2e9c3195e17===../../uploads/file_00000000270c82119cd7543d5b73673d-149e01.png">
+      <div class="absolute inset-0 bg-gradient-to-b from-light-primary/60 via-light-primary/25 to-light-primary/80"></div>
+
+      <!-- Overlaid Minimal Navigation -->
+      <header class="relative z-20 w-full">
+        <div class="bg-light-primary/90 text-light-on-primary px-page-margin py-gutter-xs text-center border-b border-light-on-primary/15">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest">
+            Complimentary US Shipping Over $75 · Made in the Bronx, NY
+          </p>
+        </div>
+        <div class="max-w-[1440px] mx-auto px-page-margin h-20 grid grid-cols-12 items-center text-light-on-primary">
+          <div class="col-span-3">
+            <a href="#top" data-design-text-token="title-lg" class="font-title text-title-lg uppercase tracking-widest">
+              OURSIDE
+            </a>
+          </div>
+          <nav aria-label="Primary" class="col-span-6 flex items-center justify-center gap-gutter-md">
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+            <a href="#worlds" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest hover:opacity-75 transition-opacity duration-state-change">Scents</a>
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+            <a href="#discovery-kit" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest hover:opacity-75 transition-opacity duration-state-change">Discover</a>
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+            <a href="#founder" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest hover:opacity-75 transition-opacity duration-state-change">Our Story</a>
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+            <a href="#community" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest hover:opacity-75 transition-opacity duration-state-change">Journal</a>
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+            <a href="#best-sellers" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest hover:opacity-75 transition-opacity duration-state-change">Shop</a>
+            <span class="text-light-on-primary/40 font-mono text-mono-sm">|</span>
+          </nav>
+          <div class="col-span-3 flex items-center justify-end gap-gutter-sm">
+            <button id="search-open-btn" type="button" aria-label="Search fragrances" class="inline-flex items-center justify-center w-9 h-9 text-light-on-primary hover:opacity-75 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-lg">search</span>
+            </button>
+            <button id="cart-open-btn" type="button" aria-label="Open shopping bag" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm h-9 text-light-on-primary hover:opacity-75 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-lg">shopping_bag</span>
+              <span id="cart-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Hero Bottom Editorial Lockup -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-page-margin pb-section-md pt-section-lg grid grid-cols-12 items-end gap-gutter-lg text-light-on-primary">
+        <div class="col-span-7 flex flex-col gap-gutter-md">
+          <h1 data-design-text-token="display-xl" class="font-display text-display-xl uppercase text-balance">
+            There&#39;s a world on the other side.
+          </h1>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#worlds" class="inline-flex items-center justify-center gap-gutter-sm bg-light-surface text-light-on-surface px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest transition-colors duration-state-change hover:bg-light-surface-container-high">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Our Scents</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#founder" class="inline-flex items-center justify-center border border-light-on-primary bg-transparent text-light-on-primary px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest transition-colors duration-state-change hover:bg-light-primary/60">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover Our Story</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-span-4 col-start-9 text-right">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-widest text-light-on-primary-container text-pretty">
+            Fragrances for the stories you carry, the dreams you chase and the world you create.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main class="flex-1">
+
+      <!-- SECTION 04: MEET THE AWARD-WINNING SCENTS -->
+      <section id="worlds" class="bg-light-surface-container-lowest py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="text-center">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-light-on-surface tracking-tight">
+              Meet the Award-Winning Scents
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+
+            <!-- 001: MOON DUST -->
+            <article class="flex flex-col items-center text-center group">
+              <div class="py-gutter-md flex items-center justify-center w-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMvVT7PgY6bkfnlUvVWmZn-_BeFiv6QlTsQOXXfib5HgLDpvii1Ip5hD8sbUlI3ZErkR31BcfzzK651aqUaifwhQS9HDepn8KtqTfNlpko4das71iJZd5atH1AFBd-JoO5cK_gv6UkbmvCWInLCogFkcnRixVndb3rF0uS_rw75blivAYePcfjyjlwj2fPVtZ2ZPpuA9DXTwbzXeJpomXkHg2vOL_ECsUH9R-dV0-5rnDp8z7oSEhAeJI" alt="OURSIDE Moon Dust 50mL Eau de Parfum bottle" class="w-80 h-80 object-contain transition-transform duration-editorial-reveal group-hover:scale-105" data-stitch-original-src="10346b7d82daafff===../../uploads/oursidemoondust50ml_540x-92865b.png">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs pt-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title font-semibold text-title-md uppercase tracking-wider text-light-on-surface">
+                  Moon Dust Eau De Parfum
+                </h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">
+                  Fresh, Citrusy &amp; Earthy
+                </p>
+                <div class="flex items-center gap-gutter-md pt-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$196.00</span>
+                  <button type="button" onclick="addToCart(&#39;moon-dust&#39;, &#39;Moon Dust&#39;, 196.00, &#39;50mL&#39;)" class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface underline underline-offset-4 hover:text-moon-dust">
+                    Quick Add 50mL →
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 002: OF OUR OWN -->
+            <article class="flex flex-col items-center text-center group">
+              <div class="py-gutter-md flex items-center justify-center w-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaJKS5WbCHktxXdkgwXqKcko5pNKH2CrN5ijMvStMMeFFzgGVKDgEd1rDwzKJGm-AiGxqtyWp_a3Z37DmjwFFeL7CotuMj25RAC4wVJIyH14JU6nMTRKo9QwcejmyR00fd5ZPe_9tivuq_zQ2gKiAmD7uoa0NhNs05cb9aviNQhSHqiyHsCEItGlXVgC8-GgUf0BuVF_Xnwp1xIGnb8vQH0CN_g_cS0plv4sdZMYcRUwCFjTJmMgYS3yQ" alt="OURSIDE Of Our Own 50mL Eau de Parfum bottle" class="w-80 h-80 object-contain transition-transform duration-editorial-reveal group-hover:scale-105" data-stitch-original-src="e75da020078d0c9d===../../uploads/of_our_own_50ml_bottle_540x-fe7d40.png">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs pt-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title font-semibold text-title-md uppercase tracking-wider text-light-on-surface">
+                  Of Our Own Eau De Parfum
+                </h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">
+                  Woody, Smoky &amp; Berry
+                </p>
+                <div class="flex items-center gap-gutter-md pt-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$196.00</span>
+                  <button type="button" onclick="addToCart(&#39;of-our-own&#39;, &#39;Of Our Own&#39;, 196.00, &#39;50mL&#39;)" class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface underline underline-offset-4 hover:text-of-our-own">
+                    Quick Add 50mL →
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 003: NOSTALGIA -->
+            <article class="flex flex-col items-center text-center group">
+              <div class="py-gutter-md flex items-center justify-center w-full">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAe2m4dQTKpgYITutlvtuGJyd8Jm0Bh4PoFLBcYWuHNjeu9zy-JEVbd9BfArwrSVm2Kdz647NH7ouJx40r6ARrWeOSNmMtIQG3HbuVLo2nBjF7IEm6P-8LdkcmA1LHVWc6cC4HbSmw8wDUIRocHTZ4aKtS3QLbEoRpi7Fb2ugfhHesnvRHxfRPYRbWlk4fn-wemc9TyNkjLJKBtY9MCCPyRcCs-8NhiNeEmrXUONtc5AQ8Ulr5zM0C94vU" alt="OURSIDE Nostalgia 50mL Eau de Parfum bottle" class="w-80 h-80 object-contain transition-transform duration-editorial-reveal group-hover:scale-105" data-stitch-original-src="37e9777e20bd477a===../../uploads/oursidenostalgia50ml2_540x-10fbb8.png">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs pt-gutter-md">
+                <h3 data-design-text-token="title-md" class="font-title font-semibold text-title-md uppercase tracking-wider text-light-on-surface">
+                  Nostalgia Eau De Parfum
+                </h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">
+                  Floral, Creamy &amp; Woody
+                </p>
+                <div class="flex items-center gap-gutter-md pt-gutter-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$196.00</span>
+                  <button type="button" onclick="addToCart(&#39;nostalgia&#39;, &#39;Nostalgia&#39;, 196.00, &#39;50mL&#39;)" class="font-mono text-mono-sm uppercase tracking-widest text-light-on-surface underline underline-offset-4 hover:text-nostalgia">
+                    Quick Add 50mL →
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITORIAL MARQUEE BANNER -->
+      <section aria-label="Brand ethos" class="relative z-20 py-gutter-xl bg-light-surface-container-low border-b border-light-outline-variant overflow-x-clip">
+        <div class="editorial-ribbon bg-dark-surface text-light-on-primary flex items-center overflow-hidden">
+          <div class="marquee-track items-center">
+            <div class="flex items-center gap-gutter-xl pr-gutter-xl shrink-0">
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-sm md:text-headline-md uppercase tracking-wider whitespace-nowrap">
+                MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳
+              </span>
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-sm md:text-headline-md uppercase tracking-wider whitespace-nowrap">
+                MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-xl pr-gutter-xl shrink-0" aria-hidden="true">
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-sm md:text-headline-md uppercase tracking-wider whitespace-nowrap">
+                MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳
+              </span>
+              <span data-design-text-token="headline-md" class="font-display italic text-headline-sm md:text-headline-md uppercase tracking-wider whitespace-nowrap">
+                MADE WITH INTENTION ✳ WORN BY ALL ✳ SCENT WITHOUT BOUNDARIES ✳ MADE IN NYC ✳
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: GIFT PACK FEATURE (ASYMMETRIC SPLIT) -->
+      <section id="gift-pack" class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-12 min-h-[600px]">
+          <div class="col-span-8 relative overflow-hidden bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh28FYawtMwenQf9ZdCB_vjeW7_dEIcOnwLnZ8MRV_wK6OZVzKrIevNHvApVaejUpju_pmu9BjYkcj6WhGcNxnY-k4_RH6Pc1B4VYVQNhaRmkYyG1HsKwYC-DiG3h7I_j9-u-2OY1xaBh1HqOu8kzB_XD6ZCANgec0Hqy45gcJPPY5amUGpSKRR4ZqHFkiKYSlkaKpYsUSAlR_xIkAEZ3ZpbxSGHYClBGGgNWT2ciczSxU39hpLrQU2PU" alt="OURSIDE Gift Pack featuring Woodland Wonder Bedtime Spray and the 3-piece Discovery Kit in a tissue-lined gift box with velvet ribbon" class="w-full h-full object-cover object-center" data-stitch-original-src="226e953cee279b39===../../uploads/set_in_a_gift_box_540x-06b6fd.jpg">
+          </div>
+          <div class="col-span-4 p-gutter-xl flex flex-col justify-between border-l border-light-outline-variant bg-light-surface-container-low">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">
+                Curated Gift Pack · Limited Set
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-light-on-surface text-balance">
+                The Complete Ritual, Boxed to Keep.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant leading-relaxed text-pretty">
+                Pair the Loftie × OURSIDE Woodland Wonder Bedtime Spray (100mL) with our signature Discovery Kit (3 × 2mL) in a keepsake box finished with a burgundy velvet ribbon.
+              </p>
+            </div>
+
+            <div class="flex items-end justify-between pt-gutter-xl">
+              <div class="flex items-end gap-gutter-sm">
+                <span class="writing-vertical font-display text-display-lg uppercase tracking-widest text-light-on-surface leading-none">
+                  GIFT PACK
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant pb-gutter-xs">
+                  2-Piece Set
+                </span>
+              </div>
+              <a href="#discovery-kit" class="inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-none uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Shop Gift Pack</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: DISCOVERY KIT (ARCHITECTURAL SPLIT) -->
+      <section id="discovery-kit" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-12 items-stretch">
+          <div class="col-span-5 p-page-margin flex flex-col justify-between gap-gutter-lg border-r border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">
+                004 · The Discovery Kit · 3 × 2mL
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-light-on-surface text-balance">
+                Your first step into our world.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Experience Moon Dust, Of Our Own, and Nostalgia on your skin before choosing your full-size bottle.
+              </p>
+            </div>
+            <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+              <div class="flex items-baseline justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant">Set of Three 2mL Atomizers</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">$35.00</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;discovery-kit&#39;, &#39;Discovery Kit (3 × 2mL)&#39;, 35.00, &#39;3 × 2mL Set&#39;)" class="w-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-xl rounded-none uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Find Your Signature Scent</span>
+              </button>
+            </div>
+          </div>
+          <div class="col-span-7 bg-light-surface-container-lowest p-gutter-xl flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCczfJRDJ6gUvrhWJlHX7QjP2ouSC5GiQ-OTxqWo3dfrSJlBzDZcsvwq7teVuGHUe1n745JrV2PhkBKWYeqlsZYFDGP6h02qOYEvTlXDNSWTuOZ-GquoVbYziz5oO0o305UhR2DwdNJocVFlDwd6bssMkQkZhtYitbMAZGBVZd-xHhgEPOHLSII21qyfxzeoAeKBUjELaCLcBFXJlRFNofLh1B1UBs3dQNTmwWyWOgl2O7RLnIhqJr9a74" alt="OURSIDE Discovery Kit 3 x 2mL Eau de Parfum samples" class="w-full max-h-[420px] object-contain" data-stitch-original-src="45c26454b354eda1===../../uploads/oursidesamplermain_540x-3bdb5b.png">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: FOUNDER STORY -->
+      <section id="founder" class="relative border-b border-light-outline-variant bg-dark-surface overflow-hidden">
+        <div class="relative w-full aspect-[22/10] min-h-[520px]">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5uumRktHzmo0mu5XRNWoeSLXMpC5goV5YFh04heszkxNT9LDnyZdunTb0ae0zQ22WbZqjT85eobPEk9KYLxzhLh_krECPecpu7uJbdZsa4hJ9bCN6p-A9W1ARKlPMVfEMQimFhjuCOVJj8gGKemlCbWD1DPrm8tS_F6T5tVw6u1zUDAMNNzxAc82Z_JE6X2gRYsRi4VCUoANhKEYjaz8kO8sBn_4OWzApmNPxyg5-v9qVSUv5Af_YNtU" alt="OURSIDE founder Keta Burke-Williams alongside a 50mL bottle of Of Our Own Eau de Parfum" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="90b2043c9aee37b6===../../uploads/img-20261218-wa0002-353265.jpg">
+          <div class="absolute inset-0 bg-dark-surface/50" aria-hidden="true"></div>
+          <div class="relative z-10 h-full max-w-[1440px] mx-auto px-page-margin flex flex-col items-center justify-center text-center gap-gutter-md">
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-light-surface text-balance">
+              Behind the bottle
+            </h2>
+            <p data-design-text-token="title-md" class="font-mono text-title-md uppercase tracking-widest text-light-surface text-balance">
+              A world we build for all of us
+            </p>
+            <div class="pt-gutter-sm">
+              <a href="#outside-perfumes-strip" class="inline-flex items-center gap-gutter-sm bg-light-surface text-light-on-surface px-gutter-xl py-gutter-md rounded-none uppercase tracking-widest hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Our Story</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: FOUR-PILLAR BRAND VALUES STRIP -->
+      <section id="outside-perfumes-strip" class="bg-light-surface-variant border-b border-light-outline-variant py-section-md">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-4 gap-gutter-xl text-center">
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <svg class="w-8 h-8 text-light-on-surface" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M7 28V5M7 6h16v10H7M11 6v5h5V6M7 11h16M16 13.5h7" stroke-linecap="square" stroke-linejoin="miter"></path>
+            </svg>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md uppercase tracking-wider text-light-on-surface">Made in the USA</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant text-balance">Crafted in New York City.</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <svg class="w-8 h-8 text-light-on-surface" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 15c-1.5-4-1-9 1-10s2.5 4 2.5 8M20 15c1.5-4 1-9-1-10s-2.5 4-2.5 8" stroke-linecap="round"></path>
+              <ellipse cx="16" cy="20" rx="5.5" ry="5"></ellipse>
+              <circle cx="14" cy="19" r="0.8" fill="currentColor" stroke="none"></circle>
+              <circle cx="18" cy="19" r="0.8" fill="currentColor" stroke="none"></circle>
+              <path d="M15 21.5h2" stroke-linecap="round"></path>
+            </svg>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md uppercase tracking-wider text-light-on-surface">Cruelty-Free</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant text-balance">Never tested on animals.</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <svg class="w-8 h-8 text-light-on-surface" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M16 26c-5.5-2.5-8-7.5-8-13 0-4.5 3.5-7.5 8-9 4.5 1.5 8 4.5 8 9 0 5.5-2.5 10.5-8 13Z"></path>
+              <path d="M16 4v24M16 12l4-3M16 17l-4-3M16 21l4-3" stroke-linecap="round"></path>
+            </svg>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md uppercase tracking-wider text-light-on-surface">Vegan-Friendly</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant text-balance">No animal ingredients.</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-gutter-sm">
+            <svg class="w-8 h-8 text-light-on-surface" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M16 14.5c-1.8-2.2-5-1.5-5 1.3 0 2.5 5 5.2 5 5.2s5-2.7 5-5.2c0-2.8-3.2-3.5-5-1.3Z"></path>
+              <path d="M6 19c0 4.5 4.5 7 10 7s10-2.5 10-7l-2.5-1.5c-1 2.5-4 4-7.5 4s-6.5-1.5-7.5-4L6 19Z" stroke-linejoin="round"></path>
+            </svg>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md uppercase tracking-wider text-light-on-surface">Small Batch</h3>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant text-balance">Hand-poured in limited runs.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 08: OUTSIDE PERFUMES (KEYCHAIN, GIFT CARD & ROOM SPRAY) -->
+      <section id="best-sellers" class="bg-light-surface-container-lowest py-section-lg border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between border-b border-light-outline-variant pb-gutter-md">
+            <div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant block mb-gutter-xs">
+                Beyond Perfume
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg uppercase text-light-on-surface">
+                Outside Perfumes
+              </h2>
+            </div>
+          </div>
+
+          <div id="outside-slider" class="grid grid-cols-3 gap-gutter-xl">
+            <!-- 01: Keychain -->
+            <article class="flex flex-col gap-gutter-md">
+              <div class="aspect-square flex items-center justify-center p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZfIgVvgs_Hq1Fyjr6lD4PCY0TLq_O9KqTjWxv3JuFweJpcEFXGYtdEYz9nJY5uXKMxBUJfJ7plTJQ0YldAjCDM0jC8c-089eL3YadWfDLPjMIR8sa08nA9g5dB2ucaBIsCIj16Gf6MKe69QdIl_qSO8X6Qu0smkbsiypMp5yVBPlBFxPHG039zeEQAsxO2Fqi0FoX9a9x-_Y5aTwXvkCRk38LmfP3kDfcv2BE12BwlsavHzIeVoEFP-Q" alt="OURSIDE Keychain" class="w-full h-80 object-contain" data-stitch-original-src="b2e3dfd84c2a4eab===../../uploads/untitled_design_2_15093436-09f1-48d9-985-d1b932.png">
+              </div>
+              <div class="flex flex-col gap-gutter-xs text-center">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">OURSIDE Keychain</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Embroidered woven tag &amp; metal ring</p>
+              </div>
+            </article>
+
+            <!-- 02: Gift Card -->
+            <article class="flex flex-col gap-gutter-md">
+              <div class="aspect-square flex items-center justify-center p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpSK-8OgD67uSKwXtNRAIRpVKzLQJxv1jzUODdSnZ-SqvwU8NxsKfIXb6gBZBFi0lodjsb1tfESqAYdTW5Q_HQMmh4CQMPcwNTJ8-dqaHlMbzZQ1xcEYzp8M8rvnugNYfm32WFmphKFOx-kQyXEMkf54TC8Vj6hc8_5RkQjNkyHIQ_MavtBF2ySjXyeOA1t0JNp2ro1yJVxZICK5TmwrXtj09BROlsEbryjqbZUGtnIO04X7Qznlj9u9A" alt="OURSIDE Gift Card" class="w-full h-80 object-contain" data-stitch-original-src="181b4c27c727f617===../../uploads/giftcard_1_540x-17e2c9.gif">
+              </div>
+              <div class="flex flex-col gap-gutter-xs text-center">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">OURSIDE Gift Card</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Digital gift card · No expiration</p>
+              </div>
+            </article>
+
+            <!-- 03: Room Spray -->
+            <article class="flex flex-col gap-gutter-md">
+              <div class="aspect-square flex items-center justify-center p-gutter-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5a7suNlZ4ct_GhHCvtlycoJTZ5Q4z6YesO2ec-OLD9dYxrATtUBMrXeznTSkyHBQK0suTXSgBH--Rc8B6QOliNgiTRoZL6o-mjhxdpdZp3avvKyfy7OSddewlTp2YyFlCfZ6bO6U_3T06llU88Jdad2BB654iRIE92RYr6eISgn0uzWCpu681cXB7adRMYQotzotcLcWCF6GhqOI_dFeEgNU-K54I305m_YIJlt4SPHLxT-4IQOTb_A" alt="Loftie × OURSIDE Woodland Wonder Bedtime Spray" class="w-full h-80 object-contain" data-stitch-original-src="77974566048c2b52===../../uploads/of_our_own_10ml_bottle_3_540x-12e5c3.png">
+              </div>
+              <div class="flex flex-col gap-gutter-xs text-center">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg uppercase text-light-on-surface">Woodland Wonder</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bedtime Spray · 100mL / 3.4 fl oz</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMER REVIEWS SECTION -->
+      <section id="reviews" class="border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-12 min-h-[480px]">
+          <!-- Left Dark Panel -->
+          <div class="col-span-4 bg-dark-surface text-dark-on-surface p-page-margin flex items-start justify-between gap-gutter-lg">
+            <span class="font-display text-display-xl leading-none text-dark-on-surface select-none" aria-hidden="true">“</span>
+            <div class="flex flex-col gap-gutter-sm w-48">
+              <div class="aspect-square overflow-hidden bg-dark-surface-container border border-dark-outline-variant">
+                <img id="review-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrCUEfogxzQa3MUxSrJI_14CKIbu5aI5u4qvom3WbbTJlhcm0tSpqgkBhRws9Hpbv3qXF5nuThv-B2AhMhnWlbuGDH9QRf9WdaehH5VZE7r6nzz5UGIG17YH9paU5Dxa9wznX05yQ3d9BTpf4RoScLYdRPRZ9kHoW1ur9ni--yvtTJadCOlRsezyD4LKDSUIE7kYFRGIxrw87pf0AZfP02ADXqdpQqy1Qd_Eq6--ydxQh5rKnJeNukTupvrh" alt="Portrait of OURSIDE customer Maya T." class="w-full h-full object-cover object-top" data-stitch-original-src="c681136b29fc43e4===../../images/customer_review_1.jpg">
+              </div>
+              <div class="flex flex-col">
+                <span id="review-author" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">
+                  Maya T.
+                </span>
+                <span id="review-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">
+                  Verified Buyer · Moon Dust · 5.0
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Warm Editorial Panel -->
+          <div class="col-span-8 bg-light-surface-variant text-light-on-surface p-page-margin flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- Overall Rating & Customer Review Count -->
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface" aria-label="4.58 out of 5 stars">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">star</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">star_half</span>
+                  </div>
+                  <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">4.58 / 5</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-light-on-surface-variant tabular-nums">
+                    92 Customer Reviews
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" aria-label="Previous customer review" onclick="prevReview()" class="w-10 h-10 border border-light-outline-variant bg-transparent inline-flex items-center justify-center text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+                  </button>
+                  <button type="button" aria-label="Next customer review" onclick="nextReview()" class="inline-flex items-center gap-gutter-xs h-10 px-gutter-md border border-light-primary bg-light-primary text-light-on-primary uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">Next</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              <blockquote id="review-quote" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface leading-snug text-pretty">
+                “Very glad I tried the discovery set. All three scents are unique and smell great—Moon Dust is the one for me.”
+              </blockquote>
+            </div>
+
+            <!-- Bottom 3-Tab Switcher -->
+            <div class="grid grid-cols-3 gap-gutter-lg pt-gutter-lg" role="tablist" aria-label="Featured customer reviews">
+              <button type="button" role="tab" aria-selected="true" data-review-tab="0" onclick="selectReview(0)" class="text-left pt-gutter-sm border-t-2 border-light-primary text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider block">Maya T. · Moon Dust</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-review-tab="1" onclick="selectReview(1)" class="text-left pt-gutter-sm border-t border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider block">Devon R. · Discovery Kit</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-review-tab="2" onclick="selectReview(2)" class="text-left pt-gutter-sm border-t border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider block">Claire L. · Woodland Wonder</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <script data-stitch-original-script="c681136b29fc43e4===../../images/customer_review_1.jpg|||3114369afd03160d===../../images/customer_review_2.jpg|||404fb178c2f1cccb===../../images/customer_review_3.jpg">
+          let activeReviewIndex = 0;
+          const customerReviews = [
+            {
+              quote: '“Very glad I tried the discovery set. All three scents are unique and smell great—Moon Dust is the one for me.”',
+              author: 'Maya T.',
+              meta: 'Verified Buyer · Moon Dust · 5.0',
+              img: 'https://lh3.googleusercontent.com/aida/ALJJyrCUEfogxzQa3MUxSrJI_14CKIbu5aI5u4qvom3WbbTJlhcm0tSpqgkBhRws9Hpbv3qXF5nuThv-B2AhMhnWlbuGDH9QRf9WdaehH5VZE7r6nzz5UGIG17YH9paU5Dxa9wznX05yQ3d9BTpf4RoScLYdRPRZ9kHoW1ur9ni--yvtTJadCOlRsezyD4LKDSUIE7kYFRGIxrw87pf0AZfP02ADXqdpQqy1Qd_Eq6--ydxQh5rKnJeNukTupvrh',
+              alt: 'Portrait of OURSIDE customer Maya T.'
+            },
+            {
+              quote: '“All of the scents were oddly nostalgic for me—memories almost at my grasp but not quite formed.”',
+              author: 'Devon R.',
+              meta: 'Verified Buyer · Discovery Kit · 5.0',
+              img: 'https://lh3.googleusercontent.com/aida/ALJJyrA_JwUQJd7z7Ol_XXXxaPgAeR4KV127m2zFtOwA9mmu12uFhiu54ddBSECxcvZjWowWoycS3ppe6Oh3ytz9OjeSWpIuKmKxCIVNSdx7FrUIorvpc5HBNF2V-MP3sR99_2S8liOnWOnmAIzYPbTA64NI7MyWSSvLX2ikX4IZTcB2IGv_Wea5hJCV45kDUYNhaqIcSZzwgW2uHKiImJ4ennQ0-1-EAAEdseUCBCJLr44Z4spF5w5uLbvJWUuQ',
+              alt: 'Portrait of OURSIDE customer Devon R.'
+            },
+            {
+              quote: '“The Woodland Wonder Room Spray has become part of my nightly ritual and I look forward to it so much!”',
+              author: 'Claire L.',
+              meta: 'Verified Buyer · Woodland Wonder · 5.0',
+              img: 'https://lh3.googleusercontent.com/aida/ALJJyrBbq2xS4wUCHjUctR1ZiEbA_3aLtY7NYCfHQ1LxtT0gErBfAfm_U3REjC4ZJOwUus3vLqfuAHSIPY1JQdxC0R7i8iptJJpX8ok8a6hL7n7vz0hHbBL_agOhTw2W2zrUKIHJDNmCdrKlltg9R0JHWVEWwrg3JSqeCeMJ-zN124UG45ZxdC5yCTTGi6sSt2_T6HjTEd7pklGG5SR_VE5NL85ioNhgPO-QdqGxhw7FICJInTNO4rwTgH-kNF3p',
+              alt: 'Portrait of OURSIDE customer Claire L.'
+            }
+          ];
+
+          function selectReview(idx) {
+            activeReviewIndex = (idx + customerReviews.length) % customerReviews.length;
+            const r = customerReviews[activeReviewIndex];
+            document.getElementById('review-quote').textContent = r.quote;
+            document.getElementById('review-author').textContent = r.author;
+            document.getElementById('review-meta').textContent = r.meta;
+            const img = document.getElementById('review-avatar');
+            img.src = r.img;
+            img.alt = r.alt;
+            document.querySelectorAll('[data-review-tab]').forEach((btn, i) => {
+              const active = i === activeReviewIndex;
+              btn.setAttribute('aria-selected', active ? 'true' : 'false');
+              btn.className = active
+                ? 'text-left pt-gutter-sm border-t-2 border-light-primary text-light-on-surface transition-colors duration-state-change'
+                : 'text-left pt-gutter-sm border-t border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+            });
+          }
+
+          function nextReview() {
+            selectReview(activeReviewIndex + 1);
+          }
+
+          function prevReview() {
+            selectReview(activeReviewIndex - 1);
+          }
+        </script>
+      </section>
+
+      <!-- SECTION 09: FOLLOW ALONG — @OURSIDE.NYC -->
+      <section id="community" class="relative bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+        <div id="social-strip" class="grid grid-flow-col auto-cols-[50%] md:auto-cols-[16.666667%] overflow-x-auto scroll-smooth">
+          <!-- Tile 1: Follow Along CTA -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="aspect-square bg-of-our-own text-on-of-our-own p-gutter-lg flex items-center justify-center text-center hover:opacity-95 transition-opacity duration-state-change">
+            <span data-design-text-token="title-md" class="font-title font-semibold text-title-md uppercase tracking-wider leading-snug">
+              Follow Along —<br>@ourside.nyc
+            </span>
+          </a>
+
+          <!-- Tile 2: Press Quote Card over Editorial Photo -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="relative aspect-square overflow-hidden bg-dark-surface group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIE0z-PelrXe19Jyt9VYtkO2wS-OB7arAVLA2WPUulMpZcGg9IkTRO3xEX6l_UZYoJK5ly9Gq-w2nkMtGZBKukfOD6yDrqBMDtNL07uRiFfz5n-dn0irQWlmLF-kvOe0L2kS-eCQH5QJ7Au7ZflGLbFIJ-5xjN5pFF7DQou4BSzB2njw2zyLBijBsG6UJhRjxfgGRk7rPZ76pNR5Fr1l38GK1wewg1KyUZQ1ZATZMq2VIWNZlF7SnJmqfZn_8" alt="Allure feature on OURSIDE" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-editorial-reveal" data-stitch-original-src="e06a1817579118df===../../images/community_gallery_2.jpg">
+            <div class="absolute inset-0 bg-dark-surface/40"></div>
+            <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-light-on-primary text-title-md" aria-hidden="true">collections</span>
+            <div class="absolute inset-4 flex flex-col items-center justify-center text-center">
+              <div class="bg-light-surface-container-lowest text-light-on-surface p-gutter-sm shadow-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase font-semibold block mb-gutter-xs">Allure</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm leading-tight">
+                  “Bronx-based, Black-owned fragrance brand whose scents caught our attention.”
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Tile 3: Video / Story Tile -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="relative aspect-square overflow-hidden bg-dark-surface group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbq2xS4wUCHjUctR1ZiEbA_3aLtY7NYCfHQ1LxtT0gErBfAfm_U3REjC4ZJOwUus3vLqfuAHSIPY1JQdxC0R7i8iptJJpX8ok8a6hL7n7vz0hHbBL_agOhTw2W2zrUKIHJDNmCdrKlltg9R0JHWVEWwrg3JSqeCeMJ-zN124UG45ZxdC5yCTTGi6sSt2_T6HjTEd7pklGG5SR_VE5NL85ioNhgPO-QdqGxhw7FICJInTNO4rwTgH-kNF3p" alt="A cozy gift idea scent edition" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-editorial-reveal" data-stitch-original-src="404fb178c2f1cccb===../../images/customer_review_3.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-surface/75 via-transparent to-transparent"></div>
+            <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-light-on-primary text-title-md" aria-hidden="true">videocam</span>
+            <span data-design-text-token="body-sm" class="absolute bottom-gutter-md inset-x-gutter-sm text-center font-body text-body-sm font-medium text-light-on-primary">
+              a cozy gift idea (scent edition)
+            </span>
+          </a>
+
+          <!-- Tile 4: Gift Box Carousel Tile -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="relative aspect-square overflow-hidden bg-dark-surface group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh28FYawtMwenQf9ZdCB_vjeW7_dEIcOnwLnZ8MRV_wK6OZVzKrIevNHvApVaejUpju_pmu9BjYkcj6WhGcNxnY-k4_RH6Pc1B4VYVQNhaRmkYyG1HsKwYC-DiG3h7I_j9-u-2OY1xaBh1HqOu8kzB_XD6ZCANgec0Hqy45gcJPPY5amUGpSKRR4ZqHFkiKYSlkaKpYsUSAlR_xIkAEZ3ZpbxSGHYClBGGgNWT2ciczSxU39hpLrQU2PU" alt="OURSIDE gift set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-editorial-reveal" data-stitch-original-src="226e953cee279b39===../../uploads/set_in_a_gift_box_540x-06b6fd.jpg">
+            <div class="absolute inset-0 bg-dark-surface/25"></div>
+            <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-light-on-primary text-title-md" aria-hidden="true">collections</span>
+          </a>
+
+          <!-- Tile 5: Homebody & Scent Lover Tile -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="relative aspect-square overflow-hidden bg-dark-surface group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6sa4KZ2G_OjQISduLoBD7AyXE3KpltAZhe_FnDz1yrsBSnbO8R7sdafSvVktol10qLf4i2gS1YCL1IVAeKFfBZij3eRfgk2htTpWKtU1zwXDGRUUP3JL7Rx-PIJf9T2VOVKObDbeqjOuoNqhom7PHAKQYmo5gjXArTRw_IJ_63ljQM9IIQ_fpwDILTv4gW0oP7pU0HYmq-GU0uTxM8-RuC6qVtTjm1E2KNOz-SZ5Y8ecG7lrmCUF6akxlt6A" alt="Homebody and scent lover" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-editorial-reveal" data-stitch-original-src="1c14613932d549e9===../../images/community_gallery_1.jpg">
+            <div class="absolute inset-0 bg-dark-surface/65"></div>
+            <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-light-on-primary text-title-md" aria-hidden="true">videocam</span>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-gutter-sm text-light-on-primary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider">Cozy Gift Idea</span>
+              <span data-design-text-token="title-md" class="font-title font-semibold text-title-md uppercase leading-tight">Homebody &amp; Scent Lover</span>
+            </div>
+          </a>
+
+          <!-- Tile 6: Discovery Kit Tile -->
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" class="relative aspect-square overflow-hidden bg-dark-surface group">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDk3giyhY0KkVDKVzWmqC7AGMNmR-53r-RNo3I4GzOrnKCVEo-R08ttev-mBMP1t6og7Rf2FH7eWlB7ZGvFJSsHmAn_lOz1JrnyXGw6oChJnQ8_dme--vi8v3z7qtPqtaGmUVSbjBkyJVdV0z_zHP0-4nXwF8mUzSkeRutl6xOUYzOIlNTTn1YZMXnV_09kCQuB_a7eMz9aU6sJjyPVzAkeX2q96aw79dnUxBjpcfrMGNnPZ7q8jA" alt="OURSIDE Discovery Kit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-editorial-reveal" data-stitch-original-src="af4ca7d49cf255c3===../../images/discovery_kit.jpg">
+            <div class="absolute inset-0 bg-dark-surface/20"></div>
+            <span class="material-symbols-outlined absolute top-gutter-sm right-gutter-sm text-light-on-primary text-title-md" aria-hidden="true">collections</span>
+          </a>
+        </div>
+
+        <button type="button" aria-label="Scroll social gallery right" onclick="document.getElementById(&#39;social-strip&#39;).scrollBy({ left: 320, behavior: &#39;smooth&#39; })" class="absolute right-gutter-sm top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-dark-surface/80 text-light-on-primary inline-flex items-center justify-center hover:bg-dark-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- SECTION 10: ORIGINAL OURSIDE FOOTER -->
+    <footer class="bg-dark-surface text-light-on-primary pt-section-md pb-0">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-section-md">
+        <!-- Top Row: FB / 10% OFF / IG -->
+        <div class="flex items-center justify-between">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" data-design-text-token="headline-md" class="font-title font-semibold text-headline-md uppercase tracking-tight hover:opacity-75 transition-opacity duration-state-change">
+            FB
+          </a>
+          <a href="#discovery-kit" data-design-text-token="headline-md" class="font-title font-semibold text-headline-md uppercase tracking-tight hover:opacity-75 transition-opacity duration-state-change">
+            10% OFF
+          </a>
+          <a href="https://instagram.com/ourside.nyc" target="_blank" rel="noopener noreferrer" data-design-text-token="headline-md" class="font-title font-semibold text-headline-md uppercase tracking-tight hover:opacity-75 transition-opacity duration-state-change">
+            IG
+          </a>
+        </div>
+
+        <!-- 4-Column Monospace Links -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#worlds" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Eau De Parfum</a>
+            <a href="#best-sellers" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Gift Card</a>
+            <a href="#discovery-kit" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Scent Finder Quiz</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#founder" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">About Us</a>
+            <a href="#outside-perfumes-strip" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Responsibility/Sustainability</a>
+            <a href="#community" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Press</a>
+            <a href="#community" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Our Words [Blog]</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#community" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">OURSIDE Family</a>
+            <a href="#gift-pack" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Corporate Gifting</a>
+            <a href="#community" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Stockists</a>
+            <a href="#gift-pack" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Hotel Amenity Program</a>
+            <a href="#best-sellers" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Request OURSIDE via Faire</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#faqs" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">FAQs</a>
+            <a href="#shipping" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Shipping &amp; Returns</a>
+            <a href="mailto:service@ourside.nyc" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Contact Us</a>
+            <a href="#account" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">My Account</a>
+            <a href="#accessibility" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Accessibility</a>
+            <a href="#terms" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Terms of Service</a>
+            <a href="#privacy" data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider hover:underline underline-offset-4">Privacy Policy</a>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-gutter-md text-left">
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider text-dark-on-surface-variant">
+            © OURSIDE | <a href="#top" class="underline underline-offset-4 hover:text-light-on-primary">SITE BY BASIS</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Monumental Full-Width Footer Wordmark -->
+      <div class="w-full px-page-margin pt-gutter-lg overflow-hidden">
+        <svg viewBox="0 0 1000 180" class="w-full h-auto block text-light-surface/90 select-none" aria-hidden="true">
+          <text x="500" y="165" text-anchor="middle" fill="currentColor" font-family="Poppins, sans-serif" font-weight="600" font-size="205" letter-spacing="-6">OURSIDE</text>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <!-- INTERACTIVE SEARCH OVERLAY -->
+  <div id="search-overlay" hidden class="fixed inset-0 z-50 bg-light-primary/60 flex items-start justify-center pt-24 px-page-margin">
+    <div class="bg-light-surface border border-light-outline-variant w-full max-w-2xl p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+        <span class="font-label text-label-lg uppercase text-light-on-surface">Search OURSIDE</span>
+        <button id="search-close-btn" type="button" aria-label="Close search" class="w-8 h-8 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </button>
+      </div>
+      <input id="search-input" type="search" placeholder="Search by scent, note, or Discovery Kit..." oninput="filterSearch(this.value)" class="w-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-md rounded-none font-body text-body-md focus:border-light-primary focus:ring-0">
+      <div id="search-results" class="flex flex-col divide-y divide-light-outline-variant"></div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SHOPPING BAG DRAWER -->
+  <div id="cart-drawer" hidden class="fixed inset-0 z-50 bg-light-primary/50 flex justify-end">
+    <div class="bg-light-surface border-l border-light-outline-variant w-full max-w-md h-full flex flex-col justify-between p-gutter-xl">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <h2 class="font-headline text-headline-sm uppercase text-light-on-surface">Your Bag</h2>
+          <button id="cart-close-btn" type="button" aria-label="Close shopping bag" class="w-8 h-8 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg">close</span>
+          </button>
+        </div>
+        <p id="shipping-status" class="font-body text-body-sm text-light-on-surface-variant">Add $75.00 more for complimentary US shipping.</p>
+        <div id="cart-items" class="flex flex-col divide-y divide-light-outline-variant max-h-[55vh] overflow-y-auto"></div>
+      </div>
+      <div class="border-t border-light-outline-variant pt-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <span class="font-label text-label-lg uppercase text-light-on-surface">Subtotal</span>
+          <span id="cart-subtotal" class="font-title text-title-lg text-light-on-surface tabular-nums">$0.00</span>
+        </div>
+        <button type="button" class="w-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-lg rounded-none uppercase tracking-widest hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg">Proceed to Checkout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const selectedVariants = {
+      'moon-dust': { size: '50mL', price: 196.00 },
+      'of-our-own': { size: '50mL', price: 196.00 },
+      'nostalgia': { size: '50mL', price: 196.00 },
+      'cap': { size: 'Black', price: 29.00 },
+      'gift-card': { size: '$50', price: 50.00 }
+    };
+    const catalog = [
+      { id: 'moon-dust', name: 'Moon Dust Eau de Parfum', notes: 'Grapefruit, Jasmine, Peppermint, Palo Santo, Vetiver', price: 196.00 },
+      { id: 'of-our-own', name: 'Of Our Own Eau de Parfum', notes: 'Berries, Fig, Cedarwood, Amber, Frankincense', price: 196.00 },
+      { id: 'nostalgia', name: 'Nostalgia Eau de Parfum', notes: 'Jasmine, Mint, Grapefruit, Ylang-Ylang, Patchouli', price: 196.00 },
+      { id: 'discovery-kit', name: 'Discovery Kit (3 × 2mL)', notes: 'Moon Dust, Of Our Own & Nostalgia samples', price: 35.00 }
+    ];
+    let cart = [];
+    function selectVariant(productId, size, price, btn) {
+      selectedVariants[productId] = { size, price };
+      document.getElementById('price-' + productId).textContent = '$' + price.toFixed(2);
+      btn.parentElement.querySelectorAll('.variant-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+        b.classList.add('bg-transparent', 'text-light-on-surface', 'border-light-outline-variant');
+      });
+      btn.classList.remove('bg-transparent', 'text-light-on-surface', 'border-light-outline-variant');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+    }
+    function addSelectedToCart(productId, name) {
+      const v = selectedVariants[productId];
+      addToCart(productId, name, v.price, v.size);
+    }
+    function addToCart(id, name, price, variant) {
+      const key = id + '-' + variant;
+      const existing = cart.find(item => item.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id, name, price, variant, qty: 1 });
+      renderCart();
+      document.getElementById('cart-drawer').hidden = false;
+    }
+    function updateQty(key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      renderCart();
+    }
+    function renderCart() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById('cart-count-badge').textContent = count;
+      document.getElementById('cart-subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('shipping-status').textContent = subtotal >= 75
+        ? 'You have unlocked complimentary US shipping.'
+        : 'Add $' + (75 - subtotal).toFixed(2) + ' more for complimentary US shipping.';
+      const list = document.getElementById('cart-items');
+      list.innerHTML = cart.length === 0
+        ? '<p class="font-body text-body-md text-light-on-surface-variant py-gutter-xl">Your bag is currently empty.</p>'
+        : cart.map(item => `
+          <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">${item.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${item.variant} · $${item.price.toFixed(2)}</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm border border-light-outline-variant px-gutter-sm py-gutter-xs">
+              <button type="button" onclick="updateQty('${item.key}', -1)" aria-label="Decrease quantity" class="font-mono text-mono-sm px-gutter-xs">−</button>
+              <span class="font-mono text-mono-sm tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty('${item.key}', 1)" aria-label="Increase quantity" class="font-mono text-mono-sm px-gutter-xs">+</button>
+            </div>
+          </div>`).join('');
+    }
+    function filterSearch(query) {
+      const q = query.trim().toLowerCase();
+      const matches = q ? catalog.filter(p => p.name.toLowerCase().includes(q) || p.notes.toLowerCase().includes(q)) : catalog;
+      document.getElementById('search-results').innerHTML = matches.map(p => `
+        <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">${p.name}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${p.notes}</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">$${p.price.toFixed(2)}</span>
+        </div>`).join('');
+    }
+    function handleNewsletter(e) {
+      e.preventDefault();
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+      document.getElementById('newsletter-email').value = '';
+    }
+    document.getElementById('cart-open-btn').addEventListener('click', () => { renderCart(); document.getElementById('cart-drawer').hidden = false; });
+    document.getElementById('cart-close-btn').addEventListener('click', () => { document.getElementById('cart-drawer').hidden = true; });
+    document.getElementById('search-open-btn').addEventListener('click', () => { filterSearch(''); document.getElementById('search-overlay').hidden = false; });
+    document.getElementById('search-close-btn').addEventListener('click', () => { document.getElementById('search-overlay').hidden = true; });
+  </script>
+
+
+</body></html>

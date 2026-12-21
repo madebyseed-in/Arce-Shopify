@@ -1,0 +1,49 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "column-1": {
+          "type": "link_column",
+          "settings": {
+            "menu": "footer-shop"
+          }
+        },
+        "column-2": {
+          "type": "link_column",
+          "settings": {
+            "menu": "footer-about"
+          }
+        },
+        "column-3": {
+          "type": "link_column",
+          "settings": {
+            "menu": "footer-community"
+          }
+        },
+        "column-4": {
+          "type": "link_column",
+          "settings": {
+            "menu": "footer-support"
+          }
+        }
+      },
+      "block_order": [
+        "column-1",
+        "column-2",
+        "column-3",
+        "column-4"
+      ],
+      "settings": {
+        "show_promo_bar": true,
+        "promo_label": "10% OFF",
+        "show_wordmark": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

@@ -1,0 +1,148 @@
+{% comment %}
+  Renders an editorial product card matching the ARCE collection grid and carousel.
+
+  @param {object} [product] - Shopify product object
+  @param {object} [image_override] - Optional custom image picker override
+  @param {string} [title_override] - Optional custom title override
+  @param {string} [subtitle_override] - Optional olfactory family subtitle override
+  @param {string} [price_override] - Optional custom price string when product is unset or overridden
+  @param {string} [link_override] - Optional custom link URL override
+  @param {string} [accent_color] - Optional hover accent ('moon-dust', 'of-our-own', 'nostalgia')
+  @param {boolean} [show_quick_add] - Whether to render quick add / variant action
+  @param {string} [quick_add_label] - Optional custom Quick Add button label
+  @param {string} [select_options_label] - Optional custom Select Options button label
+  @param {string} [sold_out_label] - Optional custom Sold Out label
+{% endcomment %}
+{%- liquid
+  assign card_title = title_override | default: product.title
+  assign card_subtitle = subtitle_override | default: product.metafields.custom.olfactory_family.value | default: product.type
+  assign card_url = link_override | default: product.url
+  assign card_media = image_override | default: product.featured_media
+  assign card_secondary_media = secondary_image_override
+  if card_secondary_media == blank and product != blank
+    for m in product.media
+      if m.media_type == 'image' and m.id != card_media.id
+        assign card_secondary_media = m
+        break
+      endif
+    endfor
+  endif
+  assign first_variant = product.selected_or_first_available_variant
+  assign enable_quick_add = show_quick_add | default: true, allow_false: true
+  assign qa_label = quick_add_label
+  if qa_label == blank
+    assign qa_label = 'sections.product.quick_add' | t
+  endif
+  assign so_label = select_options_label
+  if so_label == blank
+    assign so_label = 'sections.product.select_options' | t
+  endif
+  assign out_label = sold_out_label
+  if out_label == blank
+    assign out_label = 'sections.product.sold_out' | t
+  endif
+-%}
+
+<article class="product-card">
+  {%- if card_url != blank -%}
+    <a href="{{ card_url }}" class="product-card__media" aria-label="{{ card_title | default: 'View product' | escape }}">
+  {%- else -%}
+    <div class="product-card__media">
+  {%- endif -%}
+    <span class="product-card__media-frame{% if card_secondary_media != blank %} has-secondary{% endif %}">
+      {%- assign primary_media_alt = card_media.alt | default: card_title -%}
+      {%- render 'responsive-image',
+        image: card_media,
+        alt: primary_media_alt,
+        class: 'product-card__img product-card__img--primary',
+        sizes: '(min-width: 1024px) 320px, 288px',
+        widths: '320, 540, 720',
+        placeholder: 'product-1'
+      -%}
+      {%- if card_secondary_media != blank -%}
+        {%- assign secondary_media_alt = card_secondary_media.alt | default: card_title -%}
+        {%- render 'responsive-image',
+          image: card_secondary_media,
+          alt: secondary_media_alt,
+          class: 'product-card__img product-card__img--secondary',
+          sizes: '(min-width: 1024px) 320px, 288px',
+          widths: '320, 540, 720',
+          loading: 'lazy'
+        -%}
+      {%- endif -%}
+    </span>
+  {%- if card_url != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+
+  <div class="product-card__body">
+    <h3 style="margin: 0;">
+      {%- if card_url != blank -%}
+        <a href="{{ card_url }}" class="product-card__title">
+          {{ card_title | escape }}
+        </a>
+      {%- else -%}
+        <span class="product-card__title">
+          {{ card_title | escape }}
+        </span>
+      {%- endif -%}
+    </h3>
+
+    {%- if card_subtitle != blank -%}
+      <p class="product-card__subtitle" style="margin: 0;">
+        {{ card_subtitle | escape }}
+      </p>
+    {%- endif -%}
+
+    <div class="product-card__actions">
+      {%- if price_override != blank -%}
+        <span class="font-mono text-mono-sm tabular-nums" style="color: var(--color-light-on-surface);">
+          {{ price_override | escape }}
+        </span>
+      {%- elsif product != blank -%}
+        {%- render 'price', product: product, use_variant: true -%}
+      {%- endif -%}
+
+      {%- if enable_quick_add -%}
+        {%- if product == blank -%}
+          {%- if card_url != blank -%}
+            <a
+              href="{{ card_url }}"
+              class="product-card__quick-add"
+              {% if accent_color != blank %}data-accent="{{ accent_color | escape }}"{% endif %}
+            >
+              {{ so_label | escape }} →
+            </a>
+          {%- endif -%}
+        {%- elsif product.available == false -%}
+          <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+            {{ out_label | escape }}
+          </span>
+        {%- elsif product.variants.size == 1 -%}
+          {%- form 'product', product, data-ajax-cart: '' -%}
+            <input type="hidden" name="id" value="{{ first_variant.id }}">
+            <button
+              type="submit"
+              class="product-card__quick-add"
+              {% if accent_color != blank %}data-accent="{{ accent_color | escape }}"{% endif %}
+            >
+              {{ qa_label | escape }}
+              {%- if first_variant.title != 'Default Title' %} {{ first_variant.title | escape }}{% endif -%}
+              →
+            </button>
+          {%- endform -%}
+        {%- else -%}
+          <a
+            href="{{ card_url }}"
+            class="product-card__quick-add"
+            {% if accent_color != blank %}data-accent="{{ accent_color | escape }}"{% endif %}
+          >
+            {{ so_label | escape }} →
+          </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</article>

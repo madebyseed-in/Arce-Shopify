@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-page",
+      "settings": {
+        "heading": "CONTACT US",
+        "subheading": "Questions about our fragrances, orders, or stockists.",
+        "contact_email": "service@arce.nyc",
+        "studio_address": "Bronx, NY 10451"
+      }
+    }
+  },
+  "order": ["main"]
+}

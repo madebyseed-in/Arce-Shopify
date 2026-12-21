@@ -1,0 +1,102 @@
+<section class="auth-split" data-section-id="{{ section.id }}">
+  <div class="auth-split__media" style="background-color: {{ section.settings.media_bg | default: '#141310' }};">
+    {%- assign register_img_alt = section.settings.image_alt | default: section.settings.image.alt | default: 'ARCE sunlit studio curtains' -%}
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 960
+        | image_tag:
+          alt: register_img_alt,
+          class: 'auth-split__img',
+          loading: 'eager'
+      }}
+    {%- else -%}
+      <img
+        src="{{ 'arce_team_sloane_portrait.webp' | asset_url }}"
+        alt="{{ register_img_alt | escape }}"
+        width="840"
+        height="1125"
+        class="auth-split__img"
+        loading="eager"
+        decoding="async"
+      >
+    {%- endif -%}
+    <div class="auth-split__scrim" aria-hidden="true"></div>
+    <div class="auth-split__caption">
+      {%- if section.settings.media_eyebrow != blank -%}
+        <span class="font-mono text-mono-sm uppercase tracking-widest">{{ section.settings.media_eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.media_heading != blank -%}
+        <h2 class="font-display auth-split__quote text-balance">{{ section.settings.media_heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="auth-split__panel" style="background-color: {{ section.settings.form_bg | default: '#FDF9F3' }};">
+    <div class="auth-split__form-wrap">
+      <h1 class="font-display auth-split__title">{{ section.settings.heading | default: 'Create Account' | escape }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="font-body text-body-sm" style="margin: 8px 0 28px; color: var(--color-light-on-surface-variant);">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- form 'create_customer', class: 'auth-split__form' -%}
+        {%- if form.errors -%}
+          <div class="auth-split__error" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">First Name</span>
+          <input type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name" class="editorial-input">
+        </label>
+
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Last Name</span>
+          <input type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name" class="editorial-input">
+        </label>
+
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Email Address</span>
+          <input type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" required class="editorial-input">
+        </label>
+
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Password</span>
+          <input type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required class="editorial-input">
+        </label>
+
+        <button type="submit" class="btn-editorial-dark" style="width: 100%; justify-content: center;">
+          <span>{{ section.settings.submit_label | default: 'Create Account' | escape }}</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+
+        <div class="auth-split__links">
+          <a href="{{ routes.account_login_url }}" class="font-mono text-mono-sm uppercase">Already have an account? Sign In</a>
+          <a href="{{ routes.root_url }}" class="font-mono text-mono-sm uppercase">Back to Store</a>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Register",
+  "tag": "section",
+  "class": "section-main-register",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Left editorial photograph" },
+    { "type": "text", "id": "image_alt", "label": "Photograph alt text" },
+    { "type": "color", "id": "media_bg", "label": "Left panel fallback color", "default": "#141310" },
+    { "type": "color", "id": "form_bg", "label": "Form panel background", "default": "#FDF9F3" },
+    { "type": "text", "id": "media_eyebrow", "label": "Media eyebrow", "default": "ARCE Member Access" },
+    { "type": "text", "id": "media_heading", "label": "Media heading", "default": "A world we build for all of us." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Create Account" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Save addresses and track every order in one place." },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Create Account" }
+  ]
+}
+{% endschema %}

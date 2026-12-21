@@ -1,0 +1,291 @@
+<section class="about-editorial" data-section-id="{{ section.id }}">
+  {%- comment -%} BAND 1: DARK HERO WITH OVERLAPPING CENTERED PORTRAIT {%- endcomment -%}
+  <div class="about-editorial__hero" style="background-color: {{ section.settings.dark_bg | default: '#141310' }}; color: {{ section.settings.dark_text | default: '#FDF9F3' }};">
+    <div class="arce-container about-editorial__hero-inner">
+      {%- if section.settings.hero_title != blank -%}
+        <h1 class="font-display about-editorial__title uppercase text-balance">
+          {{ section.settings.hero_title | escape }}
+        </h1>
+      {%- elsif page.title != blank -%}
+        <h1 class="font-display about-editorial__title uppercase text-balance">
+          {{ page.title | escape }}
+        </h1>
+      {%- endif -%}
+
+      {%- if section.settings.hero_subtitle != blank -%}
+        <p class="font-body about-editorial__subtitle">
+          {{ section.settings.hero_subtitle | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="about-editorial__portrait-wrap">
+      <div
+        class="about-editorial__seam"
+        aria-hidden="true"
+        style="background-color: {{ section.settings.light_bg | default: '#FDF9F3' }};"
+      ></div>
+      <div class="about-editorial__portrait-outer">
+        <div class="about-editorial__portrait-frame">
+          {%- assign hero_img_alt = section.settings.hero_image_alt | default: section.settings.hero_image.alt | default: 'ARCE creative director standing by sunlit plaster studio wall with espresso cup' -%}
+          {%- if section.settings.hero_image != blank -%}
+            {{
+              section.settings.hero_image
+              | image_url: width: 800
+              | image_tag:
+                alt: hero_img_alt,
+                class: 'about-editorial__portrait-img',
+                loading: 'eager'
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'arce_about_hero_portrait.webp' | asset_url }}"
+              alt="{{ hero_img_alt | escape }}"
+              width="800"
+              height="1071"
+              class="about-editorial__portrait-img"
+              loading="eager"
+              decoding="async"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} BAND 2: WARM CREAM MANIFESTO, TWO-COLUMN STORY & OPTIONAL QUOTE SPOTLIGHT {%- endcomment -%}
+  <div class="about-editorial__story" style="background-color: {{ section.settings.light_bg | default: '#FDF9F3' }}; color: {{ section.settings.light_text | default: '#1C1C18' }};">
+    <div class="about-editorial__story-inner">
+      {%- if section.settings.manifesto_kicker != blank -%}
+        <p class="about-editorial__kicker">{{ section.settings.manifesto_kicker | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.manifesto_heading != blank -%}
+        <h2 class="font-display about-editorial__manifesto text-balance">
+          {{ section.settings.manifesto_heading }}
+        </h2>
+      {%- endif -%}
+
+      <div class="about-editorial__columns">
+        <div class="about-editorial__col rte">
+          {{ section.settings.story_col_left }}
+        </div>
+        <div class="about-editorial__col rte">
+          {{ section.settings.story_col_right }}
+        </div>
+      </div>
+
+      {%- if page.content != blank -%}
+        <div class="about-editorial__page-content rte">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.quote_text != blank -%}
+        <div class="about-editorial__quote-block">
+          <div class="about-editorial__quote-media">
+            {%- assign quote_img_alt = section.settings.quote_image_alt | default: section.settings.quote_image.alt | default: 'Amber glass apothecary bottle beside folded linen and lit candle on wooden stool' -%}
+            {%- if section.settings.quote_image != blank -%}
+              {{
+                section.settings.quote_image
+                | image_url: width: 520
+                | image_tag:
+                  alt: quote_img_alt,
+                  class: 'about-editorial__portrait-img',
+                  loading: 'lazy'
+              }}
+            {%- else -%}
+              <img
+                src="{{ 'arce_about_quote_stilllife.webp' | asset_url }}"
+                alt="{{ quote_img_alt | escape }}"
+                width="520"
+                height="696"
+                class="about-editorial__portrait-img"
+                loading="lazy"
+                decoding="async"
+              >
+            {%- endif -%}
+          </div>
+
+          <div class="about-editorial__quote-copy">
+            <blockquote class="font-display about-editorial__blockquote">
+              {{ section.settings.quote_text | escape }}
+            </blockquote>
+            {%- if section.settings.quote_body != blank -%}
+              <p class="about-editorial__quote-body">{{ section.settings.quote_body | escape }}</p>
+            {%- endif -%}
+            {%- if section.settings.quote_author != blank -%}
+              <p class="font-display about-editorial__quote-author">{{ section.settings.quote_author | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} BAND 3: DARK "MEET YOUR NEW TEAM" SECTION {%- endcomment -%}
+  <div class="about-editorial__team" style="background-color: {{ section.settings.dark_bg | default: '#141310' }}; color: {{ section.settings.dark_text | default: '#FDF9F3' }};">
+    <div class="arce-container about-editorial__team-grid">
+      <div class="about-editorial__team-intro">
+        {%- if section.settings.team_heading != blank -%}
+          <h2 class="font-display about-editorial__team-title text-balance">
+            {{ section.settings.team_heading | escape }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.team_description != blank -%}
+          <p class="about-editorial__team-copy">{{ section.settings.team_description | escape }}</p>
+        {%- endif -%}
+
+        {%- assign contact_fallback = pages['contact'].url | default: pages['contact-us'].url | default: '/pages/contact' -%}
+        {%- assign team_cta_url = section.settings.team_cta_link | default: contact_fallback -%}
+        {%- assign perfumes_fallback = collections['perfumes'].url | default: routes.all_products_collection_url -%}
+        {%- assign team_secondary_url = section.settings.team_secondary_cta_link | default: perfumes_fallback -%}
+
+        {%- if section.settings.team_cta_label != blank or section.settings.team_secondary_cta_label != blank -%}
+          <div class="about-editorial__team-actions">
+            {%- if section.settings.team_cta_label != blank -%}
+              <a
+                href="{{ team_cta_url }}"
+                class="about-editorial__outline-btn font-mono uppercase"
+              >
+                {{ section.settings.team_cta_label | escape }}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.team_secondary_cta_label != blank -%}
+              <a
+                href="{{ team_secondary_url }}"
+                class="about-editorial__secondary-link font-mono uppercase"
+              >
+                <span>{{ section.settings.team_secondary_cta_label | escape }}</span>
+                {%- render 'icon', name: 'arrow-forward' -%}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="about-editorial__team-cards">
+        {%- for block in section.blocks -%}
+          {%- assign stagger_mod = forloop.index0 | modulo: 3 -%}
+          {%- assign member_name_lc = block.settings.name | downcase -%}
+          <article class="about-editorial__member{% if stagger_mod == 1 %} about-editorial__member--offset{% elsif stagger_mod == 2 %} about-editorial__member--offset-sm{% endif %}" {{ block.shopify_attributes }}>
+            <div class="about-editorial__member-frame">
+              {%- assign member_img_alt = block.settings.image_alt | default: block.settings.image.alt | default: block.settings.name -%}
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 640
+                  | image_tag:
+                    alt: member_img_alt,
+                    class: 'about-editorial__portrait-img',
+                    loading: 'lazy'
+                }}
+              {%- elsif member_name_lc contains 'elodie' -%}
+                <img
+                  src="{{ 'arce_team_elodie_portrait.webp' | asset_url }}"
+                  alt="{{ member_img_alt | escape }}"
+                  width="640"
+                  height="857"
+                  class="about-editorial__portrait-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- elsif member_name_lc contains 'sloane' -%}
+                <img
+                  src="{{ 'arce_team_sloane_portrait.webp' | asset_url }}"
+                  alt="{{ member_img_alt | escape }}"
+                  width="840"
+                  height="1125"
+                  class="about-editorial__portrait-img"
+                  loading="lazy"
+                  decoding="async"
+                >
+              {%- else -%}
+                {%- assign member_words = block.settings.name | split: ' ' -%}
+                {%- capture member_initials -%}
+                  {%- for word in member_words limit: 2 -%}
+                    {{ word | slice: 0, 1 | upcase }}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                <div class="about-editorial__monogram" aria-hidden="true">
+                  <span class="font-display about-editorial__monogram-text">{{ member_initials | strip | default: 'A' }}</span>
+                  <span class="font-mono about-editorial__monogram-label uppercase">ARCE Studio</span>
+                </div>
+              {%- endif -%}
+              <div class="about-editorial__member-fade" aria-hidden="true"></div>
+            </div>
+            {%- if block.settings.name != blank -%}
+              <h3 class="about-editorial__member-name">{{ block.settings.name | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.role != blank -%}
+              <p class="font-mono about-editorial__member-role uppercase">{{ block.settings.role | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.about_page.name",
+  "tag": "section",
+  "class": "section-about-page",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "dark_bg", "label": "Dark band background", "default": "#141310" },
+    { "type": "color", "id": "dark_text", "label": "Dark band text", "default": "#FDF9F3" },
+    { "type": "color", "id": "light_bg", "label": "Cream band background", "default": "#FDF9F3" },
+    { "type": "color", "id": "light_text", "label": "Cream band text", "default": "#1C1C18" },
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "hero_title", "label": "Hero title", "default": "ABOUT US" },
+    { "type": "text", "id": "hero_subtitle", "label": "Hero subtitle", "default": "Meet the House Behind the Scents" },
+    { "type": "image_picker", "id": "hero_image", "label": "Overlapping portrait image" },
+    { "type": "text", "id": "hero_image_alt", "label": "Hero portrait alt text" },
+    { "type": "header", "content": "Manifesto & Story" },
+    { "type": "text", "id": "manifesto_kicker", "label": "Eyebrow kicker", "default": "Fragrance Shouldn't Feel Like a Guessing Game" },
+    { "type": "inline_richtext", "id": "manifesto_heading", "label": "Manifesto statement", "default": "We want curious wearers to spend less time trying to <em>“stand out”</em> and more time wearing what they <em>truly</em> love" },
+    { "type": "richtext", "id": "story_col_left", "label": "Story left column", "default": "<p>ARCE began the way most lasting houses do: a late-night notebook, a quiet desk in the Bronx, and a feeling that fine fragrance could be more intimate than a department-store counter.</p><p>The more we spoke with friends, artists, and collectors, the clearer it became that people wanted scents grounded in memory rather than fleeting trends. We set out to compose small-batch Eau de Parfums that feel clear, calm, and unmistakably personal from the very first spray.</p>" },
+    { "type": "richtext", "id": "story_col_right", "label": "Story right column", "default": "<p>Every accord is formulated with cruelty-free, vegan-friendly botanicals and macerated slowly in New York City—giving crisp citrus, dark forest woods, and warm resins space to settle naturally on skin.</p><p>What started as a three-scent study has grown into a dedicated studio of formulators, designers, and storytellers. We believe great fragrance starts with intention—and when a bottle feels like you, everything else follows.</p>" },
+    { "type": "header", "content": "Optional Quote Spotlight" },
+    { "type": "image_picker", "id": "quote_image", "label": "Quote photo" },
+    { "type": "text", "id": "quote_image_alt", "label": "Quote photo alt text" },
+    { "type": "textarea", "id": "quote_text", "label": "Pull quote" },
+    { "type": "textarea", "id": "quote_body", "label": "Supporting note" },
+    { "type": "text", "id": "quote_author", "label": "Attribution" },
+    { "type": "header", "content": "Team Section" },
+    { "type": "text", "id": "team_heading", "label": "Team heading", "default": "Meet Your New Team" },
+    { "type": "textarea", "id": "team_description", "label": "Team intro", "default": "A close-knit studio of noses, tactile designers, and scent archivists crafting every ARCE release in small runs from our Bronx workshop." },
+    { "type": "text", "id": "team_cta_label", "label": "Primary button label", "default": "Work With Us" },
+    { "type": "url", "id": "team_cta_link", "label": "Primary button link" },
+    { "type": "text", "id": "team_secondary_cta_label", "label": "Secondary link label", "default": "Explore Scents" },
+    { "type": "url", "id": "team_secondary_cta_link", "label": "Secondary link URL" }
+  ],
+  "blocks": [
+    {
+      "type": "team_member",
+      "name": "Team Member",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Portrait" },
+        { "type": "text", "id": "image_alt", "label": "Portrait alt text" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Elodie March" },
+        { "type": "text", "id": "role", "label": "Role", "default": "Lead Fragrance Formulator" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.about_page.name",
+      "blocks": [
+        { "type": "team_member", "settings": { "name": "Elodie March", "role": "Lead Fragrance Formulator" } },
+        { "type": "team_member", "settings": { "name": "Sloane Mercer", "role": "Creative & Spatial Director" } },
+        { "type": "team_member", "settings": { "name": "Keta Burke-Williams", "role": "Founder & Chief Nose" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

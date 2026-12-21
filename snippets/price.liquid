@@ -1,0 +1,37 @@
+{% comment %}
+  Renders formatted Shopify product or variant price with compare-at and sold-out support.
+
+  @param {object} product - Shopify product object
+  @param {boolean} [use_variant] - Whether to render selected_or_first_available_variant price
+  @param {string} [class] - Optional wrapper CSS classes
+{% endcomment %}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 0
+  assign money_price = price | money
+-%}
+
+<div class="inline-flex items-baseline gap-2 {{ class }}">
+  {%- if compare_at_price > price -%}
+    <span class="font-mono text-mono-sm tabular-nums" style="color: var(--color-light-secondary);" data-product-price>
+      {{ money_price }}
+    </span>
+    <s class="font-mono text-mono-sm tabular-nums" style="color: var(--color-light-on-surface-variant);" data-product-compare-price>
+      {{ compare_at_price | money }}
+    </s>
+  {%- else -%}
+    <span class="font-mono text-mono-sm tabular-nums" style="color: var(--color-light-on-surface);" data-product-price>
+      {%- if product.price_varies and use_variant != true -%}
+        {{ 'sections.collection.from_price' | t: price: money_price }}
+      {%- else -%}
+        {{ money_price }}
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

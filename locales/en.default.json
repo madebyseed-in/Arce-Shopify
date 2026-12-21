@@ -1,0 +1,100 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Open navigation menu",
+      "close_menu": "Close navigation menu",
+      "previous": "Previous",
+      "next": "Next",
+      "carousel_next": "Scroll gallery right"
+    },
+    "search": {
+      "title": "Search ARCE",
+      "placeholder": "Search by FORM, note, or Discovery Set...",
+      "submit": "Search",
+      "no_results": "No results found for “{{ terms }}”.",
+      "no_results_hint": "Try searching by fragrance name, note, or collection.",
+      "view_all": "View all results ({{ count }})"
+    },
+    "newsletter": {
+      "heading": "Take 10% Off Your First World",
+      "body": "Join the ARCE Family for early access to small-batch drops from our Bronx studio and 10% off your first order.",
+      "email_label": "Email address",
+      "email_placeholder": "you@example.com",
+      "submit": "Unlock 10% Off",
+      "success": "Welcome to ARCE — check your inbox for your welcome offer."
+    }
+  },
+  "sections": {
+    "header": {
+      "search_label": "Search fragrances",
+      "cart_label": "Open shopping bag",
+      "scent_quiz": "Scent Finder Quiz"
+    },
+    "cart": {
+      "title": "Your Bag",
+      "empty": "Your bag is currently empty.",
+      "empty_subtext": "Explore The Forms Collection or start with ARCE — The Discovery Set (3 × 2 ml testers).",
+      "continue_shopping": "Continue Exploring",
+      "subtotal": "Subtotal",
+      "note_label": "Order or gift note",
+      "note_placeholder": "Add a handwritten card message...",
+      "checkout": "Proceed to Checkout",
+      "view_cart": "View Full Bag",
+      "remove": "Remove",
+      "quantity_decrease": "Decrease quantity of {{ title }}",
+      "quantity_increase": "Increase quantity of {{ title }}",
+      "free_shipping_unlocked": "You have unlocked complimentary US shipping.",
+      "free_shipping_remaining": "Add {{ amount }} more for complimentary US shipping.",
+      "shipping_taxes_note": "Shipping and taxes calculated at checkout."
+    },
+    "collection": {
+      "empty": "No products found in this collection.",
+      "filter_and_sort": "Filter & Sort",
+      "sort_by": "Sort by",
+      "clear_filters": "Clear all",
+      "apply": "Apply",
+      "product_count": "{{ count }} products",
+      "from_price": "From {{ price }}"
+    },
+    "product": {
+      "add_to_cart": "Add to Bag",
+      "quick_add": "Quick Add",
+      "select_options": "Select Options",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "notes_top": "Top",
+      "notes_heart": "Heart",
+      "notes_base": "Base",
+      "selling_plan_label": "Purchase Option",
+      "one_time_purchase": "One-time purchase",
+      "gift_note_label": "Gift Note (Optional)",
+      "gift_note_placeholder": "Optional message for recipient"
+    },
+    "blog": {
+      "read_more": "Read Essay",
+      "empty": "No journal entries published yet.",
+      "back_to_blog": "Back to Journal",
+      "comments_title": "Comments",
+      "comment_name": "Name",
+      "comment_email": "Email",
+      "comment_body": "Comment",
+      "comment_submit": "Post Comment",
+      "comment_success": "Thank you—your comment has been submitted."
+    },
+    "page_404": {
+      "kicker": "404 · Page Not Found",
+      "heading": "This world is beyond our map.",
+      "subtext": "The page you are looking for has moved or no longer exists.",
+      "cta": "Return to Flagship"
+    }
+  },
+  "quiz": {
+    "kicker": "Scent Finder Quiz",
+    "retake": "Retake Quiz",
+    "view_product": "View Fragrance",
+    "add_product": "Add to Bag"
+  }
+}

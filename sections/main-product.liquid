@@ -1,0 +1,388 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<section
+  id="MainProduct-{{ section.id }}"
+  class="pdp-editorial-section section-pad"
+  data-product-form
+  data-update-url="true"
+  data-section-id="{{ section.id }}"
+  style="background-color: {{ section.settings.bg_color | default: '#F5F3EE' }};"
+>
+  <div class="arce-container" style="margin-bottom: 24px;">
+    {%- assign crumb_collection = collection | default: product.collections.first -%}
+    {%- assign crumb_collection_url = crumb_collection.url | default: routes.all_products_collection_url -%}
+    {%- assign crumb_collection_title = crumb_collection.title | default: 'All Products' -%}
+    <nav aria-label="Breadcrumb" class="font-mono text-mono-sm uppercase tracking-widest" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--color-light-on-surface-variant);">
+      <a href="{{ routes.root_url }}" style="color: inherit; text-decoration: none;">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ crumb_collection_url }}" style="color: inherit; text-decoration: none;">{{ crumb_collection_title | escape }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" style="color: var(--color-light-on-surface);">{{ product.title | escape }}</span>
+    </nav>
+  </div>
+
+  <div class="arce-container pdp-grid">
+    <div class="pdp-gallery" style="display: flex; flex-direction: column; gap: 24px;">
+      <div data-product-main-media style="padding: 32px; display: flex; align-items: center; justify-content: center; min-height: 460px;">
+        {%- assign featured_media_alt = product.featured_media.alt | default: product.title -%}
+        {%- render 'responsive-image',
+          image: product.featured_media,
+          alt: featured_media_alt,
+          class: 'w-full object-contain',
+          sizes: '(min-width: 1024px) 50vw, 100vw',
+          widths: '540, 720, 960, 1200',
+          loading: 'eager',
+          placeholder: 'product-1'
+        -%}
+      </div>
+
+      {%- if product.media.size > 1 -%}
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+          {%- for media in product.media limit: 4 -%}
+            {%- assign gallery_media_alt = media.alt | default: product.title -%}
+            {%- assign gallery_media_url = media | image_url: width: 1200 -%}
+            <button
+              type="button"
+              data-product-thumb
+              data-media-src="{{ gallery_media_url }}"
+              data-media-alt="{{ gallery_media_alt | escape }}"
+              data-media-id="{{ media.id }}"
+              aria-label="{{ gallery_media_alt | escape }}"
+              style="border: 1px solid var(--color-light-outline-variant); padding: 8px; background: #fff; cursor: pointer; display: block; width: 100%;"
+            >
+              {%- render 'responsive-image',
+                image: media,
+                alt: gallery_media_alt,
+                class: 'w-full object-contain',
+                sizes: '180px',
+                widths: '240, 360',
+                loading: 'lazy'
+              -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="pdp-info" style="display: flex; flex-direction: column;">
+      {%- assign product_form_id = 'ProductForm-' | append: section.id -%}
+      {%- form 'product', product, id: product_form_id, data-ajax-cart: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+        <div style="display: flex; flex-direction: column;">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when '@app' -%}
+                <div class="pdp-divider-block" {{ block.shopify_attributes }}>
+                  {%- render block -%}
+                </div>
+
+              {%- when 'title' -%}
+                <div class="pdp-divider-block" style="padding-top: 0;" {{ block.shopify_attributes }}>
+                  {%- assign family = block.settings.eyebrow_override | default: product.metafields.custom.olfactory_family.value | default: product.type -%}
+                  {%- if family != blank -%}
+                    <span class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); display: block; margin-bottom: 8px;">
+                      {{ family | escape }}
+                    </span>
+                  {%- endif -%}
+                  <h1 class="font-display text-headline-lg" style="margin: 0; color: var(--color-light-on-surface);">
+                    {{ product.title | escape }}
+                  </h1>
+                  {%- if product.description != blank -%}
+                    <div class="font-body text-body-md leading-relaxed" style="margin-top: 12px; color: var(--color-light-on-surface-variant);">
+                      {{ product.description }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'olfactory_notes' -%}
+                {%- assign top_notes = product.metafields.custom.notes_top.value -%}
+                {%- assign heart_notes = product.metafields.custom.notes_heart.value -%}
+                {%- assign base_notes = product.metafields.custom.notes_base.value -%}
+                {%- if top_notes != blank or heart_notes != blank or base_notes != blank or block.settings.notes_fallback != blank -%}
+                  <div class="pdp-divider-block" {{ block.shopify_attributes }}>
+                    <span class="font-title text-body-md" style="font-weight: 500; display: block; margin-bottom: 4px;">
+                      {{ block.settings.label | default: 'Fragrance Notes:' | escape }}
+                    </span>
+                    <p class="font-body text-body-md" style="margin: 0; color: var(--color-light-on-surface-variant);">
+                      {%- if top_notes != blank or heart_notes != blank or base_notes != blank -%}
+                        {%- if top_notes != blank -%}{{ top_notes | escape }}{% endif -%}
+                        {%- if heart_notes != blank -%} · {{ heart_notes | escape }}{% endif -%}
+                        {%- if base_notes != blank -%} · {{ base_notes | escape }}{% endif -%}
+                      {%- else -%}
+                        {{ block.settings.notes_fallback | escape }}
+                      {%- endif -%}
+                    </p>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'variant_picker' -%}
+                {%- unless product.has_only_default_variant -%}
+                  <div class="pdp-divider-block" style="display: flex; flex-direction: column; gap: 16px;" {{ block.shopify_attributes }}>
+                    {%- for option in product.options_with_values -%}
+                      <fieldset style="border: 0; padding: 0; margin: 0;" data-option-index="{{ forloop.index0 }}">
+                        <legend class="skip-to-content-link">{{ option.name | escape }}</legend>
+                        <div class="pdp-radio-group">
+                          {%- for value in option.values -%}
+                            {%- assign option_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                            <label
+                              for="{{ option_id }}"
+                              data-option-value
+                              class="pdp-radio-option{% if option.selected_value == value %} is-selected{% endif %}"
+                            >
+                              <input
+                                id="{{ option_id }}"
+                                type="radio"
+                                name="options[{{ option.name | escape }}]"
+                                value="{{ value | escape }}"
+                                {% if option.selected_value == value %}checked{% endif %}
+                                style="position: absolute; opacity: 0; pointer-events: none;"
+                              >
+                              <span class="pdp-radio-dot" aria-hidden="true"></span>
+                              <span>{{ value | escape }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      </fieldset>
+                    {%- endfor -%}
+                  </div>
+                {%- endunless -%}
+
+              {%- when 'selling_plan' -%}
+                {%- if product.selling_plan_groups.size > 0 -%}
+                  <div class="pdp-divider-block" style="display: flex; flex-direction: column; gap: 8px;" {{ block.shopify_attributes }}>
+                    <label for="SellingPlan-{{ section.id }}" class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                      {{ block.settings.label | default: 'Purchase Option' | escape }}
+                    </label>
+                    <select id="SellingPlan-{{ section.id }}" name="selling_plan" class="editorial-input">
+                      {%- unless product.requires_selling_plan -%}
+                        <option value="">{{ block.settings.one_time_label | default: 'One-time purchase' | escape }}</option>
+                      {%- endunless -%}
+                      {%- for group in product.selling_plan_groups -%}
+                        {%- for plan in group.selling_plans -%}
+                          <option value="{{ plan.id }}">{{ plan.name | escape }}</option>
+                        {%- endfor -%}
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'price' -%}
+                <div style="padding: 20px 0; display: flex; align-items: baseline; justify-content: space-between;" {{ block.shopify_attributes }}>
+                  <span class="font-display text-headline-md tabular-nums" data-product-price>
+                    {{ current_variant.price | money }}
+                  </span>
+                  <s
+                    class="font-mono text-mono-sm tabular-nums"
+                    style="color: var(--color-light-on-surface-variant);"
+                    data-product-compare-price
+                    {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+                  >
+                    {%- if current_variant.compare_at_price > current_variant.price -%}
+                      {{ current_variant.compare_at_price | money }}
+                    {%- endif -%}
+                  </s>
+                </div>
+
+              {%- when 'gift_note' -%}
+                <div style="padding-bottom: 16px; display: flex; flex-direction: column; gap: 6px;" {{ block.shopify_attributes }}>
+                  <label for="GiftNote-{{ section.id }}" class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant);">
+                    {{ block.settings.label | default: 'Gift Note (Optional)' | escape }}
+                  </label>
+                  <input
+                    id="GiftNote-{{ section.id }}"
+                    type="text"
+                    name="properties[Gift Note]"
+                    placeholder="{{ block.settings.placeholder | default: 'Optional message for recipient' | escape }}"
+                    class="editorial-input"
+                  >
+                </div>
+
+              {%- when 'buy_buttons' -%}
+                <div style="display: flex; flex-direction: column; gap: 12px;" {{ block.shopify_attributes }}>
+                  <p data-product-error hidden class="font-body text-body-sm" style="margin: 0; color: var(--color-light-error);"></p>
+                  <div class="pdp-split-cta">
+                    <button
+                      type="submit"
+                      name="add"
+                      data-add-to-cart
+                      class="pdp-split-cta__submit"
+                      {% unless current_variant.available %}disabled{% endunless %}
+                    >
+                      <span data-add-to-cart-text>
+                        {%- if current_variant.available -%}
+                          {{ block.settings.add_to_cart_label | default: 'Add to Bag' | escape }}
+                        {%- else -%}
+                          {{ block.settings.sold_out_label | default: 'Sold Out' | escape }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+                    <div class="pdp-split-cta__qty">
+                      <button type="button" data-qty-step="-1" aria-label="{{ block.settings.qty_decrease_label | default: 'Decrease quantity' | escape }}">−</button>
+                      <input
+                        id="Quantity-{{ section.id }}"
+                        type="number"
+                        name="quantity"
+                        value="{{ current_variant.quantity_rule.min | default: 1 }}"
+                        min="{{ current_variant.quantity_rule.min | default: 1 }}"
+                        {% if current_variant.quantity_rule.max != null %}max="{{ current_variant.quantity_rule.max }}"{% endif %}
+                        step="{{ current_variant.quantity_rule.increment | default: 1 }}"
+                        aria-label="{{ block.settings.qty_aria_label | default: 'Quantity' | escape }}"
+                        class="font-mono text-mono-sm tabular-nums text-center"
+                        style="width: 36px; border: 0; background: transparent; color: #FFFFFF;"
+                      >
+                      <button type="button" data-qty-step="1" aria-label="{{ block.settings.qty_increase_label | default: 'Increase quantity' | escape }}">+</button>
+                    </div>
+                  </div>
+                  {%- if block.settings.show_dynamic_checkout -%}
+                    {{ form | payment_button }}
+                  {%- endif -%}
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "tag": "section",
+  "class": "section-main-product",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#F5F3EE"
+    }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "title",
+      "name": "Product Title & Summary",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow_override",
+          "label": "Optional eyebrow override"
+        }
+      ]
+    },
+    {
+      "type": "olfactory_notes",
+      "name": "Olfactory Notes",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Section label",
+          "default": "Heart & Base Notes:"
+        },
+        {
+          "type": "text",
+          "id": "notes_fallback",
+          "label": "Fallback notes text (if metafields empty)"
+        }
+      ]
+    },
+    { "type": "variant_picker", "name": "Radio Variant Selector", "limit": 1 },
+    {
+      "type": "selling_plan",
+      "name": "Subscription Plan",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Purchase Option"
+        },
+        {
+          "type": "text",
+          "id": "one_time_label",
+          "label": "One-time purchase label",
+          "default": "One-time purchase"
+        }
+      ]
+    },
+    { "type": "price", "name": "Product Price", "limit": 1 },
+    {
+      "type": "gift_note",
+      "name": "Gift Note Field",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Gift Note (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Placeholder text",
+          "default": "Optional message for recipient"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Split Add-to-Cart Bar",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "add_to_cart_label",
+          "label": "Add to bag button label",
+          "default": "Add to Bag"
+        },
+        {
+          "type": "text",
+          "id": "sold_out_label",
+          "label": "Sold out label",
+          "default": "Sold Out"
+        },
+        {
+          "type": "text",
+          "id": "qty_aria_label",
+          "label": "Quantity input aria label",
+          "default": "Quantity"
+        },
+        {
+          "type": "text",
+          "id": "qty_decrease_label",
+          "label": "Decrease quantity aria label",
+          "default": "Decrease quantity"
+        },
+        {
+          "type": "text",
+          "id": "qty_increase_label",
+          "label": "Increase quantity aria label",
+          "default": "Increase quantity"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "label": "Show dynamic checkout buttons",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

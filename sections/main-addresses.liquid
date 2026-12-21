@@ -1,0 +1,108 @@
+<section class="account-dashboard" data-section-id="{{ section.id }}">
+  <div class="account-dashboard__header" style="background-color: {{ section.settings.header_bg | default: '#141310' }}; color: {{ section.settings.header_text | default: '#FDF9F3' }};">
+    <div class="arce-container account-dashboard__header-inner">
+      <div>
+        <a href="{{ routes.account_url }}" class="font-mono text-mono-sm uppercase tracking-widest" style="display: inline-block; margin-bottom: 12px; color: var(--color-dark-on-surface-variant); text-decoration: none;">
+          &larr; Back to Account
+        </a>
+        <h1 class="font-display text-display-lg" style="margin: 0;">
+          {{ section.settings.heading | default: 'Saved Addresses' | escape }}
+        </h1>
+      </div>
+
+      <a href="{{ routes.account_logout_url }}" class="about-editorial__outline-btn font-mono uppercase">
+        Sign Out
+      </a>
+    </div>
+  </div>
+
+  <div class="arce-container" style="padding-top: 48px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 40px;">
+    {%- paginate customer.addresses by 10 -%}
+      {%- if customer.addresses.size > 0 -%}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;">
+          {%- for address in customer.addresses -%}
+            <article style="border: 1px solid var(--color-light-outline-variant); padding: 24px; background: var(--color-light-surface-container-lowest); display: flex; flex-direction: column; gap: 12px;">
+              {%- if address == customer.default_address -%}
+                <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-light-on-surface-variant);">Default Address</span>
+              {%- endif -%}
+              <div class="font-body text-body-sm" style="color: var(--color-light-on-surface); line-height: 1.7;">
+                {{ address | format_address }}
+              </div>
+              <form method="post" action="{{ address.url }}" style="margin-top: auto; padding-top: 8px;">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="font-mono text-mono-sm uppercase" style="color: var(--color-light-on-surface-variant); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer;">
+                  Delete
+                </button>
+              </form>
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p class="font-body text-body-md" style="margin: 0; color: var(--color-light-on-surface-variant);">
+          No saved addresses yet. Add one below.
+        </p>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <div>{{ paginate | default_pagination }}</div>
+      {%- endif -%}
+    {%- endpaginate -%}
+
+    <div style="max-width: 560px; border-top: 1px solid var(--color-light-outline-variant); padding-top: 32px;">
+      <h2 class="font-headline text-headline-sm uppercase" style="margin: 0 0 20px;">Add a New Address</h2>
+      {%- form 'customer_address', customer.new_address, class: 'auth-split__form' -%}
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">First Name</span>
+          <input type="text" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name" class="editorial-input">
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Last Name</span>
+          <input type="text" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name" class="editorial-input">
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Address</span>
+          <input type="text" name="address[address1]" value="{{ form.address1 }}" autocomplete="street-address" required class="editorial-input">
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Apartment, suite, etc. (Optional)</span>
+          <input type="text" name="address[address2]" value="{{ form.address2 }}" class="editorial-input">
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">City</span>
+          <input type="text" name="address[city]" value="{{ form.city }}" autocomplete="address-level2" required class="editorial-input">
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Country / Region</span>
+          <select name="address[country]" data-default="{{ form.country }}" autocomplete="country" class="editorial-input">
+            {{ all_country_option_tags }}
+          </select>
+        </label>
+        <label class="auth-split__field">
+          <span class="font-mono text-mono-sm uppercase">Postal / ZIP Code</span>
+          <input type="text" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code" required class="editorial-input">
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;" class="font-body text-body-sm">
+          {{ form.set_as_default_checkbox }}
+          <span>Set as default address</span>
+        </label>
+        <button type="submit" class="btn-editorial-dark" style="align-self: flex-start;">
+          <span>Save Address</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Addresses",
+  "tag": "section",
+  "class": "section-main-addresses",
+  "settings": [
+    { "type": "color", "id": "header_bg", "label": "Header background", "default": "#141310" },
+    { "type": "color", "id": "header_text", "label": "Header text color", "default": "#FDF9F3" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Saved Addresses" }
+  ]
+}
+{% endschema %}

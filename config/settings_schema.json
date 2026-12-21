@@ -1,0 +1,234 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ARCE Editorial Flagship",
+    "theme_version": "1.0.0",
+    "theme_author": "ARCE Studio",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "mailto:service@arce.nyc"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.settings.header_surfaces.content"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings_schema.colors.settings.color_background.label",
+        "default": "#FDF9F3"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_lowest",
+        "label": "t:settings_schema.colors.settings.color_surface_lowest.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_low",
+        "label": "t:settings_schema.colors.settings.color_surface_low.label",
+        "default": "#F7F3ED"
+      },
+      {
+        "type": "color",
+        "id": "color_surface_variant",
+        "label": "t:settings_schema.colors.settings.color_surface_variant.label",
+        "default": "#EDE0D9"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "t:settings_schema.colors.settings.color_primary.label",
+        "default": "#201B17"
+      },
+      {
+        "type": "color",
+        "id": "color_on_primary",
+        "label": "t:settings_schema.colors.settings.color_on_primary.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_on_surface",
+        "label": "t:settings_schema.colors.settings.color_on_surface.label",
+        "default": "#1C1C18"
+      },
+      {
+        "type": "color",
+        "id": "color_on_surface_variant",
+        "label": "t:settings_schema.colors.settings.color_on_surface_variant.label",
+        "default": "#4D4541"
+      },
+      {
+        "type": "color",
+        "id": "color_outline_variant",
+        "label": "t:settings_schema.colors.settings.color_outline_variant.label",
+        "default": "#D0C4BE"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_surface",
+        "label": "t:settings_schema.colors.settings.color_dark_surface.label",
+        "default": "#141310"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_on_surface",
+        "label": "t:settings_schema.colors.settings.color_dark_on_surface.label",
+        "default": "#E6E2DC"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.settings.header_accents.content"
+      },
+      {
+        "type": "color",
+        "id": "color_moon_dust",
+        "label": "t:settings_schema.colors.settings.color_moon_dust.label",
+        "default": "#2B5B84"
+      },
+      {
+        "type": "color",
+        "id": "color_of_our_own",
+        "label": "t:settings_schema.colors.settings.color_of_our_own.label",
+        "default": "#2F5233"
+      },
+      {
+        "type": "color",
+        "id": "color_nostalgia",
+        "label": "t:settings_schema.colors.settings.color_nostalgia.label",
+        "default": "#C35624"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "t:settings_schema.cart.settings.cart_type.label",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "t:settings_schema.cart.settings.cart_type.options__1.label"
+          },
+          {
+            "value": "page",
+            "label": "t:settings_schema.cart.settings.cart_type.options__2.label"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "t:settings_schema.cart.settings.free_shipping_threshold.label",
+        "info": "t:settings_schema.cart.settings.free_shipping_threshold.info",
+        "default": 75
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_notes",
+        "label": "t:settings_schema.cart.settings.enable_cart_notes.label",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.newsletter.name",
+    "settings": [
+      {
+        "type": "text",
+        "id": "newsletter_heading",
+        "label": "t:settings_schema.newsletter.settings.newsletter_heading.label",
+        "default": "Take 10% Off Your First World"
+      },
+      {
+        "type": "textarea",
+        "id": "newsletter_body",
+        "label": "t:settings_schema.newsletter.settings.newsletter_body.label",
+        "default": "Join the ARCE Family for early access to small-batch drops from our Bronx studio and 10% off your first order."
+      },
+      {
+        "type": "text",
+        "id": "newsletter_placeholder",
+        "label": "t:settings_schema.newsletter.settings.newsletter_placeholder.label",
+        "default": "you@example.com"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_button_label",
+        "label": "t:settings_schema.newsletter.settings.newsletter_button_label.label",
+        "default": "Unlock 10% Off"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_success",
+        "label": "t:settings_schema.newsletter.settings.newsletter_success.label",
+        "default": "Welcome to ARCE — check your inbox for your welcome offer."
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.social_media.name",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "t:settings_schema.social_media.settings.social_instagram_link.label"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "t:settings_schema.social_media.settings.social_facebook_link.label"
+      },
+      {
+        "type": "text",
+        "id": "instagram_handle",
+        "label": "t:settings_schema.social_media.settings.instagram_handle.label",
+        "default": "@arce.nyc"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.scent_quiz.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_scent_quiz",
+        "label": "t:settings_schema.scent_quiz.settings.enable_scent_quiz.label",
+        "default": true
+      },
+      {
+        "type": "product",
+        "id": "quiz_product_moon_dust",
+        "label": "t:settings_schema.scent_quiz.settings.quiz_product_moon_dust.label"
+      },
+      {
+        "type": "product",
+        "id": "quiz_product_of_our_own",
+        "label": "t:settings_schema.scent_quiz.settings.quiz_product_of_our_own.label"
+      },
+      {
+        "type": "product",
+        "id": "quiz_product_nostalgia",
+        "label": "t:settings_schema.scent_quiz.settings.quiz_product_nostalgia.label"
+      }
+    ]
+  },
+  {
+    "name": "Preloader Animation",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_preloader",
+        "label": "Show gooey preloader on page load",
+        "default": true
+      }
+    ]
+  }
+]

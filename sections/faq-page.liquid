@@ -1,0 +1,93 @@
+<section class="faq-editorial" data-section-id="{{ section.id }}">
+  <div class="contact-editorial__hero" style="background-color: {{ section.settings.dark_bg | default: '#141310' }}; color: {{ section.settings.dark_text | default: '#FDF9F3' }};">
+    <div class="arce-container contact-editorial__hero-inner">
+      {%- assign faq_heading = section.settings.heading | default: page.title | default: 'FAQs' -%}
+      <h1 class="font-display contact-editorial__title uppercase text-balance">
+        {{ faq_heading | escape }}
+      </h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="font-body contact-editorial__subtitle">
+          {{ section.settings.subheading | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="faq-editorial__body" style="background-color: {{ section.settings.light_bg | default: '#FDF9F3' }}; color: {{ section.settings.light_text | default: '#1C1C18' }};">
+    <div class="arce-container faq-editorial__inner">
+      {%- if page.content != blank -%}
+        <div class="font-body text-body-md leading-relaxed" style="color: var(--color-light-on-surface-variant); margin-bottom: 32px;">
+          {{ page.content }}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="faq-editorial__list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.question != blank -%}
+              <details class="faq-editorial__item" {{ block.shopify_attributes }}>
+                <summary class="faq-editorial__question">
+                  <span class="font-title text-title-md">{{ block.settings.question | escape }}</span>
+                  <span class="faq-editorial__plus font-mono" aria-hidden="true">+</span>
+                </summary>
+                {%- if block.settings.answer != blank -%}
+                  <div class="faq-editorial__answer font-body text-body-md leading-relaxed">
+                    {{ block.settings.answer }}
+                  </div>
+                {%- endif -%}
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="faq-editorial__empty">
+          <p class="font-body text-body-md" style="margin: 0; color: var(--color-light-on-surface-variant);">
+            {{ section.settings.empty_message | default: 'Frequently asked questions can be added in the Theme Editor.' | escape }}
+          </p>
+        </div>
+      {%- endif -%}
+
+      {%- assign contact_url = pages['contact'].url | default: pages['contact-us'].url | default: '/pages/contact' -%}
+      <div class="faq-editorial__cta">
+        <span class="font-mono text-mono-sm uppercase tracking-widest" style="color: var(--color-light-on-surface-variant);">
+          Still have a question?
+        </span>
+        <a href="{{ contact_url }}" class="btn-editorial-dark">
+          <span>Contact Us</span>
+          {%- render 'icon', name: 'arrow-forward' -%}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ Page",
+  "tag": "section",
+  "class": "section-faq-page",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "color", "id": "dark_bg", "label": "Header background", "default": "#141310" },
+    { "type": "color", "id": "dark_text", "label": "Header text", "default": "#FDF9F3" },
+    { "type": "color", "id": "light_bg", "label": "Content background", "default": "#FDF9F3" },
+    { "type": "color", "id": "light_text", "label": "Content text", "default": "#1C1C18" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "FAQS" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Answers about shipping, orders, and fragrance care." },
+    { "type": "text", "id": "empty_message", "label": "Empty state message", "default": "Frequently asked questions can be added in the Theme Editor." }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ Page" }
+  ]
+}
+{% endschema %}
